@@ -301,7 +301,7 @@ export class QntDesk {
             <p class="voices-inline">
               <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
               <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
-              <a href="https://x.com/quantnetwork" rel="noopener noreferrer" target="_blank">@quantnetwork</a> rel="noopener noreferrer" target="_blank">@quantnetwork</a>
+              <a href="https://x.com/quantnetwork" rel="noopener noreferrer" target="_blank">@quantnetwork</a>
               <a href="https://x.com/OverledgerDev" rel="noopener noreferrer" target="_blank">@OverledgerDev</a>
               <a href="https://x.com/gverdian" rel="noopener noreferrer" target="_blank">@gverdian</a>
               <span class="mono">QNT ${esc(QNT_CONTRACT)}</span>
