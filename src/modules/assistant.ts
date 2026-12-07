@@ -1,7 +1,6 @@
 import { chapters, papers, quotes, didYouKnow, sourceUrl, type Quote } from '../data/catalog';
 import { PEOPLE } from '../data/people';
 import { GLOSSARY } from '../data/glossary';
-import { CITIES } from '../data/cities';
 import { GBTD_BANKS } from '../data/timeline';
 
 export interface ChatTurn {
@@ -18,8 +17,21 @@ export interface ChatReply {
 const HARD =
   'QntDesk is a research desk on Quant, Overledger and programmable money. Overledger is a gateway operating system. GBTD is tokenised commercial-bank sterling. QNT is a utility token. Answer from the record. Do not invent prices, headlines, mandates or faces.';
 
+const STOP = new Set([
+  'the', 'and', 'for', 'what', 'does', 'mean', 'means', 'how', 'why', 'when',
+  'with', 'about', 'this', 'that', 'from', 'into', 'your', 'you', 'are', 'was',
+  'were', 'been', 'being', 'have', 'has', 'had', 'will', 'would', 'can',
+  'could', 'should', 'which', 'who', 'whom', 'whose', 'where', 'then', 'than',
+  'also', 'just', 'like', 'over', 'under', 'per', 'via', 'its', 'his', 'her',
+  'they', 'them', 'their', 'there', 'here', 'isnt', 'doesnt', 'dont', 'not',
+  'but', 'a', 'an', 'of', 'to', 'in', 'on', 'at', 'by', 'as',
+]);
+
 function score(hay: string, q: string): number {
-  const words = q.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+  const words = q
+    .toLowerCase()
+    .split(/\W+/)
+    .filter((w) => w.length > 2 && !STOP.has(w));
   const h = hay.toLowerCase();
   let n = 0;
   for (const w of words) if (h.includes(w)) n += 1;
@@ -31,7 +43,7 @@ export function answerFromDesk(question: string): ChatReply {
   const q = question.trim();
   if (!q) {
     return {
-      text: `${HARD}\n\nAsk about Overledger, GBTD, SATP, QNT, people, papers or a city on the globe.`,
+      text: `${HARD}\n\nAsk about Overledger, GBTD, SATP, Fusion, PayScript, QNT, people or papers.`,
       cites: [],
       mode: 'sourced',
     };
@@ -77,6 +89,24 @@ export function answerFromDesk(question: string): ChatReply {
     };
   }
 
+  // "What is X?" goes to the glossary next: one sourced definition beats a
+  // keyword pile-up, and the answer stays on the record. The three handlers
+  // above keep their canonical answers for the desk's core topics.
+  const whatIs = lower.match(/^(?:what is|what's|what are|define|meaning of)\s+(.+?)[?.!]?$/);
+  if (whatIs) {
+    const term = whatIs[1].trim();
+    const hit = GLOSSARY.find(
+      (t) => t.term.toLowerCase() === term || t.term.toLowerCase().replace(/^the /, '') === term,
+    );
+    if (hit) {
+      return {
+        text: `${hit.term}: ${hit.body}`,
+        cites: [{ label: hit.term, href: `/glossary#${hit.id}` }],
+        mode: 'sourced',
+      };
+    }
+  }
+
   const chHits = chapters
     .map((c) => ({ c, s: score(`${c.title} ${c.body} ${c.kicker}`, q) }))
     .filter((x) => x.s >= 2)
@@ -115,15 +145,6 @@ export function answerFromDesk(question: string): ChatReply {
     cites.push({ label: t.term, href: `/glossary#${t.id}` });
   }
 
-  const cities = CITIES.map((c) => ({ c, s: score(`${c.name} ${c.lede} ${c.body}`, q) }))
-    .filter((x) => x.s >= 2)
-    .sort((a, b) => b.s - a.s)
-    .slice(0, 2);
-  for (const { c } of cities) {
-    bits.push(`${c.name}: ${c.lede}`);
-    cites.push({ label: c.name, href: `/city/${c.id}` });
-  }
-
   const qs = quotes
     .map((quote) => ({ quote, s: score(`${quote.who} ${quote.text} ${quote.role}`, q) }))
     .filter((x) => x.s >= 2)
@@ -146,8 +167,14 @@ export function answerFromDesk(question: string): ChatReply {
 
   if (!bits.length) {
     return {
-      text: `${HARD}\n\nNothing in the sourced encyclopedia matched that closely. Try Overledger, GBTD, SATP, Fusion, PayScript, Verdian, or a city name. I will not invent an answer.`,
-      cites: [{ label: 'Library', href: '/research' }],
+      text: `${HARD}\n\nNothing in the sourced encyclopedia matched that closely. Try one of the topics below — every answer comes only from the record. I will not invent an answer.`,
+      cites: [
+        { label: 'Overledger — the stack', href: '/technology' },
+        { label: 'GBTD — Programmes', href: '/programmes#gbtd' },
+        { label: 'SATP — Standards', href: '/standards#satp-method' },
+        { label: 'Glossary', href: '/glossary' },
+        { label: 'Library', href: '/research' },
+      ],
       mode: 'sourced',
     };
   }

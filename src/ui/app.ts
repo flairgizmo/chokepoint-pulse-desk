@@ -1,8 +1,6 @@
 import { QNT_CONTRACT } from '../data/catalog';
-import { CITIES } from '../data/cities';
 import { fetchMarkets, staleCache, type MarketPrint } from '../modules/markets';
 import { fetchNews, type NewsRiver } from '../modules/news';
-import type { EarthGlobe } from './globe';
 import { chatMarkup, wireChat } from './chat';
 import { wirePlayer } from './player';
 import { mountGateway } from './gateway';
@@ -13,7 +11,6 @@ import {
   sparklineSvg,
   venueBarsHtml,
   renderCbdc,
-  renderCity,
   renderDonate,
   renderGlossary,
   renderHome,
@@ -38,12 +35,10 @@ interface Route {
 
 export class QntDesk {
   private root: HTMLElement;
-  private globe: EarthGlobe | null = null;
   private tessDispose: (() => void) | null = null;
   private markets: MarketPrint | null = staleCache();
   private news: NewsRiver | null = null;
   private abort: AbortController | null = null;
-  private lastHoverId: string | undefined;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -133,7 +128,6 @@ export class QntDesk {
     if (parts.length === 0) return { name: 'home' };
     const head = parts[0];
     if (head === 'desk' || head === 'ops' || head === 'how' || head === 'notes' || head === 'note') return { name: 'news' };
-    if ((head === 'city' || head === 'cities') && parts[1]) return { name: 'city', id: parts[1] };
     if (head === 'read' && parts[1]) return { name: 'read', id: parts[1] };
     if (head === 'podcast' && parts[1]) return { name: 'episode', id: parts[1] };
     if (head === 'people' && parts[1]) return { name: 'people', id: parts[1] };
@@ -141,11 +135,8 @@ export class QntDesk {
   }
 
   private render(): void {
-    this.globe?.dispose();
-    this.globe = null;
     this.tessDispose?.();
     this.tessDispose = null;
-    this.lastHoverId = undefined;
     const route = this.parse();
     const body = this.body(route);
     this.root.innerHTML = this.shell(body, route);
@@ -185,10 +176,6 @@ export class QntDesk {
         return renderMarkets(this.markets ?? undefined);
       case 'news':
         return renderNews(this.news ?? undefined);
-      case 'city': {
-        const city = CITIES.find((c) => c.id === route.id);
-        return city ? renderCity(city) : renderNotFound();
-      }
       case 'donate':
         return renderDonate();
       default:
@@ -242,6 +229,21 @@ export class QntDesk {
             <button type="button" class="icon-btn menu-btn" data-open-menu aria-label="Open menu" aria-expanded="false">☰</button>
           </div>
           </div>
+          <div class="mobile-nav" id="mobile-nav">
+            <a href="/news">News</a>
+            <a href="/podcast">Podcast</a>
+            <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
+            <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
+            <a href="/markets">Markets</a>
+            <a href="/vision">Vision</a>
+            <a href="/technology">Stack</a>
+            <a href="/programmes">Programmes</a>
+            <a href="/cbdc">CBDC</a>
+            <a href="/people">People</a>
+            <a href="/research">Research</a>
+            <a href="/standards">Standards</a>
+            <a href="/glossary">Glossary</a>
+          </div>
         </header>
         <div class="market-bar">
           <a href="/markets">Markets</a>
@@ -251,21 +253,6 @@ export class QntDesk {
           <span class="chip ${live ? 'live' : 'degraded'}" data-bar-status>${live ? 'Live' : esc(this.markets?.status ?? 'loading')}</span>
           <span data-bar-venue>${esc(this.markets?.venue ? `${this.markets.venue} QNT-USD` : '')}</span>
           <a href="/news" class="push">Live news →</a>
-        </div>
-        <div class="mobile-nav" id="mobile-nav">
-          <a href="/news">News</a>
-          <a href="/podcast">Podcast</a>
-          <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
-          <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
-          <a href="/markets">Markets</a>
-          <a href="/vision">Vision</a>
-          <a href="/technology">Stack</a>
-          <a href="/programmes">Programmes</a>
-          <a href="/cbdc">CBDC</a>
-          <a href="/people">People</a>
-          <a href="/research">Research</a>
-          <a href="/standards">Standards</a>
-          <a href="/glossary">Glossary</a>
         </div>
         <main>${body}</main>
         <footer class="foot">
@@ -326,7 +313,6 @@ export class QntDesk {
     this.wireMotionBeds();
     this.wireFlips();
     if (route.name === 'podcast' || route.name === 'episode') wirePlayer(this.root);
-    if (route.name === 'home') void this.wireGlobe();
     if (route.name === 'markets') this.hydrateMarkets();
     if (route.name === 'news') {
       if (this.news) this.hydrateNews();
@@ -425,59 +411,6 @@ export class QntDesk {
         vid.removeAttribute('autoplay');
         vid.pause();
       }
-    });
-  }
-
-  private async wireGlobe(): Promise<void> {
-    const stage = this.root.querySelector<HTMLElement>('#earth-stage');
-    if (!stage) return;
-    const { EarthGlobe } = await import('./globe');
-    if (!this.root.contains(stage)) return;
-    this.globe = new EarthGlobe(stage, {
-      onCity: (id) => this.go(`/city/${id}`),
-      onHud: (hud) => {
-        const line = this.root.querySelector('#isr-line');
-        const zoom = this.root.querySelector('#zoom-readout');
-        const hover = this.root.querySelector<HTMLElement>('#city-hover');
-        if (line) {
-          line.textContent = `LOOK-DOWN  ALT ${hud.altitudeKm.toLocaleString()} km  ${hud.lat.toFixed(3)}° ${hud.lon.toFixed(3)}°  ZOOM ${hud.zoom.toFixed(1)}×  SRC corridors`;
-        }
-        if (zoom) zoom.textContent = `${hud.zoom.toFixed(1)}×`;
-        if (hover && hud.hoverId !== this.lastHoverId) {
-          this.lastHoverId = hud.hoverId;
-          const city = hud.hoverId ? CITIES.find((c) => c.id === hud.hoverId) : undefined;
-          if (city) {
-            hover.hidden = false;
-            hover.innerHTML = `<p class="kicker">${esc(city.kind)}</p><strong>${esc(city.name)}</strong><p>${esc(city.lede)}</p>`;
-          } else {
-            hover.hidden = true;
-            hover.innerHTML = '';
-          }
-        }
-      },
-    });
-    this.root.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((b) => {
-      b.addEventListener('click', () => this.globe?.zoomBy(Number(b.dataset.zoom)));
-    });
-    this.root.querySelector('[data-reset-globe]')?.addEventListener('click', () => this.globe?.reset());
-    if (window.matchMedia('(max-width: 959px)').matches) {
-      const labels = this.root.querySelector<HTMLInputElement>('[data-globe-opt="labels"]');
-      if (labels) labels.checked = false;
-    }
-    this.root.querySelectorAll<HTMLInputElement>('[data-globe-opt]').forEach((input) => {
-      const apply = () => {
-        const key = input.dataset.globeOpt;
-        const on = input.checked;
-        if (key === 'spin' || key === 'labels' || key === 'day' || key === 'night' || key === 'routes' || key === 'corridors' || key === 'activity') {
-          this.globe?.setOverlays({ [key]: on });
-        }
-      };
-      input.addEventListener('change', apply);
-      apply();
-    });
-    this.root.querySelector<HTMLSelectElement>('#city-select')?.addEventListener('change', (ev) => {
-      const id = (ev.target as HTMLSelectElement).value;
-      this.globe?.focusCity(id);
     });
   }
 

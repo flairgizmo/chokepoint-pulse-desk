@@ -356,7 +356,7 @@ function ep(
     bed,
     audioSrc: `/podcast/audio/ep-${String(n).padStart(2, '0')}.mp3`,
     videoSrc: `/podcast/beds/${bed}.mp4`,
-    posterSrc: `/podcast/stills/${bed}.png`,
+    posterSrc: `/podcast/stills/ep-${String(n).padStart(2, '0')}.jpg`,
     quotes,
     script: dialogueScript(
       talkTrack(

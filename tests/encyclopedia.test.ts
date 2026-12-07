@@ -9,7 +9,6 @@ import {
   paperYearKey,
   papersNewestFirst,
 } from '../src/data/catalog';
-import { CITIES } from '../src/data/cities';
 import { GLOSSARY } from '../src/data/glossary';
 import { PEOPLE } from '../src/data/people';
 import { featuredNote, notesFromDesk, noteById } from '../src/data/notes';
@@ -22,10 +21,9 @@ describe('QntDesk encyclopedia contract', () => {
     expect(QNT_CONTRACT).toBe('0x4a220E6096B25EADb88358cb44068A3248254675');
   });
 
-  it('retains sourced chapters, papers, cities, people, glossary and DYK', () => {
+  it('retains sourced chapters, papers, people, glossary and DYK', () => {
     expect(chapters.length).toBeGreaterThanOrEqual(40);
     expect(papers.length).toBe(48);
-    expect(CITIES.length).toBe(17);
     expect(PEOPLE.length).toBeGreaterThanOrEqual(18);
     expect(GLOSSARY.length).toBeGreaterThanOrEqual(60);
     expect(didYouKnow.length).toBeGreaterThanOrEqual(40);

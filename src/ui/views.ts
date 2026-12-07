@@ -17,7 +17,6 @@ import {
   type Paper,
   type Quote,
 } from '../data/catalog';
-import { CITIES, type City } from '../data/cities';
 import { GROUP_LABEL, PEOPLE, type Person, type PersonGroup } from '../data/people';
 import { GLOSSARY } from '../data/glossary';
 import { featuredNote, notesForEra, notesFromDesk, noteById, type NoteEra, type NotePost } from '../data/notes';
@@ -100,83 +99,91 @@ function filmRail(): string {
       href: sources.hyperledgerRileyYt,
       who: 'Dr Luke Riley · LF Decentralized Trust',
       kind: 'YouTube',
-      thumb: 'https://i.ytimg.com/vi/IfXSET1rEOE/hqdefault.jpg',
+      thumb: '/visuals/thumbs/film-hyperledger-depth.jpg',
     },
     {
       title: 'Joining Forces for Standardisation',
       href: sources.belchiorInatbaYt,
       who: 'INATBA interoperability session, 2024',
       kind: 'YouTube',
-      thumb: 'https://i.ytimg.com/vi/IoBPkzz37vw/hqdefault.jpg',
+      thumb: '/visuals/thumbs/film-inatba-standardisation.jpg',
     },
     {
       title: 'Hyperledger Cacti workshop',
       href: sources.cactiWorkshopYt,
       who: 'LF Decentralized Trust · blockchain interoperability',
       kind: 'YouTube',
-      thumb: 'https://i.ytimg.com/vi/TM-dnP2yzRM/hqdefault.jpg',
+      thumb: '/visuals/thumbs/film-cacti-workshop.jpg',
     },
     {
       title: 'Formalizing interoperability',
       href: sources.formalizingInteropYt,
       who: 'Rafael Belchior and Dhinakaran Vinayagamurthy',
       kind: 'YouTube',
-      thumb: 'https://i.ytimg.com/vi/PMoEGHOr9-U/hqdefault.jpg',
+      thumb: '/visuals/thumbs/film-formalizing-interop.jpg',
     },
     {
       title: 'An hour with Quant Network',
       href: sources.hyperledgerRileyTalk,
       who: 'LF Decentralized Trust webinar page',
       kind: 'Talk',
+      thumb: '/visuals/thumbs/film-hour-with-quant.jpg',
     },
     {
       title: 'Overledger platform',
       href: sources.overledger,
       who: 'Official product page',
       kind: 'quant.network',
+      thumb: '/visuals/thumbs/film-overledger-platform.jpg',
     },
     {
       title: 'GBTD — UK Finance',
       href: sources.gbtdUkFinance,
       who: 'Live tokenised sterling deposits',
       kind: 'Press',
+      thumb: '/visuals/thumbs/film-gbtd-uk-finance.jpg',
     },
     {
       title: '2018 whitepaper',
       href: sources.whitepaperUcl,
       who: 'Verdian, Tasca, Paterson, Mondelli',
       kind: 'UCL',
+      thumb: '/visuals/thumbs/film-whitepaper-2018.jpg',
     },
     {
       title: 'SATP Core',
       href: sources.satpCore,
       who: 'IETF draft — not a Quant SKU',
       kind: 'Standards',
+      thumb: '/visuals/thumbs/film-satp-core.jpg',
     },
     {
       title: 'IFGS 2026 panel',
       href: sources.ifgs2026,
       who: 'UK multi-money ecosystem — Quant’s note',
       kind: 'Event',
+      thumb: '/visuals/thumbs/film-ifgs-2026.jpg',
     },
     {
       title: 'Sibos 2025',
       href: sources.sibos2025,
       who: 'Quant on the industry floor',
       kind: 'Event',
+      thumb: '/visuals/thumbs/film-sibos-2025.jpg',
     },
     {
       title: 'Three-layer digital money',
       href: sources.threeLayer,
       who: 'Gilbert Verdian · 23 April 2026',
       kind: 'Essay',
+      thumb: '/visuals/thumbs/film-three-layer-money.jpg',
     },
   ];
   return `<section class="film-rail">
     ${kicker('Watch and read')}
     <div class="section-head">
       <h2 class="display">Interviews, conferences, the original pages.</h2>
-      <p class="lede-sm">Publisher thumbnails. Official rooms. Click through and you leave for the source.</p>
+      <p class="lede-sm">One picture per film, made for this desk. Official rooms. Click through and you leave for the source.</p>
     </div>
     <ul class="film-grid">${films
       .map(
@@ -281,24 +288,9 @@ function wordmarkLi(label: string, href: string): string {
   return `<li class="wordmark">${tile}<a href="${esc(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a></li>`;
 }
 
-function storyArt(id: string, era: NoteEra): string {
-  const named: Record<string, string> = {
-    'trusted-node': '/visuals/stories/city.jpg',
-    gbtd: '/visuals/stills/sterling.jpg',
-    'not-cbdc': '/visuals/stories/boe.jpg',
-    overledger: '/visuals/stills/gateway.jpg',
-    satp: '/visuals/stories/bis.jpg',
-  };
-  if (named[id]) return named[id];
-  const beds: Record<NoteEra, string[]> = {
-    history: ['/visuals/stills/history.jpg', '/visuals/stories/exchange.jpg', '/visuals/stills/london.jpg'],
-    present: ['/visuals/stories/boe.jpg', '/visuals/stills/sterling.jpg', '/visuals/stories/city.jpg', '/visuals/stories/canary.jpg'],
-    future: ['/visuals/stills/future.jpg', '/visuals/stories/bis.jpg', '/visuals/stills/gateway.jpg'],
-  };
-  const list = beds[era];
-  let hash = 0;
-  for (let i = 0; i < id.length; i += 1) hash = (hash + id.charCodeAt(i) * (i + 3)) % 997;
-  return list[hash % list.length] ?? '/visuals/stills/london.jpg';
+function storyArt(id: string, _era: NoteEra): string {
+  // One distinct thumbnail per note, generated for this desk.
+  return `/visuals/thumbs/note-${id}.jpg`;
 }
 
 function filterBox(id: string, placeholder: string, value: string, extra = ''): string {
@@ -523,42 +515,6 @@ export function renderHome(): string {
     ${quoteRail('home', 10)}
     ${eraStrip()}
 
-    <section class="earth-hero" data-proof="hero">
-      <div class="earth-stage" id="earth-stage" tabindex="0" aria-label="Interactive 3D Earth. Drag to orbit, scroll to zoom, double-click to fly in, click a city."></div>
-      <div class="earth-hud">
-        <div class="hud-card">
-          <p class="kicker"><i class="section-dot" aria-hidden="true"></i>Earth · look-down</p>
-          <p class="hud-help">Military-style ISR · scroll to zoom · double-click to drop altitude</p>
-          <label class="sr-only" for="city-select">Cities</label>
-          <select id="city-select">${CITIES.map((c) => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')}</select>
-        </div>
-        <div class="hud-tools">
-          <button type="button" data-zoom="-0.4" aria-label="Zoom out">−</button>
-          <span id="zoom-readout" class="mono">1.0×</span>
-          <button type="button" data-zoom="0.4" aria-label="Zoom in">+</button>
-          <button type="button" data-reset-globe aria-label="Reset view">↺</button>
-        </div>
-        <details class="hud-more">
-          <summary>Overlays</summary>
-          <fieldset class="hud-toggles">
-            <legend class="sr-only">Globe overlays</legend>
-            <label><input type="checkbox" data-globe-opt="spin" /> Slow rotate</label>
-            <label><input type="checkbox" data-globe-opt="labels" checked /> City labels</label>
-            <label><input type="checkbox" data-globe-opt="day" checked /> Day marble</label>
-            <label><input type="checkbox" data-globe-opt="night" checked /> Night lights</label>
-            <label><input type="checkbox" data-globe-opt="routes" checked /> Settlement routes</label>
-            <label><input type="checkbox" data-globe-opt="corridors" checked /> Token corridors</label>
-            <label><input type="checkbox" data-globe-opt="activity" checked /> Activity</label>
-          </fieldset>
-          <ul class="kind-legend">
-            ${['Headquarters', 'Banking', 'Lab', 'Standards', 'Research', 'Markets'].map((k) => `<li data-kind="${esc(k)}">${esc(k)}</li>`).join('')}
-          </ul>
-        </details>
-        <div class="hud-city" id="city-hover" hidden></div>
-        <p class="isr-line mono" id="isr-line">LOOK-DOWN · sourced programme corridors</p>
-      </div>
-    </section>
-
     ${renderLiveRail()}
 
     <section class="strip">
@@ -758,9 +714,9 @@ export function renderCbdc(): string {
   )}
   ${quoteRail('cbdc')}
   <ol class="liability-cards">
-    <li data-kind="cbdc"><span class="n">01</span><div><h3>CBDC</h3><p><b>Who owes it.</b> A central bank.</p><p><b>Example.</b> A digital pound, if issued, would sit here.</p><p><b>On this map.</b> The Bank of England Synchronisation Lab is adjacent experimentation on wholesale rails.</p></div></li>
-    <li data-kind="deposit"><span class="n">02</span><div><h3>Tokenised deposit</h3><p><b>Who owes it.</b> A commercial bank.</p><p><b>Example.</b> GBTD tokens between ${GBTD_BANKS.join(', ')}.</p><p><b>On this map.</b> The live UK Finance pilot. Quant is the named technology partner (Overledger + PayScript), not the issuer.</p></div></li>
-    <li data-kind="stable"><span class="n">03</span><div><h3>Stablecoin / crypto</h3><p><b>Who owes it.</b> Usually a private issuer or protocol.</p><p><b>Example.</b> x402 agent payments can use tokens; Quant’s thesis is to settle them in bank money.</p><p><b>On this map.</b> Layer 3 in Verdian’s architecture. Do not read a city pin as a coin listing.</p></div></li>
+    <li data-kind="cbdc"><span class="n">01</span><div><h3>CBDC</h3><p><b>Who owes it.</b> A central bank.</p><p><b>Example.</b> A digital pound, if issued, would sit here.</p><p><b>On this desk.</b> The Bank of England Synchronisation Lab is adjacent experimentation on wholesale rails.</p></div></li>
+    <li data-kind="deposit"><span class="n">02</span><div><h3>Tokenised deposit</h3><p><b>Who owes it.</b> A commercial bank.</p><p><b>Example.</b> GBTD tokens between ${GBTD_BANKS.join(', ')}.</p><p><b>On this desk.</b> The live UK Finance pilot. Quant is the named technology partner (Overledger + PayScript), not the issuer.</p></div></li>
+    <li data-kind="stable"><span class="n">03</span><div><h3>Stablecoin / crypto</h3><p><b>Who owes it.</b> Usually a private issuer or protocol.</p><p><b>Example.</b> x402 agent payments can use tokens; Quant’s thesis is to settle them in bank money.</p><p><b>On this desk.</b> Layer 3 in Verdian’s architecture. Do not read a map pin as a coin listing.</p></div></li>
   </ol>
   <div class="chapter-stack">${chaptersFor('cbdc').map(chapterCard).join('')}</div>
   ${dykBlock()}`;
@@ -776,7 +732,7 @@ export function renderStandards(): string {
   return `${pageHero(
     'Standards rooms',
     'Convene the standard,',
-    'Geneva, Sydney, Brussels, Cambridge and Boston sit on the globe as rooms where interoperability — and the ethics of agents that move value — is written down. IETF SATP, ISO/TS 23516, MIT SERC and Hardjono’s delegation paper are documents, not campuses.',
+    'Geneva, Sydney, Brussels, Cambridge and Boston are rooms where interoperability — and the ethics of agents that move value — is written down. IETF SATP, ISO/TS 23516, MIT SERC and Hardjono’s delegation paper are documents, not campuses.',
     'then connect the rails.',
     'future',
   )}
@@ -1198,13 +1154,6 @@ export function renderGone(_kind: 'desk' | 'ops'): string {
   )}<p class="masthead" style="padding-top:0">${pill('/news', 'Open the news', 'Official wire')} ${pill('/podcast', 'Start the series', 'From the beginning', 'ghost')}</p>`;
 }
 
-export function renderCity(city: City): string {
-  return `${pageHero(city.kind, city.name, city.lede)}
-    <p class="mono subtle">${city.lat.toFixed(4)}, ${city.lon.toFixed(4)} · ${esc(city.country)}</p>
-    <article class="chapter"><p>${esc(city.body)}</p><p><a class="text-link" href="${esc(city.href)}">Open the related chapter →</a></p></article>
-    <p><a class="text-link" href="/">← Earth</a></p>`;
-}
-
 export function renderDonate(): string {
   return `${pageHero(
     'Donate to QNT Desk',
@@ -1229,7 +1178,7 @@ export function renderOps(): string {
 }
 
 export function renderNotFound(): string {
-  return `${pageHero('404', 'This page is not', 'Try News, Podcast, Vision, Programmes, Research or Markets.', 'on the map.')}<p class="masthead" style="padding-top:0">${pill('/', 'Earth', 'Back')} ${pill('/news', 'Open the news', 'Official wire', 'ghost')}</p>`;
+  return `${pageHero('404', 'This page is not', 'Try News, Podcast, Vision, Programmes, Research or Markets.', 'on the map.')}<p class="masthead" style="padding-top:0">${pill('/', 'Home', 'Back')} ${pill('/news', 'Open the news', 'Official wire', 'ghost')}</p>`;
 }
 
 export function renderPodcast(): string {

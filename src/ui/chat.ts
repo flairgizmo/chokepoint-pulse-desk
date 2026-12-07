@@ -1,7 +1,16 @@
 import { answerFromDesk, type ChatTurn } from '../modules/assistant';
 import { esc } from './html';
 
-const PROMPTS = ['What is GBTD?', 'What is Overledger?', 'Why does QNT exist?', 'What is PayScript?'];
+const PROMPTS = [
+  'What is GBTD?',
+  'What is Overledger?',
+  'Why does QNT exist?',
+  'What is PayScript?',
+  'What is SATP?',
+  'What is Fusion?',
+  'Who is Gilbert Verdian?',
+  'What is a tokenised deposit?',
+];
 const STORE = 'qntdesk.grok.v1';
 
 interface StoredCite {
@@ -60,6 +69,7 @@ export function chatMarkup(): string {
           </div>
         </div>
         <div class="grok-tools">
+          <button type="button" class="icon-btn" data-grok-clear aria-label="Clear this thread" title="Clear this thread">↺</button>
           <button type="button" class="icon-btn" data-grok-min aria-label="Minimise assistant">–</button>
           <button type="button" class="icon-btn" data-grok-toggle aria-label="Close assistant">×</button>
         </div>
@@ -77,6 +87,7 @@ export function chatMarkup(): string {
         <input id="grok-input" type="text" autocomplete="off" maxlength="2000" placeholder="What is GBTD?" />
         <button type="submit" class="btn btn-primary">Ask</button>
       </form>
+      <p class="grok-note">Answers come only from this desk’s sourced record — the chapters, the 48 research papers, the news wire and the glossary. If it is not on the record, the desk says so instead of guessing.</p>
     </div>
   </aside>`;
 }
@@ -159,6 +170,31 @@ export function wireChat(root: HTMLElement): void {
     persist();
   });
 
+  const welcomeHtml = `<li class="grok-assistant grok-welcome" data-grok-welcome>
+    <p>Ask about Overledger, GBTD, QNT, SATP, Fusion, or the people who signed the papers. I keep the thread as you move through the desk.</p>
+    <div class="grok-chips">
+      ${PROMPTS.map((p) => `<button type="button" class="grok-chip" data-grok-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
+    </div>
+  </li>`;
+
+  const bindPromptChips = (scope: ParentNode): void => {
+    scope.querySelectorAll<HTMLButtonElement>('[data-grok-prompt]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setOpen(true);
+        void ask(btn.dataset.grokPrompt ?? btn.textContent ?? '');
+      });
+    });
+  };
+
+  root.querySelector('[data-grok-clear]')?.addEventListener('click', () => {
+    store.turns.length = 0;
+    history.length = 0;
+    log.innerHTML = welcomeHtml;
+    bindPromptChips(log);
+    persist();
+    input.focus();
+  });
+
   const ask = async (q: string) => {
     if (!q) return;
     input.value = '';
@@ -210,10 +246,5 @@ export function wireChat(root: HTMLElement): void {
     void ask(input.value.trim());
   });
 
-  root.querySelectorAll<HTMLButtonElement>('[data-grok-prompt]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      setOpen(true);
-      void ask(btn.dataset.grokPrompt ?? btn.textContent ?? '');
-    });
-  });
+  bindPromptChips(root);
 }
