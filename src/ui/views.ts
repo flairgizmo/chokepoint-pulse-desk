@@ -685,6 +685,21 @@ export function renderHome(): string {
       'Voices, the series, and the wire',
       `${constellation()}${featuredStory()}${notesReel()}${podcastTease()}${quoteRail('home', 10)}${eraStrip()}${dykBlock()}`,
     )}
+
+    <section class="support-strip" id="donate">
+      ${kicker('Donate to QNT Desk')}
+      <h2 class="display">Donate to QNT Desk</h2>
+      <p>Donations are optional and keep the research going.</p>
+      <ul class="donate-list">
+        <li><span class="kicker">QNT / ETH (ERC-20)</span><code>0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD</code><img src="/brand/donate-qr-qnt-eth.png" alt="QR code for QNT / ETH donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD">Copy</button></li>
+        <li><span class="kicker">Bitcoin (BTC)</span><code>bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz</code><img src="/brand/donate-qr-btc.png" alt="QR code for Bitcoin donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz">Copy</button></li>
+        <li><span class="kicker">Solana (SOL)</span><code>911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw</code><img src="/brand/donate-qr-sol.png" alt="QR code for Solana donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw">Copy</button></li>
+      </ul>
+      <p class="social-row">
+        <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
+        <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
+      </p>
+    </section>
   `;
 }
 
@@ -1381,10 +1396,10 @@ export function renderCity(city: City): string {
 
 export function renderDonate(): string {
   return `${pageHero(
-    'Support',
-    'Donations keep the research',
-    'Optional. Buys no tokens and no yield. Never send funds to an address that appeared in a DM or a lookalike site.',
-    'on the air.',
+    'Donate to QNT Desk',
+    'Donate to QNT Desk',
+    'Donations are optional and keep the research going. Buys no tokens and no yield. Never send funds to an address that appeared in a DM or a lookalike site.',
+    '',
     undefined,
     'donate',
   )}
@@ -1393,9 +1408,9 @@ export function renderDonate(): string {
     <p>QNT token contract for verification only — a separate address from the published recipients: ${extLink(sources.qntEtherscan, QNT_CONTRACT)}. Copy into a wallet you already control. A seed is never requested.</p>
     <p>Published recipients:</p>
     <ul class="donate-list">
-      <li><span class="kicker">ETH / QNT ERC-20</span><code>0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD</code></li>
-      <li><span class="kicker">BTC</span><code>bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz</code></li>
-      <li><span class="kicker">USDT · Solana</span><code>911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw</code></li>
+      <li><span class="kicker">QNT / ETH (ERC-20)</span><code>0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD</code><img src="/brand/donate-qr-qnt-eth.png" alt="QR code for QNT / ETH donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD">Copy</button></li>
+      <li><span class="kicker">Bitcoin (BTC)</span><code>bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz</code><img src="/brand/donate-qr-btc.png" alt="QR code for Bitcoin donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz">Copy</button></li>
+      <li><span class="kicker">Solana (SOL)</span><code>911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw</code><img src="/brand/donate-qr-sol.png" alt="QR code for Solana donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw">Copy</button></li>
     </ul>
     <p class="note">Do not send funds to addresses in comments or DMs. Verify the QNT ERC-20 on Etherscan before anything else. Burn tx ${esc(QNT_BURN_TX.slice(0, 18))}…</p>
   </article>`;
