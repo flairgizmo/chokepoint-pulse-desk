@@ -94,6 +94,31 @@ export class QntDesk {
     document.addEventListener('keydown', (ev) => {
       if (ev.key === 'Escape') this.closeMenu();
     });
+    document.addEventListener('click', (ev) => {
+      const btn = (ev.target as HTMLElement).closest?.('[data-copy]') as HTMLButtonElement | null;
+      if (!btn || !this.root.contains(btn)) return;
+      const value = btn.dataset.copy ?? '';
+      const done = (): void => {
+        btn.textContent = 'Copied';
+        const toast = this.root.querySelector<HTMLElement>('#toast');
+        if (toast) {
+          toast.textContent = 'Copied';
+          toast.classList.add('show');
+          window.setTimeout(() => toast.classList.remove('show'), 1600);
+        }
+        window.setTimeout(() => {
+          btn.textContent = 'Copy';
+        }, 1600);
+      };
+      if (navigator.clipboard?.writeText) {
+        void navigator.clipboard
+          .writeText(value)
+          .then(done)
+          .catch(() => this.copyFallback(value, done));
+      } else {
+        this.copyFallback(value, done);
+      }
+    });
     this.syncLegacyHash();
     this.bindStoryKeys();
   }
@@ -266,6 +291,10 @@ export class QntDesk {
             </details>
           </nav>
           <div class="top-tools">
+            <span class="social-links">
+              <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">YouTube</a>
+              <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">Instagram</a>
+            </span>
             <a class="qnt-chip" href="/markets"><i class="${live ? 'live' : ''}"></i> QNT <strong>${esc(price)}</strong> ${chg != null ? `<em class="${chg >= 0 ? 'up' : 'down'}">${esc(fmtPct(chg))}</em>` : ''}</a>
             <button type="button" class="icon-btn" data-open-search aria-label="Search the desk">Search</button>
             <a class="btn btn-primary cta-nav" href="/podcast"><span class="btn-swap"><span>Start the series</span><span>Open Podcast</span></span><span class="btn-arrow" aria-hidden="true">↗</span></a>
@@ -297,6 +326,8 @@ export class QntDesk {
           <a href="/standards">Standards</a>
           <a href="/glossary">Glossary</a>
           <a href="/podcast">Podcast</a>
+          <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
+          <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
         </div>
         <main>${body}</main>
         <footer class="foot colophon">
@@ -306,13 +337,16 @@ export class QntDesk {
             <p>${esc(DISCLAIMER)}</p>
             <p class="voices-inline">
               <a href="/donate">Donate</a>
-              <a href="https://x.com/quantnetwork" rel="noopener noreferrer" target="_blank">@quantnetwork</a>
+              <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
+              <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
+              <a href="https://x.com/quantnetwork" rel="noopener noreferrer" target="_blank">@quantnetwork</a> rel="noopener noreferrer" target="_blank">@quantnetwork</a>
               <a href="https://x.com/OverledgerDev" rel="noopener noreferrer" target="_blank">@OverledgerDev</a>
               <a href="https://x.com/gverdian" rel="noopener noreferrer" target="_blank">@gverdian</a>
               <span class="mono">QNT ${esc(QNT_CONTRACT)}</span>
             </p>
           </div>
         </footer>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
         ${stageMarkup()}
         ${searchMarkup()}
         ${chatMarkup()}
@@ -410,6 +444,23 @@ export class QntDesk {
       const id = route.id || location.hash.replace(/^#/, '');
       if (id && !id.startsWith('stage/')) document.getElementById(id)?.scrollIntoView({ block: 'start' });
     }
+    if (location.hash === '#donate') document.getElementById('donate')?.scrollIntoView();
+  }
+
+  private copyFallback(value: string, done: () => void): void {
+    const ta = document.createElement('textarea');
+    ta.value = value;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+    } catch {
+      /* clipboard unavailable */
+    }
+    ta.remove();
+    done();
   }
 
   private wireFilters(route: Route): void {
