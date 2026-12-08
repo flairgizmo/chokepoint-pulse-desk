@@ -15,64 +15,6 @@ function writeText(res: ServerResponse, status: number, body: string, type: stri
   res.end(body);
 }
 
-function chatDesk(): Plugin {
-  const handle = (req: IncomingMessage, res: ServerResponse, next: () => void): void => {
-    if (req.method === 'GET') {
-      void (async () => {
-        const { chatStatus } = await import('./src/modules/chatServer');
-        writeJson(res, 200, chatStatus());
-      })();
-      return;
-    }
-    if (req.method !== 'POST') {
-      next();
-      return;
-    }
-    const chunks: Buffer[] = [];
-    let received = 0;
-    req.on('data', (c) => {
-      received += c.length;
-      if (received > 24_000) {
-        res.statusCode = 413;
-        res.end('Payload too large');
-        req.destroy();
-        return;
-      }
-      chunks.push(Buffer.from(c));
-    });
-    req.on('end', () => {
-      void (async () => {
-        const { answerChat } = await import('./src/modules/chatServer');
-        const { sanitizeHistory, sanitizeQuestion } = await import('./src/modules/chatGuard');
-        let question = '';
-        let history: Array<{ role: 'user' | 'assistant'; content: string }> = [];
-        try {
-          const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}') as {
-            question?: string;
-            history?: Array<{ role: 'user' | 'assistant'; content: string }>;
-          };
-          question = sanitizeQuestion(parsed.question);
-          history = sanitizeHistory(parsed.history);
-        } catch {
-          question = '';
-        }
-        const reply = await answerChat(question, history);
-        writeJson(res, 200, reply);
-      })();
-    });
-  };
-
-  return {
-    name: 'qntdesk-chat',
-    configureServer(server) {
-      server.middlewares.use('/api/chat', handle);
-    },
-    configurePreviewServer(server) {
-      server.middlewares.use('/api/chat', handle);
-    },
-  };
-}
-
 function liveApis(): Plugin {
   const markets = (_req: IncomingMessage, res: ServerResponse): void => {
     void (async () => {
@@ -85,14 +27,10 @@ function liveApis(): Plugin {
   // /api/gnews no longer exist. The news page shows sourced filings only.
 
   const status = (_req: IncomingMessage, res: ServerResponse): void => {
-    void (async () => {
-      const { chatStatus } = await import('./src/modules/chatServer');
-      writeJson(res, 200, {
-        ok: true,
-        grok: chatStatus().grok,
-        endpoints: ['/api/chat', '/api/markets', '/api/status'],
-      });
-    })();
+    writeJson(res, 200, {
+      ok: true,
+      endpoints: ['/api/markets', '/api/status'],
+    });
   };
 
   const mount = (server: { middlewares: { use: (path: string, fn: (req: IncomingMessage, res: ServerResponse) => void) => void } }) => {
@@ -139,7 +77,7 @@ export default defineConfig({
   root: '.',
   publicDir: 'public',
   appType: 'spa',
-  plugins: [securityHeaders(), liveApis(), chatDesk()],
+  plugins: [securityHeaders(), liveApis()],
   server: {
     port,
     host: true,

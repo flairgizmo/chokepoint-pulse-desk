@@ -20,4 +20,3 @@ export const COINBASE_STATS = 'https://api.exchange.coinbase.com/products/QNT-US
 export const KRAKEN_QNT = 'https://api.kraken.com/0/public/Ticker?pair=QNTUSD';
 export const BINANCE_QNT = 'https://api.binance.com/api/v3/ticker/24hr?symbol=QNTUSDT';
 
-export const XAI_CHAT = 'https://api.x.ai/v1/chat/completions';

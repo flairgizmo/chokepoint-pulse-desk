@@ -1,6 +1,5 @@
 import { QNT_CONTRACT } from '../data/catalog';
 import { fetchMarkets, staleCache, type MarketPrint } from '../modules/markets';
-import { chatMarkup, wireChat } from './chat';
 import { mountMiniPlayer, resumeMiniPlayerIfPlaying } from './miniplayer';
 import { wirePlayer } from './player';
 import { mountGateway } from './gateway';
@@ -306,7 +305,6 @@ export class QntDesk {
           </div>
         </footer>
         <div class="toast" id="toast" role="status" aria-live="polite"></div>
-        ${chatMarkup()}
       </div>`;
   }
 
@@ -318,7 +316,6 @@ export class QntDesk {
       const open = nav.classList.toggle('is-open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    wireChat(this.root);
     this.wireGateway();
     this.wireMotionBeds();
     if (route.name === 'podcast' || route.name === 'episode') wirePlayer(this.root);

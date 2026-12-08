@@ -176,5 +176,8 @@
   "ecbPioneer": "https://quant.network/news/quant-selected-as-a-pioneer-partner-in-the-european-central-banks-digital-euro-project/",
   "verdianFfnews": "https://ffnews.com/news/fintech-connects-with-gilbert-verdian-ceo-and-founder-quant-network",
   "patentEp": "https://patents.google.com/patent/EP3493141A1",
-  "patentUsMulti": "https://patents.google.com/patent/US12695634B2"
+  "patentUsMulti": "https://patents.google.com/patent/US12695634B2",
+  "trustTagUs": "https://patents.google.com/patent/US20200014543A1/en",
+  "trustTagWo": "https://patentscope.wipo.int/search/en/WO2018115883",
+  "trustTagOverledger": "https://lacuna.tiptreesystems.com/work/blockchain-interoperability-landscape"
 }
