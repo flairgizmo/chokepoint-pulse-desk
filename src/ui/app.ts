@@ -220,6 +220,7 @@ export class QntDesk {
             </details>
           </nav>
           <div class="top-tools">
+            <a class="donate-top" href="/donate" target="_blank" rel="noopener" aria-label="Donate to QNT Desk, opens in a new tab">Donate</a>
             <span class="social-links">
               <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">YouTube</a>
               <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">Instagram</a>
@@ -243,6 +244,7 @@ export class QntDesk {
             <a href="/research">Research</a>
             <a href="/standards">Standards</a>
             <a href="/glossary">Glossary</a>
+            <a href="/donate">Donate</a>
           </div>
         </header>
         <div class="market-bar">

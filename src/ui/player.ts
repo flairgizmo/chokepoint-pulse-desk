@@ -208,7 +208,7 @@ export function relatedEpisodeCard(id: string): string {
   const ep = episodeById(id);
   if (!ep) return '';
   return `<a class="pod-tease" href="/podcast/${esc(ep.id)}">
-    <img src="${esc(ep.posterSrc)}" alt="" width="640" height="360" />
+    <img src="${esc(ep.posterSrc)}" alt="" width="640" height="360" loading="lazy" decoding="async" />
     <span>
       <p class="kicker">Podcast · Episode ${String(ep.n).padStart(2, '0')}</p>
       <strong>${esc(ep.title)}</strong>

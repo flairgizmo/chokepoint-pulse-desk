@@ -1,10 +1,17 @@
 # News thumbnails — article images (local files)
 
-All images below are local files in this folder (`public/visuals/news/`), downloaded
-from the linked article pages on 2026-12-08. Nothing is hotlinked. Each file is a
-JPEG, max 720 px wide, quality ~80 (ffmpeg `-q:v 4`).
+All images below are local files in this folder (`public/visuals/news/`),
+downloaded from the linked article pages. Nothing is hotlinked. Each file is
+a JPEG, max 720 px wide, quality ~80 (ffmpeg `-q:v 4` or Pillow q80).
 
-## Mapped
+As of 2026-12-08, **every news card uses its article's own image**, except
+the three flagged below (two CoinDesk articles whose images are bot-blocked
+everywhere, and the Mondelli thesis page, which has no image at all) — those
+three use new AI-generated stand-ins, clearly marked, and must be replaced
+with the real article image if it ever becomes fetchable (a live-browser
+pass over the CoinDesk pages may recover the two CoinDesk images).
+
+## Mapped — real article images
 
 | id | article URL | image URL used | local file |
 |----|-------------|----------------|------------|
@@ -17,6 +24,17 @@ JPEG, max 720 px wide, quality ~80 (ffmpeg `-q:v 4`).
 | patent-order | https://patents.google.com/patent/US11842335B2/en | https://patentimages.storage.googleapis.com/30/ce/ed/ff6afe93457161/US11842335-20231212-D00000.png (first lead img; page has no og:image) | patent-order.jpg (241×120, 6,341 B) |
 | tasca-risk | https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2020.00039/full | https://www.frontiersin.org/api/ipx/w=1200&f=png&v=5/https://www.frontiersin.org/files/Articles/541026/fbloc-03-00039-HTML/image_m/fbloc-03-00039-g001.jpg (og:image) | tasca-risk.jpg (529×546, 41,249 B) |
 | rosalind-concluded | https://www.bis.org/about/bisih/topics/cbdc/rosalind.htm | https://www.bis.org/themes/custom/bis/src/assets/images/meta-default.jpg (og:image) | rosalind-concluded.jpg (720×376, 46,324 B) |
+| bitcoin-post-quantum | https://www.tradingview.com/news/the_block:aa9f5062a094b:0-bitcoin-developers-detail-post-quantum-upgrade-as-industry-giants-pledge-support-for-security-efforts/ (The Block story, 7 Dec 2026) | article og:image via the news autopilot run, 2026-12-08 | bitcoin-post-quantum.jpg (720×405, 16,522 B) |
+| http-402 | https://quant.network/news/how-quant-is-connecting-agentic-ai-payments-to-the-banking-system/ | og:image recovered from the Wayback Machine snapshot 20261115164742: https://quant.network/assets/uploads/2026/07/Fusion-x402-Payments-1.png | http-402.jpg (720×527, 27,875 B) |
+| mcp-flows | https://quant.network/perspectives/flow-applications-build-once-deploy-everywhere/ | og:image recovered from the Wayback Machine snapshot 20261115164743: https://quant.network/assets/uploads/2026/05/connected-blockchains_image.png | mcp-flows.jpg (720×507, 28,240 B) |
+| three-layer | https://quant.network/perspectives/the-three-layer-digital-money-architecture/ | og:image recovered from the Wayback Machine snapshot 20261115164743: https://quant.network/assets/uploads/2026/04/ThreeLayerDigital_hero.png | three-layer.jpg (720×507, 28,249 B) |
+| trusted-node | https://quant.network/perspectives/the-trusted-node-program-whos-processing-your-transaction/ | og:image recovered from the Wayback Machine snapshot 20261115164341 (1280×937 variant): https://quant.network/assets/uploads/2026/10/TrustedNodeProgram_hero-image-1280x937.jpg | trusted-node.jpg (720×527, 66,090 B) |
+| boe-lab-not-live | https://quant.network/press-releases/quant-selected-to-participate-in-the-bank-of-englands-synchronisation-lab/ | og:image recovered from the Wayback Machine snapshot 20260214083051: https://quant.network/assets/uploads/2026/02/BoE-Synchronisation-Lab_Hero-Image.png | boe-lab-not-live.jpg (720×505, 22,842 B) |
+| ukf-roadmap | https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-sets-out-roadmap-accelerate-digital-market-adoption | og:image recovered via the Google Translate proxy of the article page (direct fetch is 403): https://www.ukfinance.org.uk/sites/default/files/2024-03/DMP%20Block.png | ukf-roadmap.jpg (600×300, 32,992 B) |
+| ukf-report | https://www.ukfinance.org.uk/policy-and-guidance/reports/building-digital-markets-future | og:image recovered from the Wayback Machine snapshot 20261112105301: https://www.ukfinance.org.uk/sites/default/files/2024-07/gettyimages-1770654774.jpg | ukf-report.jpg (720×405, 56,787 B) |
+| rln-to-gbtd | https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-announces-live-pilot-phase-deliver-tokenised-sterling | og:image recovered from the Wayback Machine snapshot 20261118142444: https://www.ukfinance.org.uk/sites/default/files/2024-10/GettyImages-2149585752.jpg | rln-to-gbtd.jpg (720×494, 40,944 B) |
+| iso-decade | https://www.iso.org/standard/82098.html | No article og:image beyond the generic ISO logo. Used the standard's own cover thumbnail from the Wayback Machine snapshot 20260715124947: https://www.iso.org/modules/iso-jahia-service-module/img/iso-standard-cover-thumbnail.png — presented centred on a navy canvas (720×420) because the source is portrait 200×287. | iso-decade.jpg (720×420, 10,126 B) |
+| oracle-fabric | https://blogs.oracle.com/blockchain/unveiling-oracle-blockchain-platform-digital-assets-edition-accelerate-innovation-in-finance-and-other-industries | og:image recovered from the Wayback Machine snapshot 20260416214702: https://blogs.oracle.com/blockchain/wp-content/uploads/sites/72/2025/10/Oracle-Blockchain-Platform-Digital-Assets-Edition.png | oracle-fabric.jpg (720×405, 72,627 B) |
 
 ### Quality flags (kept, but parent may want to drop)
 
@@ -27,27 +45,39 @@ JPEG, max 720 px wide, quality ~80 (ffmpeg `-q:v 4`).
 - **patent-order**: genuine patent figure, but low resolution (241×120 source).
 - **clearstream-euroclear-network**: stock-style puzzle/circuit image; it is the article
   page's lead image (hosted on sister site globalcustodian.com), not a logo.
+- **iso-decade**: the cover thumbnail is small (200×287) and presented on a navy
+  canvas; better than the generic ISO logo, but low resolution.
 
-## FAILED — no local file (generated `note-<id>.jpg` should stay in place)
+## AI-GENERATED STAND-INS — replace with the real article image if it becomes fetchable
 
-- **ice-usdc-margin** — CoinDesk returned HTTP 429 (rate-limited) on every fetch
-  attempt (urllib and curl, two rounds). Article:
-  https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours
-- **trusted-node** — quant.network returns HTTP 403 via Cloudflare JS challenge
-  ("One moment, please"); wp-json also blocked; no Wayback Machine snapshot.
-- **http-402** — quant.network, same Cloudflare 403; no Wayback snapshot.
-- **mcp-flows** — quant.network, same Cloudflare 403; no Wayback snapshot.
-- **three-layer** — quant.network, same Cloudflare 403; no Wayback snapshot.
-- **boe-lab-not-live** — quant.network, same Cloudflare 403; no Wayback snapshot.
-- **ukf-roadmap** — ukfinance.org.uk returns HTTP 403 (bot block); no Wayback snapshot.
-- **ukf-report** — ukfinance.org.uk returns HTTP 403 (bot block); no Wayback snapshot.
-- **rln-to-gbtd** — ukfinance.org.uk returns HTTP 403 (bot block); no Wayback snapshot.
-- **iso-decade** — iso.org returns HTTP 403 (bot block); no Wayback snapshot.
-- **oracle-fabric** — blogs.oracle.com returns HTTP 403 (bot block); no Wayback snapshot.
+- **ice-usdc-margin** — CoinDesk returned HTTP 429 on every fetch attempt
+  (curl, two rounds, Google Translate proxy, Jina reader, Wayback — no
+  snapshot exists). Stand-in: AI-generated NYSE trading floor with a glowing
+  dollar coin (media-generation-news-ice-usdc-margin, 2026-12-08).
+  Article: https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours
+- **chainalysis-gen-labs** — same CoinDesk 429 block, no Wayback snapshot.
+  Stand-in: AI-generated illustration of AI agents exchanging payment tokens
+  (media-generation-news-chainalysis-gen-labs, 2026-12-08).
+  Article: https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal
 - **mondelli-thesis** — page fetched (HTTP 200) but contains no real image: no
-  og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. Nothing usable
-  on the page. Article: https://webthesis.biblio.polito.it/id/eprint/6575
+  og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. There is
+  no article image to recover. Stand-in: AI-generated library desk with a
+  laptop showing a rising chart (media-generation-news-mondelli-thesis,
+  2026-12-08).
+  Article: https://webthesis.biblio.polito.it/id/eprint/6575
 
-Note: the blocked pages (quant.network, ukfinance.org.uk, iso.org, blogs.oracle.com,
-CoinDesk 429) may be fetchable from a real browser session — a live-browser retry
-could recover those 11. Do not substitute random images for them.
+## Other thumbnails (not news cards)
+
+- Film / desk-note / podcast thumbnails (`public/visuals/thumbs/`,
+  `public/podcast/stills/`) were regenerated 2026-12-08 as distinct scenes:
+  each has a unique palette + motif + gold-Q placement, no baked-in text
+  (the card HTML already shows the title). Verified by perceptual hash:
+  zero near-duplicate pairs across all 152 site images. The 4 film
+  thumbnails that are real YouTube thumbnails were left untouched.
+- `public/visuals/stills/hero.jpg` was replaced 2026-12-08 with a new golden
+  gateway-arch scene (it was previously byte-different but visually
+  identical to `public/brand/qntdesk-og.jpg`).
+- `public/brand/qntdesk-logo.png` was deleted 2026-12-08: it was
+  byte-identical to `qntdesk-icon.png` and referenced nowhere.
+- Original template thumbnails are backed up in `.thumbs-backup-v2/`
+  (not committed).

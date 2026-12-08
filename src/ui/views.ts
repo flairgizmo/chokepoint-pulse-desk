@@ -57,9 +57,13 @@ function pill(href: string, label: string, hover: string, kind: 'primary' | 'gho
   return `<a class="btn btn-${kind}" href="${esc(href)}"><span class="btn-swap"><span>${esc(label)}</span><span>${esc(hover)}</span></span><span class="btn-arrow" aria-hidden="true">↗</span></a>`;
 }
 
-function visualBed(id: VisualId, cls = 'visual-bed'): string {
+function visualBed(id: VisualId, cls = 'visual-bed', eager = false): string {
   const src = `/visuals/stills/${id}.jpg`;
-  return `<img class="${esc(cls)}" src="${esc(src)}" alt="" width="1920" height="1080" decoding="async" />`;
+  // Responsive variants (480w / 960w) so phones never download the 1920px bed.
+  const srcset = `/visuals/stills/${id}-480.jpg 480w, /visuals/stills/${id}-960.jpg 960w, ${src} 1920w`;
+  const sizes = '(max-width: 640px) 480px, (max-width: 1100px) 960px, 1920px';
+  const loading = eager ? 'fetchpriority="high"' : 'loading="lazy"';
+  return `<img class="${esc(cls)}" src="${esc(src)}" srcset="${esc(srcset)}" sizes="${sizes}" alt="" width="1920" height="1080" decoding="async" ${loading} />`;
 }
 
 function constellation(): string {
@@ -175,7 +179,7 @@ function qntDeskFilms(): string {
       .map(
         (v) => `<li>
           <a class="film-card has-thumb${v.vertical ? ' is-vertical' : ''}" href="${esc(v.href)}" target="_blank" rel="noopener noreferrer">
-            <img src="${esc(v.thumb)}" alt="" width="${v.vertical ? 270 : 480}" height="${v.vertical ? 480 : 270}" loading="lazy" />
+            <img src="${esc(v.thumb)}" alt="" width="${v.vertical ? 270 : 480}" height="${v.vertical ? 480 : 270}" loading="lazy" decoding="async" />
             <div>
               <p class="kicker">${esc(v.vertical ? 'Short' : 'YouTube')}</p>
               <strong>${esc(v.title)}</strong>
@@ -285,7 +289,7 @@ function filmRail(): string {
       .map(
         (f) => `<li>
           <a class="film-card${f.thumb ? ' has-thumb' : ''}" href="${esc(f.href)}" target="_blank" rel="noopener noreferrer">
-            <img src="${esc(f.thumb ?? '/visuals/stills/gateway.jpg')}" alt="" width="480" height="270" loading="lazy" />
+            <img src="${esc(f.thumb ?? '/visuals/stills/gateway.jpg')}" alt="" width="480" height="270" loading="lazy" decoding="async" />
             <div>
               <p class="kicker">${esc(f.kind)}</p>
               <strong>${esc(f.title)}</strong>
@@ -398,6 +402,23 @@ const NEWS_THUMBS = new Set([
   'patent-order',
   'tasca-risk',
   'rosalind-concluded',
+  // Recovered 2026-12-08 (see public/visuals/news/MAPPING.md): real article
+  // images via Wayback Machine snapshots, plus ukf-roadmap via the
+  // article page itself. Three CoinDesk/thesis images could not be
+  // recovered from the article and use new AI-generated stand-ins instead.
+  'ice-usdc-margin',
+  'chainalysis-gen-labs',
+  'trusted-node',
+  'ukf-roadmap',
+  'ukf-report',
+  'http-402',
+  'mcp-flows',
+  'three-layer',
+  'boe-lab-not-live',
+  'rln-to-gbtd',
+  'iso-decade',
+  'oracle-fabric',
+  'mondelli-thesis',
 ]);
 
 function storyArt(id: string, _era: NoteEra): string {
@@ -459,7 +480,7 @@ function noteCard(n: NotePost, featured = false): string {
   const external = href.startsWith('http');
   const teaser = n.body.length > 140 ? `${n.body.slice(0, 140).trim()}…` : n.body;
   return `<a class="note-card news-card${featured ? ' is-feature' : ''}" data-era="${esc(n.era)}" href="${esc(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>
-    <img class="note-art" src="${esc(storyArt(n.id, n.era))}" alt="" width="720" height="420" loading="lazy" />
+    <img class="note-art" src="${esc(storyArt(n.id, n.era))}" alt="" width="720" height="420" loading="lazy" decoding="async" />
     <p class="kicker">${esc(n.kicker)} · ${esc(n.era)}</p>
     <h3>${esc(n.title)}</h3>
     <p>${esc(teaser)}</p>
@@ -507,7 +528,7 @@ function featuredStory(): string {
   const n = featuredNote();
   return `<section class="featured-note">
     ${kicker('Featured news')}
-    <img class="visual-bed" src="/visuals/stories/city.jpg" alt="" width="1920" height="1080" decoding="async" />
+    <img class="visual-bed" src="/visuals/stories/city.jpg" srcset="/visuals/stories/city-480.jpg 480w, /visuals/stories/city-960.jpg 960w, /visuals/stories/city.jpg 1920w" sizes="(max-width: 640px) 480px, (max-width: 1100px) 960px, 1920px" alt="" width="1920" height="1080" decoding="async" loading="lazy" />
     <div class="featured-grid">
       ${noteCard(n, true)}
       <div class="featured-aside">
@@ -600,7 +621,7 @@ export function renderHome(): string {
   return `
     <section class="masthead masthead-lockup">
       <div class="hero-stage">
-        ${visualBed('hero', 'hero-bed')}
+        ${visualBed('hero', 'hero-bed', true)}
         <canvas id="gateway" class="gateway-stage" role="img" aria-label="Interactive three-layer digital money lattice. Drag to orbit. Click a layer."></canvas>
         <p class="tess-hint" data-gateway-hint>Drag to orbit the three layers. Click a ring. Overledger is the lattice.</p>
       </div>

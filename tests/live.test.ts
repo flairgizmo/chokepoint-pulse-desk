@@ -81,7 +81,8 @@ describe('Brand mark', () => {
     expect(svg).toContain('#EAF1FF');
     expect(existsSync('public/brand/qntdesk-lockup.jpg')).toBe(true);
     expect(existsSync('public/brand/qntdesk-icon.png')).toBe(true);
-    expect(existsSync('public/brand/qntdesk-logo.png')).toBe(true);
+    // qntdesk-logo.png was deleted 2026-12-08: it was byte-identical to
+    // qntdesk-icon.png and referenced nowhere. The icon is the one raster mark.
     expect(existsSync('public/brand/qntdesk-og.jpg')).toBe(true);
     expect(existsSync('public/visuals/beds/hero.mp4')).toBe(true);
     expect(existsSync('public/visuals/beds/gateway.mp4')).toBe(true);

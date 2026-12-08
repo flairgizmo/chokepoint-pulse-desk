@@ -34,7 +34,10 @@ export function mountTesseract(canvas: HTMLCanvasElement): () => void {
 
   const resize = (): void => {
     const r = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR lower on touch devices: the lattice is decorative and a
+    // phone GPU does not need a 3x backing store for it.
+    const coarse = window.matchMedia('(pointer: coarse)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
     canvas.width = Math.max(1, Math.floor(r.width * dpr));
     canvas.height = Math.max(1, Math.floor(r.height * dpr));
   };
@@ -96,15 +99,6 @@ export function mountTesseract(canvas: HTMLCanvasElement): () => void {
     ctx.shadowBlur = 0;
   };
 
-  const tick = (): void => {
-    if (spin) {
-      ay += spin;
-      aw += spin * 0.7;
-    }
-    draw();
-    raf = requestAnimationFrame(tick);
-  };
-
   const onDown = (ev: PointerEvent): void => {
     dragging = true;
     lastX = ev.clientX;
@@ -128,6 +122,30 @@ export function mountTesseract(canvas: HTMLCanvasElement): () => void {
 
   resize();
   window.addEventListener('resize', resize);
+  // Pause the animation loop while the hero is off-screen: the lattice is
+  // decorative, and a phone should not burn battery animating it unseen.
+  let visible = true;
+  const io = new IntersectionObserver(
+    (entries) => {
+      const entry = entries[0];
+      visible = entry ? entry.isIntersecting : true;
+      if (visible && !raf) raf = requestAnimationFrame(tick);
+    },
+    { threshold: 0 },
+  );
+  io.observe(canvas);
+  const tick = (): void => {
+    if (!visible) {
+      raf = 0;
+      return;
+    }
+    if (spin) {
+      ay += spin;
+      aw += spin * 0.7;
+    }
+    draw();
+    raf = requestAnimationFrame(tick);
+  };
   canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerup', onUp);
@@ -136,6 +154,7 @@ export function mountTesseract(canvas: HTMLCanvasElement): () => void {
   raf = requestAnimationFrame(tick);
 
   return () => {
+    io.disconnect();
     cancelAnimationFrame(raf);
     window.removeEventListener('resize', resize);
     canvas.removeEventListener('pointerdown', onDown);
