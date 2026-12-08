@@ -88,20 +88,112 @@ export function answerFromDesk(question: string): ChatReply {
       mode: 'sourced',
     };
   }
+  const glossaryHit = (id: string, href: string): ChatReply | null => {
+    const hit = GLOSSARY.find((t) => t.id === id);
+    if (!hit) return null;
+    return {
+      text: `${hit.term}: ${hit.body}`,
+      cites: [{ label: hit.term, href }],
+      mode: 'sourced',
+    };
+  };
+  if (/\bsatp\b/.test(lower)) {
+    return (
+      glossaryHit('satp', '/standards#satp-method') ?? {
+        text: 'SATP is the IETF Secure Asset Transfer Protocol. It moves an asset between networks in stages 0–3, with two-phase commit inside stage 3.',
+        cites: [{ label: 'Standards', href: '/standards' }],
+        mode: 'sourced',
+      }
+    );
+  }
+  if (/\bfusion\b/.test(lower)) {
+    return (
+      glossaryHit('fusion', '/technology') ?? {
+        text: 'Fusion is Quant’s Layer 2.5 multi-ledger rollup. It sits across chains rather than on one L1, and is distinct from the Overledger gateway OS.',
+        cites: [{ label: 'The stack', href: '/technology' }],
+        mode: 'sourced',
+      }
+    );
+  }
+  if (/\bpayscript\b/.test(lower)) {
+    return (
+      glossaryHit('payscript', '/technology') ?? {
+        text: 'PayScript is Quant’s programmability layer, named in the GBTD stack.',
+        cites: [{ label: 'The stack', href: '/technology' }],
+        mode: 'sourced',
+      }
+    );
+  }
+  if (/tokeni[sz]ed deposit/.test(lower)) {
+    return {
+      text: 'A tokenised deposit is a commercial-bank deposit recorded as a token. The bank still owes the holder — it is not a CBDC and not a stablecoin. GBTD tokens are liabilities of Barclays, HSBC, Lloyds Bank, NatWest, Nationwide and Santander.',
+      cites: [
+        { label: 'Liability test', href: '/cbdc' },
+        { label: 'GBTD — Programmes', href: '/programmes#gbtd' },
+      ],
+      mode: 'sourced',
+    };
+  }
+  if (/\brln\b|regulated liability/.test(lower)) {
+    return (
+      glossaryHit('rln', '/programmes') ?? {
+        text: 'RLN is the Regulated Liability Network, the 2024 UK industry rehearsal that GBTD builds on.',
+        cites: [{ label: 'Programmes', href: '/programmes' }],
+        mode: 'sourced',
+      }
+    );
+  }
+  if (/quantnet|quant connect/.test(lower)) {
+    const hit = GLOSSARY.find((t) => t.id === (lower.includes('connect') ? 'quant-connect' : 'quantnet'));
+    if (hit) {
+      return {
+        text: `${hit.term}: ${hit.body}`,
+        cites: [{ label: hit.term, href: '/technology' }],
+        mode: 'sourced',
+      };
+    }
+  }
+  if (/verdian/.test(lower)) {
+    const person = PEOPLE.find((p) => p.id === 'verdian');
+    if (person) {
+      return {
+        text: `${person.name}, ${person.role}: ${person.bio}`,
+        cites: [{ label: person.name, href: '/people#verdian' }],
+        mode: 'sourced',
+      };
+    }
+  }
 
   // "What is X?" goes to the glossary next: one sourced definition beats a
   // keyword pile-up, and the answer stays on the record. The three handlers
   // above keep their canonical answers for the desk's core topics.
-  const whatIs = lower.match(/^(?:what is|what's|what are|define|meaning of)\s+(.+?)[?.!]?$/);
+  const whatIs = lower.match(/^(?:what is|what's|what are|define|meaning of|who is|who's)\s+(.+?)[?.!]?$/);
   if (whatIs) {
-    const term = whatIs[1].trim();
-    const hit = GLOSSARY.find(
-      (t) => t.term.toLowerCase() === term || t.term.toLowerCase().replace(/^the /, '') === term,
-    );
+    const term = whatIs[1]
+      .trim()
+      .replace(/^(?:the|a|an)\s+/i, '')
+      .trim();
+    const norm = (s: string): string => s.toLowerCase().replace(/^(?:the|a|an)\s+/i, '').trim();
+    const hit =
+      GLOSSARY.find((t) => norm(t.term) === norm(term)) ??
+      GLOSSARY.find((t) => norm(t.term).includes(norm(term)) || norm(term).includes(norm(t.term))) ??
+      GLOSSARY.map((t) => ({ t, s: score(`${t.term} ${t.body}`, term) }))
+        .filter((x) => x.s >= 2)
+        .sort((a, b) => b.s - a.s)[0]?.t;
     if (hit) {
       return {
         text: `${hit.term}: ${hit.body}`,
         cites: [{ label: hit.term, href: `/glossary#${hit.id}` }],
+        mode: 'sourced',
+      };
+    }
+    const person = PEOPLE.map((p) => ({ p, s: score(`${p.name} ${p.role} ${p.bio}`, term) }))
+      .filter((x) => x.s >= 2)
+      .sort((a, b) => b.s - a.s)[0]?.p;
+    if (person) {
+      return {
+        text: `${person.name}, ${person.role}: ${person.bio}`,
+        cites: [{ label: person.name, href: `/people#${person.id}` }],
         mode: 'sourced',
       };
     }

@@ -92,6 +92,102 @@ function constellation(): string {
   </section>`;
 }
 
+function qntDeskFilms(): string {
+  const videos: Array<{ title: string; href: string; meta: string; thumb: string; vertical?: boolean }> = [
+    {
+      title: 'The UK Just Put Dates on Tokenisation — 18 Initiatives, One Roadmap',
+      href: 'https://youtu.be/nyoC-PAmrSE',
+      meta: 'Video 1 · 3:38 · Follow-up to the FCA / Bank of England roadmap',
+      thumb: '/visuals/yt-video1.jpg',
+    },
+    {
+      title: 'Lloyds Just Put Tokenised Deposits in a Wallet — A UK First',
+      href: 'https://youtu.be/xZBk-VPkm8Y',
+      meta: 'Video 2 · 4:21 · The first private digital asset wallet from a UK bank',
+      thumb: '/visuals/yt-video2.jpg',
+    },
+    {
+      title: 'AI Agents Are Starting to Pay — Chainalysis, BlackRock and the Machine-Native Economy',
+      href: 'https://youtu.be/IIIE0XoO6PU',
+      meta: 'Video 3 · 11:17 · x402 and machine-to-machine payments',
+      thumb: '/visuals/yt-video3.jpg',
+    },
+    {
+      title: 'Bank Money Just Went Retail — HSBC RedCoin and Stripe’s Stablecoin Cards',
+      href: 'https://youtu.be/VViQFk6V-es',
+      meta: 'Video 4 · 9:07 · Tokenised deposits reach the high street',
+      thumb: '/visuals/yt-video4.jpg',
+    },
+    {
+      title: 'The Market’s Plumbing Is Going Onchain — DTCC, Broadridge and the Tokenised Share’s Vote',
+      href: 'https://youtu.be/zDhnT9XdTKg',
+      meta: 'Video 5 · 11:40 · Proxy voting for DTC-tokenised equities',
+      thumb: '/visuals/yt-video5.jpg',
+    },
+    {
+      title: 'The Quantum Upgrade Is Being Built — Bitcoin’s Post-Quantum Blueprint',
+      href: 'https://youtu.be/mkzmM-XjVsw',
+      meta: 'Video 6 · 15:32 · The 7 December design, Binance’s move, the BN254 warning',
+      thumb: '/visuals/yt-video6.jpg',
+    },
+    {
+      title: 'Stablecoins Become Collateral — ICE, USDC and the 21 December Rule Change',
+      href: 'https://youtu.be/1ljJ8koxyps',
+      meta: 'Video 7 · 10:04 · USDC accepted as margin at ICE Futures U.S.',
+      thumb: '/visuals/yt-video7.jpg',
+    },
+    {
+      title: 'The UK Just Put Dates on Tokenisation',
+      href: 'https://www.youtube.com/shorts/oANgK3INWYI',
+      meta: 'Short · 0:58 · From Video 1',
+      thumb: '/visuals/yt-short-1a.jpg',
+      vertical: true,
+    },
+    {
+      title: 'Settlement in Central Bank Money — Synchronisation 2028',
+      href: 'https://www.youtube.com/shorts/T_9P3MMIO_U',
+      meta: 'Short · 0:41 · From Video 1',
+      thumb: '/visuals/yt-short-1b.jpg',
+      vertical: true,
+    },
+    {
+      title: 'Lloyds Just Put Tokenised Deposits in a Wallet',
+      href: 'https://www.youtube.com/shorts/vbm1UrDYudg',
+      meta: 'Short · 0:57 · From Video 2',
+      thumb: '/visuals/yt-short-2a.jpg',
+      vertical: true,
+    },
+    {
+      title: 'Lloyds’ Track Record: Tokenised Gilt, Then a $750,000 Visa Pilot',
+      href: 'https://www.youtube.com/shorts/FESo35NWbD8',
+      meta: 'Short · 0:33 · From Video 2',
+      thumb: '/visuals/yt-short-2b.jpg',
+      vertical: true,
+    },
+  ];
+  return `<section class="film-rail">
+    ${kicker('QNT Desk on YouTube')}
+    <div class="section-head">
+      <h2 class="display">The desk’s own videos.</h2>
+      <p class="lede-sm">Each video follows an Instagram post in detail. Thumbnails are real frames from the videos themselves.</p>
+    </div>
+    <ul class="film-grid">${videos
+      .map(
+        (v) => `<li>
+          <a class="film-card has-thumb${v.vertical ? ' is-vertical' : ''}" href="${esc(v.href)}" target="_blank" rel="noopener noreferrer">
+            <img src="${esc(v.thumb)}" alt="" width="${v.vertical ? 270 : 480}" height="${v.vertical ? 480 : 270}" loading="lazy" />
+            <div>
+              <p class="kicker">${esc(v.vertical ? 'Short' : 'YouTube')}</p>
+              <strong>${esc(v.title)}</strong>
+              <span>${esc(v.meta)}</span>
+            </div>
+          </a>
+        </li>`,
+      )
+      .join('')}</ul>
+  </section>`;
+}
+
 function filmRail(): string {
   const films: Array<{ title: string; href: string; who: string; kind: string; thumb?: string }> = [
     {
@@ -288,8 +384,23 @@ function wordmarkLi(label: string, href: string): string {
   return `<li class="wordmark">${tile}<a href="${esc(href)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a></li>`;
 }
 
+// News thumbnails taken from the actual linked articles (see
+// public/visuals/news/MAPPING.md). Items without a real article image keep
+// their generated note thumbnail.
+const NEWS_THUMBS = new Set([
+  'dtcc-broadridge-vote',
+  'clearstream-euroclear-network',
+  'lloyds-wallet',
+  'fca-boe-roadmap',
+  'hmt-digit',
+  'sibos-miami-note',
+  'patent-order',
+  'tasca-risk',
+  'rosalind-concluded',
+]);
+
 function storyArt(id: string, _era: NoteEra): string {
-  // One distinct thumbnail per note, generated for this desk.
+  if (NEWS_THUMBS.has(id)) return `/visuals/news/${id}.jpg`;
   return `/visuals/thumbs/note-${id}.jpg`;
 }
 
@@ -507,6 +618,7 @@ export function renderHome(): string {
     </section>
 
     ${constellation()}
+    ${qntDeskFilms()}
     ${filmRail()}
     ${latestStrip()}
     ${featuredStory()}
@@ -567,18 +679,7 @@ export function renderHome(): string {
   ${dykBlock()}
 
   <section class="support-strip" id="donate">
-    ${kicker('Donate to QNT Desk')}
-    <h2 class="display">Donate to QNT Desk</h2>
-    <p>Donations are optional and keep the research going.</p>
-    <ul class="donate-list">
-      <li><span class="kicker">QNT / ETH (ERC-20)</span><code>0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD</code><img src="/brand/donate-qr-qnt-eth.png" alt="QR code for QNT / ETH donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD">Copy</button></li>
-      <li><span class="kicker">Bitcoin (BTC)</span><code>bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz</code><img src="/brand/donate-qr-btc.png" alt="QR code for Bitcoin donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz">Copy</button></li>
-      <li><span class="kicker">Solana (SOL)</span><code>911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw</code><img src="/brand/donate-qr-sol.png" alt="QR code for Solana donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="911rhAbnvrVZion9nS7N2BbKxDTWbNRQCELvMR5dXtcw">Copy</button></li>
-    </ul>
-    <p class="social-row">
-      <a href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">QNTDesk Instagram</a>
-      <a href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">QNTDesk YouTube</a>
-    </p>
+    <p class="donate-line"><strong>Donate to QNT Desk</strong> — donations are optional and keep the research going. <a class="text-link" href="/donate">See the addresses →</a></p>
   </section>
   `;
 }
@@ -601,23 +702,13 @@ export function renderVision(): string {
   const featuredIds = new Set(['philosophy', 'future', 'era']);
   const featured = all.filter((c) => featuredIds.has(c.id));
   const rest = all.filter((c) => !featuredIds.has(c.id));
-  const flips = featured
-    .map((c, i) => {
-      const teaser = c.body.length > 160 ? `${c.body.slice(0, 160).trim()}…` : c.body;
-      return `<article class="flip-card" style="--d:${i}">
-        <div class="flip-inner">
-          <div class="flip-face">
-            ${kicker(c.kicker)}
-            <h3 class="display">${esc(c.title)}</h3>
-            <p>${esc(teaser)}</p>
-            <p class="tiny">Click to open the essay</p>
-          </div>
-          <div class="flip-face flip-back">
-            ${kicker(c.kicker)}
-            <h3>${esc(c.title)}</h3>
-            <p>${esc(c.body)}</p>
-          </div>
-        </div>
+  const cards = featured
+    .map((c) => {
+      return `<article class="panel vision-card">
+        ${kicker(c.kicker)}
+        <h3>${esc(c.title)}</h3>
+        <p>${esc(c.body)}</p>
+        <a class="text-link" href="/vision#${esc(c.id)}">Read the essay →</a>
       </article>`;
     })
     .join('');
@@ -631,8 +722,8 @@ export function renderVision(): string {
     </div>
     <section class="vision-deck">
       ${kicker('Three essays')}
-      <h2 class="display">Turn a card. <span class="display-mute">The argument is underneath.</span></h2>
-      <div class="flip-grid">${flips}</div>
+      <h2>Three short essays. The argument, in plain words.</h2>
+      <div class="vision-grid">${cards}</div>
     </section>`;
   return `${pageHero(
     'Vision',
@@ -1091,8 +1182,8 @@ function renderCalendar(compact = false): string {
   }).join('');
   return `<section class="calendar">
     ${kicker('Upcoming')}
-    <h2 class="display">Miami is <span class="display-mute">next</span></h2>
-    <p>Quant at Sibos, stand DISL51, with Murex on stage — posted from @quantnetwork. DIGIT gilt is the Treasury, speaking at the UK Finance launch on 8 September. The speech does not name Quant; it is the same week’s landscape.</p>
+    <h2 class="display">What is <span class="display-mute">next</span></h2>
+    <p>USDC becomes margin at ICE Futures U.S. on 21 December. The DIGIT gilt is the Treasury’s Q1 2027 date for wholesale digital markets — the speech does not name Quant, but it is the same landscape.</p>
     <ul class="cal-grid">${items}</ul>
   </section>`;
 }
@@ -1109,9 +1200,9 @@ function renderThisMonth(compact = false): string {
     </li>`;
   }).join('');
   return `<section class="calendar month-rail">
-    ${kicker('September 2026')}
-    <h2 class="display">This month <span class="display-mute">on Quant</span></h2>
-    <p>Quant’s Trusted Node essay. UK Finance naming GBTD as UK innovation. Sibos in Miami still ahead.</p>
+    ${kicker('The record')}
+    <h2 class="display">Latest <span class="display-mute">on Quant</span></h2>
+    <p>December 2026: USDC becomes margin at ICE, DTCC and Broadridge put proxy voting onchain, Clearstream and Euroclear plan a joint network, Lloyds opens a tokenised-deposit wallet, and the FCA and Bank of England publish their tokenisation roadmap. September’s filings stay on the record below.</p>
     <ul class="month-cards">${items}</ul>
   </section>`;
 }
@@ -1187,7 +1278,7 @@ export function renderPodcast(): string {
   return `${pageHero(
     'Podcast',
     'Twenty conversations on Quant,',
-    'James Hale and Amelia Crowe tell the Quant story in order — from ISO and the 2018 whitepaper to live sterling. Two voices, every episode. They remember the rooms as they go: the gate, the banks, the standard, the token.',
+    'James Hale and Amelia Crowe tell the Quant story in order — from ISO and the 2018 whitepaper to live sterling. One voice throughout, the same narrator as the QNT Desk YouTube videos. They remember the rooms as they go: the gate, the banks, the standard, the token.',
     'from the beginning.',
   )}${playerMarkup(first)}${filmRail()}`;
 }

@@ -1,6 +1,11 @@
 import { answerFromDesk, type ChatTurn } from '../modules/assistant';
 import { esc } from './html';
 
+// Ask the Desk: a free, local question box. Every answer comes only from
+// this desk's own sourced record — chapters, the research library, the
+// glossary, people, quotes and field notes. No paid API, no key, no account.
+// If the record does not cover a question, it says so instead of guessing.
+
 const PROMPTS = [
   'What is GBTD?',
   'What is Overledger?',
@@ -11,7 +16,7 @@ const PROMPTS = [
   'Who is Gilbert Verdian?',
   'What is a tokenised deposit?',
 ];
-const STORE = 'qntdesk.grok.v1';
+const STORE = 'qntdesk.ask.v1';
 
 interface StoredCite {
   label: string;
@@ -56,16 +61,16 @@ function saveStore(next: ChatStore): void {
 export function chatMarkup(): string {
   return `<aside class="grok" id="grok">
     <button type="button" class="grok-launch" data-grok-toggle aria-expanded="false" aria-controls="grok-panel">
-      <img class="grok-mark" src="/brand/grok-mark.png" width="36" height="36" alt="" />
-      <span class="grok-label">Ask Grok</span>
+      <img class="grok-mark" src="/brand/qntdesk-mark.svg" width="36" height="36" alt="" />
+      <span class="grok-label">Ask the Desk</span>
     </button>
     <div class="grok-panel" id="grok-panel" hidden>
       <header>
         <div class="grok-head">
-          <img class="grok-mark" src="/brand/grok-mark.png" width="32" height="32" alt="" />
+          <img class="grok-mark" src="/brand/qntdesk-mark.svg" width="32" height="32" alt="" />
           <div>
-            <p class="kicker">Ask Grok</p>
-            <p class="subtle" data-grok-status>A research companion for Overledger, GBTD, QNT and the rooms around them. It remembers this visit.</p>
+            <p class="kicker">Ask the Desk</p>
+            <p class="subtle" data-grok-status>Free, no account, no key. Answers come only from this desk’s sourced record — Overledger, GBTD, QNT and the rooms around them. It remembers this visit.</p>
           </div>
         </div>
         <div class="grok-tools">
@@ -83,7 +88,7 @@ export function chatMarkup(): string {
         </li>
       </ol>
       <form id="grok-form">
-        <label class="sr-only" for="grok-input">Ask Grok</label>
+        <label class="sr-only" for="grok-input">Ask the Desk</label>
         <input id="grok-input" type="text" autocomplete="off" maxlength="2000" placeholder="What is GBTD?" />
         <button type="submit" class="btn btn-primary">Ask</button>
       </form>
@@ -102,7 +107,6 @@ export function wireChat(root: HTMLElement): void {
 
   const store = loadStore();
   const history: ChatTurn[] = store.turns.map((t) => ({ role: t.role, content: t.text }));
-  const statusLine = root.querySelector('[data-grok-status]');
 
   const persist = (): void => {
     saveStore({
@@ -141,16 +145,6 @@ export function wireChat(root: HTMLElement): void {
   }
   if (store.min) aside.classList.add('is-min');
 
-  void fetch('/api/chat')
-    .then((r) => (r.ok ? r.json() : null))
-    .then((s: { grok?: boolean } | null) => {
-      if (!statusLine) return;
-      statusLine.textContent = s?.grok
-        ? 'Grok is live on this desk — grounded in the record, with the live QNT print and the official wire. It keeps this conversation as you change pages.'
-        : 'Answers come from the record until a host key is set. I still remember what you asked on this visit.';
-    })
-    .catch(() => undefined);
-
   const setOpen = (open: boolean): void => {
     panel.hidden = !open;
     if (open) aside.classList.remove('is-min');
@@ -181,7 +175,7 @@ export function wireChat(root: HTMLElement): void {
     scope.querySelectorAll<HTMLButtonElement>('[data-grok-prompt]').forEach((btn) => {
       btn.addEventListener('click', () => {
         setOpen(true);
-        void ask(btn.dataset.grokPrompt ?? btn.textContent ?? '');
+        ask(btn.dataset.grokPrompt ?? btn.textContent ?? '');
       });
     });
   };
@@ -195,55 +189,21 @@ export function wireChat(root: HTMLElement): void {
     input.focus();
   });
 
-  const ask = async (q: string) => {
+  const ask = (q: string): void => {
     if (!q) return;
     input.value = '';
     setOpen(true);
     paint('user', q);
     history.push({ role: 'user', content: q });
+    // Answered locally, from the record — no server round trip, no key.
     const local = answerFromDesk(q);
-    const thinking = document.createElement('li');
-    thinking.className = 'grok-assistant grok-thinking';
-    thinking.innerHTML = '<p>Reading the record…</p>';
-    log.appendChild(thinking);
-    log.scrollTop = log.scrollHeight;
-    form.setAttribute('aria-busy', 'true');
-    const askBtn = form.querySelector('button');
-    if (askBtn) askBtn.setAttribute('disabled', 'true');
-    try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ question: q.slice(0, 2000), history: history.slice(-8) }),
-        signal: AbortSignal.timeout(22_000),
-      });
-      if (res.ok) {
-        const data = (await res.json()) as { text?: string; cites?: StoredCite[]; mode?: string };
-        if (data.text) {
-          thinking.remove();
-          paint('assistant', data.text, data.cites ?? local.cites);
-          history.push({ role: 'assistant', content: data.text });
-          if (statusLine && data.mode === 'live') {
-            statusLine.textContent =
-              'Grok is live on this desk — grounded in the record, names and titles attached. It remembers this thread.';
-          }
-          return;
-        }
-      }
-    } catch {
-      /* sourced fallback */
-    } finally {
-      thinking.remove();
-      form.removeAttribute('aria-busy');
-      if (askBtn) askBtn.removeAttribute('disabled');
-    }
     paint('assistant', local.text, local.cites);
     history.push({ role: 'assistant', content: local.text });
   };
 
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
-    void ask(input.value.trim());
+    ask(input.value.trim());
   });
 
   bindPromptChips(root);

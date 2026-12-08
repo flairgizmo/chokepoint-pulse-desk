@@ -311,7 +311,6 @@ export class QntDesk {
     wireChat(this.root);
     this.wireGateway();
     this.wireMotionBeds();
-    this.wireFlips();
     if (route.name === 'podcast' || route.name === 'episode') wirePlayer(this.root);
     if (route.name === 'markets') this.hydrateMarkets();
     if (route.name === 'news') {
@@ -389,19 +388,6 @@ export class QntDesk {
     const canvas = this.root.querySelector<HTMLCanvasElement>('#gateway');
     if (!canvas) return;
     this.tessDispose = mountGateway(canvas);
-  }
-
-  private wireFlips(): void {
-    this.root.querySelectorAll<HTMLElement>('.flip-card').forEach((card) => {
-      card.addEventListener('click', () => card.classList.toggle('is-flipped'));
-      card.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Enter' || ev.key === ' ') {
-          ev.preventDefault();
-          card.classList.toggle('is-flipped');
-        }
-      });
-      card.tabIndex = 0;
-    });
   }
 
   private wireMotionBeds(): void {

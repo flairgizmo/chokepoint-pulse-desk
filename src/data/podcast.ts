@@ -32,13 +32,21 @@ export const HOSTS: Record<HostId, { name: string; title: string; voice: string 
   james: {
     name: 'James Hale',
     title: 'QntDesk correspondent',
-    voice: 'en-GB-RyanNeural',
+    voice: 'avocado_v2:vd2_quivering_oak',
   },
   amelia: {
     name: 'Amelia Crowe',
     title: 'QntDesk correspondent',
-    voice: 'en-GB-SoniaNeural',
+    voice: 'avocado_v2:vd2_quivering_oak',
   },
+};
+
+// One narrator voice for every episode — Fretful Oak, the same voice as the
+// QNT Desk YouTube narration. Durations are the real re-voiced lengths
+// (December 2026), rounded to the nearest minute.
+const EPISODE_MINUTES: Record<number, number> = {
+  1: 7, 2: 7, 3: 7, 4: 6, 5: 6, 6: 6, 7: 6, 8: 7, 9: 6, 10: 6,
+  11: 6, 12: 6, 13: 6, 14: 6, 15: 5, 16: 5, 17: 5, 18: 6, 19: 6, 20: 7,
 };
 
 export interface TalkLine {
@@ -350,7 +358,7 @@ function ep(
     host,
     hostName: h.name,
     hostTitle: h.title,
-    minutes: 5,
+    minutes: EPISODE_MINUTES[n] ?? 6,
     published,
     related,
     bed,
