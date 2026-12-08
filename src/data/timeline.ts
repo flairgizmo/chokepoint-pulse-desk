@@ -64,6 +64,15 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'sec-broker-custody',
+    date: '2026-12-08',
+    source: 'SEC',
+    title: 'SEC proposes broker-dealers hold crypto for customers',
+    body: 'The SEC proposed amendments to its broker-dealer financial responsibility rules that would let one registered broker-dealer hold a customer’s traditional securities, tokenised securities and non-security crypto assets — with a 2% haircut for GENIUS Act payment stablecoins and a proposed Rule 15c3-6 for possession and control. A proposal, not a final rule: 60 days of public comment follow Federal Register publication.',
+    href: 'secBrokerCustody',
+    lane: 'Official',
+  },
+  {
     id: 'bitcoin-post-quantum',
     date: '2026-12-07',
     source: 'The Block',

@@ -581,7 +581,7 @@ function latestStrip(): string {
   const month = [...THIS_MONTH].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title)).slice(0, 3)
     .map((n) => {
       const stamp = dateStamp(n.date);
-      return `<li class="month-card">
+      return `<li class="month-card" id="${esc(n.id)}">
         <time datetime="${esc(n.date)}"><span class="day">${esc(stamp.day)}</span><span class="rest">${esc(stamp.rest)}</span></time>
         <p class="mono">${esc(n.source)}</p>
         <h3>${esc(n.title)}</h3>
@@ -948,28 +948,28 @@ export function renderPatents(): string {
     <p class="source-row">${extLink(sources.patentUs, 'US11842335B2')} ${extLink(sources.patentEp, 'EP3493141B1')} ${extLink(sources.patentUsMulti, 'US12695634B2')} ${extLink(sources.patentJp, 'Japanese patent')}</p>
   </section>
   <section class="patent-families">
-    <details class="reveal chapter patent-family" open>
+    <details class="reveal chapter patent-family" id="family-1" open>
       <summary>${kicker('Family 1 · Blockchain communications and ordering')}<h2>One agreed order, across different blockchains</h2></summary>
       <div class="reveal-body">
         <p>Keeps one agreed record of the order in which transactions happened across different blockchains, with verification checkpoints written back onto the chains so the record can be audited and replayed if a chain forks. Inventors: Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca — the same four authors of the 2018 Overledger whitepaper. Six grants: JP7273053B2 (May 2023), US11842335B2 (6 February 2024), EP3493141B1 (24 July 2024), JP7657255B2, US12614167B2 (28 April 2026) and CN111433803B; EP4390821A3 and CN118967246A are pending.</p>
         <p><strong>What it is useful for:</strong> wherever the sequence of events across separate ledgers must be provable — which payment arrived first, audit trails for regulators, ordering in multi-ledger settlement. Its value may be under-recognised precisely because it is plumbing: every cross-ledger settlement quietly depends on ordering.</p>
       </div>
     </details>
-    <details class="reveal chapter patent-family">
+    <details class="reveal chapter patent-family" id="family-2">
       <summary>${kicker('Family 2 · Secure multi distributed ledger system')}<h2>An instruction carried out, correctly, across ledgers</h2></summary>
       <div class="reveal-body">
         <p>Executes instructions across ledgers: an instruction posted on one ledger is verified and executed, with verification published back onto a ledger. Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Granted: US12695634B2 (28 July 2026). A Japanese grant reported in January 2026 protects Fusion’s rollup technology — the full Japanese grant number was not verified in the public record, so no number is claimed for it.</p>
         <p><strong>What it is useful for:</strong> multi-ledger execution — the Fusion rollup claim — where one instruction has to be carried out across ledgers and the carrying-out itself has to be provable afterwards.</p>
       </div>
     </details>
-    <details class="reveal chapter patent-family">
+    <details class="reveal chapter patent-family" id="family-3">
       <summary>${kicker('Family 3 · API server for DLT interoperability')}<h2>One API request, many ledgers</h2></summary>
       <div class="reveal-body">
         <p>An API server for DLT interoperability, where a single API request triggers requests to multiple distributed ledgers. Described by Quant (February 2026). No patent number was verified, so it is recorded descriptively with no number claimed — the least-recognised of the three families, and the one most often overstated elsewhere.</p>
         <p><strong>What it is useful for:</strong> the gateway pattern itself — one request in, coordinated work across ledgers out — which is what Overledger sells as a product.</p>
       </div>
     </details>
-    <details class="reveal chapter patent-family" open>
+    <details class="reveal chapter patent-family" id="trusttag" open>
       <summary>${kicker('Filed 2016 · Identity authentication · Not granted')}<h2>TrustTag — the fingerprint that proves who you are talking to</h2></summary>
       <div class="reveal-body">
         <p>TrustTag is Quant's fingerprinting and verification technology. A fingerprint here is a hash — a short, unique digital fingerprint made from a piece of information. Quant's business paper describes it as a technology that lets developers assign digital fingerprints to real-world things — internet addresses, documents, physical goods — in a way that is secure and cannot be denied later. It was invented by Colin Paterson to solve counterfeiting in supply chains, grew into fraud prevention, and became a key component of Overledger.</p>
@@ -985,7 +985,7 @@ export function renderPatents(): string {
   <section class="block">
     ${kicker('Seven verified grants')}
     <h2 class="display">The grants, by number.</h2>
-    <ol class="grant-list">${grantRows}</ol>
+    <ol class="grant-list" id="grants">${grantRows}</ol>
   </section>
   <section class="block">
     ${kicker('The papers')}
@@ -1288,7 +1288,7 @@ function sourcedNews(): string {
 function renderCalendar(compact = false): string {
   const items = CALENDAR.map((e) => {
     const stamp = dateStamp(e.when);
-    return `<li class="cal-card">
+    return `<li class="cal-card" id="${esc(e.id)}">
       <time datetime="${esc(e.when)}"><span class="day">${esc(stamp.day)}</span><span class="rest">${esc(stamp.rest)}</span></time>
       <p class="mono">${esc(e.where)}</p>
       <h3>${esc(e.title)}</h3>
@@ -1307,7 +1307,7 @@ function renderCalendar(compact = false): string {
 function renderThisMonth(compact = false): string {
   const items = THIS_MONTH.map((n) => {
     const stamp = dateStamp(n.date);
-    return `<li class="month-card">
+    return `<li class="month-card" id="${esc(n.id)}">
       <time datetime="${esc(n.date)}"><span class="day">${esc(stamp.day)}</span><span class="rest">${esc(stamp.rest)}</span></time>
       <p class="mono">${esc(n.source)} · ${esc(n.lane)}</p>
       <h3>${esc(n.title)}</h3>

@@ -457,6 +457,14 @@ main [id] {
   scroll-margin-top: 5.5rem;
 }
 
+/* A deep-linked item is highlighted so the reader lands on the exact thing. */
+.month-card:target,
+.cal-card:target,
+details.chapter:target {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
 @media (max-width: 640px) {
   .top-bar {
     gap: 0.75rem;

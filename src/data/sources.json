@@ -111,12 +111,12 @@
   "rileyVotingPdf": "/library/riley-voting-dlt.pdf",
   "rileyVotingNow": "https://ideas.repec.org/a/now/fntmic/0700000071.html",
   "rileyKcl": "https://kclpure.kcl.ac.uk/portal/en/persons/luke.riley/",
-  "rileyShareholder": "https://kclpure.kcl.ac.uk/portal/en/publications/using-distributed-ledger-technology-for-shareholder-rights-management",
+  "rileyShareholder": "https://aamas.csc.liv.ac.uk/Proceedings/aamas2018/pdfs/p1986.pdf",
   "satpRecovery": "https://datatracker.ietf.org/doc/html/draft-belchior-satp-gateway-recovery",
   "satpViews": "https://datatracker.ietf.org/doc/html/draft-ramakrishna-satp-views-addresses",
   "satpUseCases": "https://datatracker.ietf.org/doc/html/draft-ramakrishna-sat-use-cases",
   "satpDocs": "https://datatracker.ietf.org/wg/satp/documents/",
-  "cactiWhitepaper": "https://github.com/hyperledger/cacti/blob/main/whitepaper/whitepaper.md",
+  "cactiWhitepaper": "https://github.com/hyperledger-cacti/cacti/blob/main/docs/docs/whitepaper/whitepaper.md",
   "wesHardaker": "https://datatracker.ietf.org/person/wjhns1@hardakers.net",
   "satpImplGuide": "https://datatracker.ietf.org/doc/html/draft-song-satp-implementation-guide",
   "satpExchange": "https://datatracker.ietf.org/doc/html/draft-marstein-satp-asset-exchange",
@@ -179,5 +179,6 @@
   "patentUsMulti": "https://patents.google.com/patent/US12695634B2",
   "trustTagUs": "https://patents.google.com/patent/US20200014543A1/en",
   "trustTagWo": "https://patentscope.wipo.int/search/en/WO2018115883",
-  "trustTagOverledger": "https://lacuna.tiptreesystems.com/work/blockchain-interoperability-landscape"
+  "trustTagOverledger": "https://lacuna.tiptreesystems.com/work/blockchain-interoperability-landscape",
+  "secBrokerCustody": "https://www.sec.gov/newsroom/speeches-statements/atkins-120826-statement-proposed-amendments-broker-dealer-financial-responsibility-rules-applied-crypto-assets"
 }

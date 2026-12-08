@@ -54,6 +54,9 @@ export class QntDesk {
     window.addEventListener('popstate', () => this.render());
     window.addEventListener('hashchange', () => {
       if (location.hash.startsWith('#mission/')) this.go('/', true);
+      // A hash-only change (back/forward, or a pasted anchor on a loaded
+      // page) does not re-render, so scroll to the anchor here.
+      else this.scrollToHash();
     });
     document.addEventListener('click', (ev) => {
       const target = ev.target as HTMLElement;
@@ -379,7 +382,44 @@ export class QntDesk {
       const id = route.id || location.hash.replace(/^#/, '');
       if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
     }
-    if (location.hash === '#donate') document.getElementById('donate')?.scrollIntoView();
+    // Deep links: a URL hash (#fca-boe-roadmap, #family-1, #grants, a chapter
+    // id) must land on that exact item once the SPA has rendered. Open any
+    // closed <details> ancestors first so the item is visible, then scroll.
+    // This covers #donate too (the support strip carries id="donate").
+    this.scrollToHash();
+  }
+
+  private scrollToHash(): void {
+    try {
+      const hashId = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (hashId && !hashId.startsWith('mission/')) {
+        const target = document.getElementById(hashId);
+        if (target) {
+          if (target instanceof HTMLDetailsElement) target.open = true;
+          let anc = target.parentElement;
+          while (anc) {
+            if (anc instanceof HTMLDetailsElement) anc.open = true;
+            anc = anc.parentElement;
+          }
+          // Instant, not smooth: the page sets scroll-behavior: smooth, and
+          // a smooth scroll's destination goes stale while lazy images above
+          // the target load and push it down. An instant jump lets the
+          // browser's scroll anchoring keep the target in place instead.
+          target.scrollIntoView({ block: 'start', behavior: 'instant' });
+          // Re-assert once the layout above has settled, unless the reader
+          // has scrolled away meanwhile (scrollY moved) or the anchor
+          // changed. A stale smooth scroll is what stranded readers before.
+          const y = window.scrollY;
+          window.setTimeout(() => {
+            if (window.scrollY === y && document.getElementById(hashId) === target) {
+              target.scrollIntoView({ block: 'start', behavior: 'instant' });
+            }
+          }, 900);
+        }
+      }
+    } catch {
+      // A malformed hash is not a reason to break the page.
+    }
   }
 
   private copyFallback(value: string, done: () => void): void {
