@@ -81,20 +81,8 @@ function liveApis(): Plugin {
     })().catch((err) => writeJson(res, 502, { status: 'degraded', error: String(err) }));
   };
 
-  const news = (_req: IncomingMessage, res: ServerResponse): void => {
-    void (async () => {
-      const { fetchNewsRiver } = await import('./src/modules/news');
-      writeJson(res, 200, await fetchNewsRiver());
-    })().catch((err) => writeJson(res, 502, { status: 'degraded', items: [], error: String(err) }));
-  };
-
-  const gnews = (_req: IncomingMessage, res: ServerResponse): void => {
-    void (async () => {
-      const { fetchGoogleNewsXml } = await import('./src/modules/news');
-      const xml = await fetchGoogleNewsXml();
-      writeText(res, 200, xml, 'application/rss+xml; charset=utf-8');
-    })().catch(() => writeText(res, 502, 'News proxy failed', 'text/plain; charset=utf-8'));
-  };
+  // News river removed 2026-12-08 with src/modules/news.ts: /api/news and
+  // /api/gnews no longer exist. The news page shows sourced filings only.
 
   const status = (_req: IncomingMessage, res: ServerResponse): void => {
     void (async () => {
@@ -102,15 +90,13 @@ function liveApis(): Plugin {
       writeJson(res, 200, {
         ok: true,
         grok: chatStatus().grok,
-        endpoints: ['/api/chat', '/api/markets', '/api/news', '/api/gnews', '/api/status'],
+        endpoints: ['/api/chat', '/api/markets', '/api/status'],
       });
     })();
   };
 
   const mount = (server: { middlewares: { use: (path: string, fn: (req: IncomingMessage, res: ServerResponse) => void) => void } }) => {
     server.middlewares.use('/api/markets', markets);
-    server.middlewares.use('/api/news', news);
-    server.middlewares.use('/api/gnews', gnews);
     server.middlewares.use('/api/status', status);
   };
 

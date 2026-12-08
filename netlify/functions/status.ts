@@ -5,7 +5,7 @@ export default async (req: Request): Promise<Response> => {
   return Response.json({
     ok: true,
     grok: chatStatus().grok,
-    endpoints: ['/api/chat', '/api/markets', '/api/news', '/api/gnews', '/api/status'],
+    endpoints: ['/api/chat', '/api/markets', '/api/status'],
   });
 };
 

@@ -1,5 +1,6 @@
 import { episodeById, episodeByN, episodesInOrder, type Episode } from '../data/podcast';
 import { esc } from './html';
+import { loadMiniState, pauseMiniPlayerAudio, recordPlayback, showMiniEpisode } from './miniplayer';
 
 function fmtTime(sec: number): string {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -44,7 +45,7 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
     )
     .join('');
   return `
-    <section class="player" data-player data-audio="${esc(ep.audioSrc)}" data-next="${next ? `/podcast/${esc(next.id)}` : ''}">
+    <section class="player" data-player data-episode="${esc(ep.id)}" data-audio="${esc(ep.audioSrc)}" data-next="${next ? `/podcast/${esc(next.id)}` : ''}">
       <div class="player-stage">
         <img class="player-still" src="${esc(ep.posterSrc)}" alt="" width="1920" height="1080" />
         <canvas class="player-wave" data-wave aria-hidden="true"></canvas>
@@ -94,6 +95,8 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
 export function wirePlayer(root: HTMLElement): void {
   const box = root.querySelector<HTMLElement>('[data-player]');
   if (!box) return;
+  const ep = episodeById(box.dataset.episode ?? '');
+  if (!ep) return;
   const audio = box.querySelector('audio');
   const play = box.querySelector<HTMLButtonElement>('[data-play]');
   const seek = box.querySelector<HTMLInputElement>('[data-seek]');
@@ -103,6 +106,21 @@ export function wirePlayer(root: HTMLElement): void {
   if (!audio || !play || !seek || !time || !rate) return;
 
   audio.src = box.dataset.audio ?? '';
+
+  // Resume where the mini player (or this page, before a navigation) left off.
+  const saved = loadMiniState();
+  if (saved && saved.episodeId === ep.id && saved.time > 0) {
+    const applySaved = (): void => {
+      try {
+        audio.currentTime = saved.time;
+      } catch {
+        /* metadata not ready */
+      }
+      paint();
+    };
+    if (audio.readyState >= 1) applySaved();
+    else audio.addEventListener('loadedmetadata', applySaved, { once: true });
+  }
 
   const paint = (): void => {
     const dur = audio.duration || 0;
@@ -152,10 +170,17 @@ export function wirePlayer(root: HTMLElement): void {
 
   const setPlaying = (on: boolean): void => {
     if (on) {
+      // The mini player owns playback across route changes: hand it the
+      // episode, stop its own audio so nothing plays twice, and let this
+      // player sound until the next navigation.
+      pauseMiniPlayerAudio();
+      showMiniEpisode(ep);
+      recordPlayback(ep.id, audio.currentTime, true);
       void audio.play();
       play.textContent = 'Pause';
     } else {
       audio.pause();
+      recordPlayback(ep.id, audio.currentTime, false);
       play.textContent = 'Play';
     }
   };
@@ -172,13 +197,21 @@ export function wirePlayer(root: HTMLElement): void {
   seek.addEventListener('input', () => {
     if (!audio.duration) return;
     audio.currentTime = (Number(seek.value) / 1000) * audio.duration;
+    recordPlayback(ep.id, audio.currentTime, !audio.paused);
   });
 
   rate.addEventListener('change', () => {
     audio.playbackRate = Number(rate.value);
   });
 
-  audio.addEventListener('timeupdate', paint);
+  let lastRecorded = 0;
+  audio.addEventListener('timeupdate', () => {
+    paint();
+    if (!audio.paused && Date.now() - lastRecorded > 1000) {
+      lastRecorded = Date.now();
+      recordPlayback(ep.id, audio.currentTime, true);
+    }
+  });
   audio.addEventListener('loadedmetadata', paint);
   audio.addEventListener('waiting', () => play.classList.add('is-loading'));
   audio.addEventListener('canplay', () => play.classList.remove('is-loading'));
@@ -189,6 +222,7 @@ export function wirePlayer(root: HTMLElement): void {
   });
   audio.addEventListener('ended', () => {
     play.textContent = 'Play';
+    recordPlayback(ep.id, 0, false);
     const href = box.dataset.next;
     if (href) window.location.assign(href);
   });

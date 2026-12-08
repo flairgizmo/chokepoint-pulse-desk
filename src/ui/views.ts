@@ -23,7 +23,6 @@ import { featuredNote, notesForEra, notesFromDesk, noteById, type NoteEra, type 
 import { episodesInOrder, episodeById, episodeByN } from '../data/podcast';
 import { CALENDAR, GBTD_BANKS, MONEY_LAYERS, OFFICIAL_VOICES, SATP_STAGES, THIS_MONTH, TIMELINE } from '../data/timeline';
 import type { MarketPrint } from '../modules/markets';
-import type { NewsRiver } from '../modules/news';
 import { esc, extLink, fmtMoney, fmtPct, fmtQty } from './html';
 import { markFor } from '../data/marks';
 import { playerMarkup, relatedEpisodeCard } from './player';
@@ -342,20 +341,52 @@ function quoteRail(page?: string, limit = 6): string {
 }
 
 function stackVisual(): string {
-  const rungs = [
-    ['apps', 'Flow Applications', 'MCP-callable workflows. Agents and humans run the same steps.'],
-    ['script', 'PayScript', 'Programmability at the account. Named in the GBTD stack.'],
-    ['fusion', 'Fusion', 'Layer 2.5 multi-ledger rollup. Trusted Node is who processes it.'],
-    ['gate', 'Overledger · QuantNet', 'Gateway OS. The bank-facing name for the same architecture.'],
-    ['ledgers', 'Ledgers & rails', 'Fabric, Ethereum, Corda, RTGS, SWIFT, Faster Payments. The gateway maps; it does not replace.'],
+  // Accordion: click a rung to highlight it and open its fuller explanation;
+  // the app shell closes the other rungs. Copy is from the site's own
+  // chapters (fusion, payscript-flow, oracle, not-l1, connectors, dlt-platforms).
+  const rungs: Array<[string, string, string, string]> = [
+    [
+      'apps',
+      'Flow Applications',
+      'MCP-callable workflows. Agents and humans run the same steps.',
+      'Flow Applications package Overledger connectivity as reusable workflows. Every Flow Application auto-exposes MCP tool definitions — natural-language hints, risk classifications, idempotency flags — so the same steps a human runs in Quant Connect can be run by Claude Desktop, Cursor, or a headless agent. MCP itself is an open protocol, not a Quant product.',
+    ],
+    [
+      'script',
+      'PayScript',
+      'Programmability at the account. Named in the GBTD stack.',
+      'PayScript is Quant’s published programming layer for programmable money, named in the GBTD stack. At the UK Finance Digital Innovation Summit (30 June 2026) Quant demonstrated it live: a parent account mints tokenised deposits into a subsidiary when its balance falls below a threshold — milliseconds, no phone call, no reconciliation queue. That is programmable commercial-bank money, not a Bank of England product.',
+    ],
+    [
+      'fusion',
+      'Fusion',
+      'Layer 2.5 multi-ledger rollup. Trusted Node is who processes it.',
+      'Fusion is Quant’s multi-ledger rollup — a “Layer 2.5” — connecting dozens of networks in one execution environment, live on mainnet since June 2026. Fusion apps are the shippable unit. A 2026 Japanese patent, Quant says, protects the multi-DLT token method behind it. The Trusted Node Program is Quant’s own account of who is allowed to process a transaction on that network: KYC-verified operators in chosen jurisdictions.',
+    ],
+    [
+      'gate',
+      'Overledger · QuantNet',
+      'Gateway OS. The bank-facing name for the same architecture.',
+      'Overledger is the gateway operating system: it sits above ledgers and core systems the way TCP/IP sat above physical networks — a gateway, not a twelfth chain. QuantNet is the bank-facing product name for the same architecture, built on the architecture that underpins GBTD. Quant describes it as patented and ISO 20022-native, with governance, KYC, AML and audit trails claimed as embedded.',
+    ],
+    [
+      'ledgers',
+      'Ledgers & rails',
+      'Fabric, Ethereum, Corda, RTGS, SWIFT, Faster Payments. The gateway maps; it does not replace.',
+      'Banks typically run two or three platforms at once for different jobs: Ethereum for open smart contracts, Hyperledger Fabric for permissioned channels, Corda where data is shared only with the parties to a transaction, Besu for private Ethereum tooling — and RTGS, SWIFT and Faster Payments underneath. Overledger’s claim is to sit above all of them: map the instruction once, settle it on whichever ledger the job needs.',
+    ],
   ];
   return `<section class="stack-visual">
     ${kicker('The stack')}
     <h2 class="display">How the products sit. <span class="display-mute">One gate, many ledgers.</span></h2>
+    <p class="lede-sm">Click a product to open it — what it is, what it is for, and where it is used.</p>
     <ol class="stack-rungs">${rungs
       .map(
-        ([id, title, body]) =>
-          `<li data-rung="${esc(id)}"><strong>${esc(title)}</strong><span>${esc(body)}</span></li>`,
+        ([id, title, short, full]) =>
+          `<li><details class="stack-rung" data-rung="${esc(id)}"${id === 'gate' ? ' open' : ''}>
+            <summary><strong>${esc(title)}</strong><span>${esc(short)}</span></summary>
+            <div class="stack-more"><p>${esc(full)}</p></div>
+          </details></li>`,
       )
       .join('')}</ol>
   </section>`;
@@ -376,6 +407,8 @@ function dateStamp(iso: string): { day: string; rest: string } {
   }
   const quarter = /^(\d{4})-Q(\d)$/.exec(iso);
   if (quarter) return { day: `Q${quarter[2]}`, rest: quarter[1] };
+  const half = /^(\d{4})-H([12])$/.exec(iso);
+  if (half) return { day: `H${half[2]}`, rest: half[1] };
   return { day: iso, rest: '' };
 }
 
@@ -471,7 +504,7 @@ function dykBlock(): string {
     ${kicker('Did you know')}
     <h2 class="display">The future of money, <span class="display-mute">as a question.</span></h2>
     <ul class="dyk-list">${list}</ul>
-    <p><a class="text-link" href="/news">The official wire →</a></p>
+    <p><a class="text-link" href="/news">Sourced news →</a></p>
   </section>`;
 }
 
@@ -576,7 +609,7 @@ function podcastTease(): string {
   return `<section class="pod-home">
     ${kicker('Podcast')}
     <div class="section-head">
-      <h2 class="display">Twenty-nine conversations. The Quant story, from the beginning.</h2>
+      <h2 class="display">Thirty conversations. The Quant story, from the beginning.</h2>
       <a class="text-link" href="/podcast">Start the series →</a>
     </div>
     <div class="pod-tease-grid">${cards}</div>
@@ -629,7 +662,7 @@ export function renderHome(): string {
       <div class="hero-split">
         <h1 class="display">The future of Quant is already in the banks. <span class="display-mute">The history is why it works.</span></h1>
         <div>
-          <p class="lede">Overledger is the gateway that lets money talk. QNT is the utility token of that network. GBTD is live tokenised sterling with Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. The rooms are named. The sterling is live. Adam explains the decade in twenty-nine conversations.</p>
+          <p class="lede">Overledger is the gateway that lets money talk. QNT is the utility token of that network. GBTD is live tokenised sterling with Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. The rooms are named. The sterling is live. Adam explains the decade in thirty conversations.</p>
           <div class="cta-row">
             ${pill('/news', 'Open the news', 'Official wire')}
             ${pill('/podcast', 'Start the series', 'From the beginning')}
@@ -696,6 +729,15 @@ export function renderHome(): string {
       <article class="panel"><span class="panel-n">04</span>${kicker('Tokenomics')}<h2 class="display">Why QNT exists</h2><p>An ERC-20, burned down in 2018. Overledger licences settle in it. Live price and circulating come from CoinGecko. Utility token, not equity.</p><a class="text-link" href="/markets#tokenomics">Markets →</a></article>
       <article class="panel"><span class="panel-n">05</span>${kicker('Stack')}<h2 class="display">Overledger, Fusion, PayScript</h2><p>Gateway OS, multi-ledger rollup, programming layer. Oracle and Murex sit on top of that sentence, not beside a new chain.</p><a class="text-link" href="/technology">The stack →</a></article>
       <article class="panel"><span class="panel-n">06</span>${kicker('Programmes')}<h2 class="display">The rooms Quant is already in</h2><p>LACChain in 2021. Rosalind in 2023. GBTD in 2025. Dentsu Soken, Murex, the Bank of England lab in 2026. A chronology of rooms, each one named.</p><a class="text-link" href="/programmes">Programmes →</a></article>
+    </section>
+
+    <section class="patent-strip">
+      ${kicker('Patents')}
+      <div class="section-head">
+        <h2 class="display">Three families. Seven grants. <span class="display-mute">The plumbing, named.</span></h2>
+        <a class="text-link" href="/patents">Patents →</a>
+      </div>
+      <p class="lede-sm">The ordering patent (US11842335B2, EP3493141B1, JP7273053B2 and three more grants), the multi-ledger execution patent (US12695634B2), and the API-server family — what each covers, what it is useful for, and the less-recognised ones.</p>
     </section>
 
   ${dykBlock()}
@@ -801,17 +843,20 @@ export function renderProgrammes(): string {
       <p class="source-row">${extLink(sources.bisHome, 'BIS')} ${extLink(sources.rosalindBis, 'Rosalind')}</p>
       </div>
     </details>`;
-  const chapters = chaptersNewestFirst('programmes').map(chapterCard).join('');
+  const chapters = chaptersNewestFirst('programmes').filter((c) => c.id !== 'partnerships');
+  const index = chaptersFor('programmes').find((c) => c.id === 'partnerships');
+  const indexCard = index ? chapterCard(index) : '';
+  const chapterList = chapters.map(chapterCard).join('');
   return `${pageHero(
     'Named pilots and named labs',
     'Where Quant is already',
-    'GBTD is live as a UK tokenised-deposit experiment with Quant as technology partner. Murex is a named Overledger integration. Rosalind was a 2023 BIS × Bank of England API experiment Quant says it supplied as a vendor — concluded. The 2026 Bank of England lab is a simulated RT2.',
+    'GBTD is live as a UK tokenised-deposit experiment with Quant as technology partner. Murex is a named Overledger integration. The Clearing House selected Quant in September 2026 for its On-Chain Money Initiative, due in H1 2027. Rosalind was a 2023 BIS × Bank of England API experiment Quant says it supplied as a vendor — concluded. The 2026 Bank of England lab is a simulated RT2.',
     'in the room.',
     'sterling',
   )}
     ${quoteRail('programmes', 24)}
     ${filterBox('prog-search', 'Search programmes, banks, labs…', '')}
-    <div class="chapter-stack" id="prog-grid">${extra}${chapters}</div>
+    <div class="chapter-stack" id="prog-grid">${extra}${indexCard}${chapterList}</div>
     ${renderThisMonth()}
     ${renderCalendar()}
     ${dykBlock()}`;
@@ -850,6 +895,12 @@ export function renderStandards(): string {
     'future',
   )}
   ${quoteRail('standards')}
+  <section class="chapter patent-callout">
+    ${kicker('Patents')}
+    <h2>Three families. Seven grants. <span class="display-mute">The plumbing, named.</span></h2>
+    <p>The ordering patent, the multi-ledger execution patent and the API-server family — with every verified grant number — now have their own page.</p>
+    <p><a class="text-link" href="/patents">Patents →</a></p>
+  </section>
   <section class="satp-lab" id="satp-method">
     ${kicker('Verify, initiate, lock, then 2PC')}
     <h2 class="display">SATP’s two-phase commit sits inside stage 3 — not instead of the stages.</h2>
@@ -862,6 +913,80 @@ export function renderStandards(): string {
     </ul>
   </section>
   <div class="chapter-stack">${chaptersFor('standards').map(chapterCard).join('')}</div>
+  ${dykBlock()}`;
+}
+
+export function renderPatents(): string {
+  const patentPapers = ['patent-us', 'patent-ep', 'patent-us-multi', 'patent-jp', 'patent-app', 'hargreaves-vocalink']
+    .map((id) => paperById(id))
+    .filter((p): p is Paper => Boolean(p))
+    .map(paperCard)
+    .join('');
+  const grants: Array<{ family: string; no: string; when: string; covers: string }> = [
+    { family: '1', no: 'JP7273053B2', when: 'May 2023', covers: 'Ordering — Japan' },
+    { family: '1', no: 'US11842335B2', when: '6 February 2024', covers: 'Ordering — United States' },
+    { family: '1', no: 'EP3493141B1', when: '24 July 2024', covers: 'Ordering — Europe' },
+    { family: '1', no: 'JP7657255B2', when: '—', covers: 'Ordering — Japan' },
+    { family: '1', no: 'US12614167B2', when: '28 April 2026', covers: 'Ordering — United States' },
+    { family: '1', no: 'CN111433803B', when: '—', covers: 'Ordering — China' },
+    { family: '2', no: 'US12695634B2', when: '28 July 2026', covers: 'Multi-ledger execution — United States' },
+  ];
+  const grantRows = grants
+    .map(
+      (g) => `<li class="grant"><span class="n">Family ${esc(g.family)}</span><div><h3>${esc(g.no)}</h3><p>${esc(g.covers)} · granted ${esc(g.when)}</p></div></li>`,
+    )
+    .join('');
+  return `${pageHero(
+    'Patents',
+    'Three families, seven grants,',
+    'The architecture is protected by three patent families, with grants in the US, Europe, Japan and China. Patents are claims, not deployments — and the ordering family is the plumbing every cross-ledger settlement quietly depends on.',
+    'the plumbing, named.',
+    'london',
+  )}
+  <section class="chapter patent-intro">
+    <p>Family 1 proves what happened and in what order. Family 2 proves an instruction was carried out correctly across ledgers. Family 3 is described by Quant but no patent number was verified, so it is recorded descriptively with no number claimed. The social-media figure of “9 granted, 7 pending” is unverified and is not used here.</p>
+    <p class="source-row">${extLink(sources.patentUs, 'US11842335B2')} ${extLink(sources.patentEp, 'EP3493141B1')} ${extLink(sources.patentUsMulti, 'US12695634B2')} ${extLink(sources.patentJp, 'Japanese patent')}</p>
+  </section>
+  <section class="patent-families">
+    <details class="reveal chapter patent-family" open>
+      <summary>${kicker('Family 1 · Blockchain communications and ordering')}<h2>One agreed order, across different blockchains</h2></summary>
+      <div class="reveal-body">
+        <p>Keeps one agreed record of the order in which transactions happened across different blockchains, with verification checkpoints written back onto the chains so the record can be audited and replayed if a chain forks. Inventors: Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca — the same four authors of the 2018 Overledger whitepaper. Six grants: JP7273053B2 (May 2023), US11842335B2 (6 February 2024), EP3493141B1 (24 July 2024), JP7657255B2, US12614167B2 (28 April 2026) and CN111433803B; EP4390821A3 and CN118967246A are pending.</p>
+        <p><strong>What it is useful for:</strong> wherever the sequence of events across separate ledgers must be provable — which payment arrived first, audit trails for regulators, ordering in multi-ledger settlement. Its value may be under-recognised precisely because it is plumbing: every cross-ledger settlement quietly depends on ordering.</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family">
+      <summary>${kicker('Family 2 · Secure multi distributed ledger system')}<h2>An instruction carried out, correctly, across ledgers</h2></summary>
+      <div class="reveal-body">
+        <p>Executes instructions across ledgers: an instruction posted on one ledger is verified and executed, with verification published back onto a ledger. Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Granted: US12695634B2 (28 July 2026). A Japanese grant reported in January 2026 protects Fusion’s rollup technology — the full Japanese grant number was not verified in the public record, so no number is claimed for it.</p>
+        <p><strong>What it is useful for:</strong> multi-ledger execution — the Fusion rollup claim — where one instruction has to be carried out across ledgers and the carrying-out itself has to be provable afterwards.</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family">
+      <summary>${kicker('Family 3 · API server for DLT interoperability')}<h2>One API request, many ledgers</h2></summary>
+      <div class="reveal-body">
+        <p>An API server for DLT interoperability, where a single API request triggers requests to multiple distributed ledgers. Described by Quant (February 2026). No patent number was verified, so it is recorded descriptively with no number claimed — the least-recognised of the three families, and the one most often overstated elsewhere.</p>
+        <p><strong>What it is useful for:</strong> the gateway pattern itself — one request in, coordinated work across ledgers out — which is what Overledger sells as a product.</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family">
+      <summary>${kicker('Filed, not granted')}<h2>TrustTag — filed, not confirmed granted</h2></summary>
+      <div class="reveal-body">
+        <p>TrustTag (GB application 1621807.5, filed December 2016) is filed, not confirmed granted — do not call it a granted patent.</p>
+      </div>
+    </details>
+  </section>
+  <section class="block">
+    ${kicker('Seven verified grants')}
+    <h2 class="display">The grants, by number.</h2>
+    <ol class="grant-list">${grantRows}</ol>
+  </section>
+  <section class="block">
+    ${kicker('The papers')}
+    <h2 class="display">The patent record in the library.</h2>
+    <div class="paper-grid">${patentPapers}</div>
+    <p><a class="text-link" href="/research">Library, Patents filter →</a> <a class="text-link" href="/standards#patents">The patents chapter on Standards →</a></p>
+  </section>
   ${dykBlock()}`;
 }
 
@@ -964,6 +1089,7 @@ export function renderResearch(filter = '', region = 'ALL'): string {
     <p class="mono subtle">${papersNewestFirst().length} documents</p>
   </div>
   <div class="chip-row" id="research-regions">${chips}</div>
+  <p class="patent-callout-line">Patents have their own page — three families, seven verified grants, what each covers and what it is useful for: <a class="text-link" href="/patents">Patents →</a></p>
   <section class="block">
     ${kicker('Start here')}
     <div class="paper-grid">${featured.map(paperCard).join('')}</div>
@@ -1127,36 +1253,17 @@ export function renderMarkets(print?: MarketPrint): string {
   </section>`;
 }
 
-export function newsListMarkup(river?: NewsRiver, filter = ''): { html: string; count: number } {
-  const q = filter.trim().toLowerCase();
-  const rows = (river?.items ?? [])
-    .slice()
-    .sort((a, b) => {
-      const ta = a.published ? Date.parse(a.published) : 0;
-      const tb = b.published ? Date.parse(b.published) : 0;
-      return tb - ta;
-    })
-    .filter((h) => (q ? `${h.title} ${h.source}`.toLowerCase().includes(q) : true));
-  const grouped = (['Official', 'Markets', 'Industry'] as const)
-    .map((lane) => {
-      const laneRows = rows.filter((h) => h.lane === lane);
-      if (!laneRows.length) return '';
-      return `<li class="headline-lane"><p class="kicker">${esc(lane)}</p><ul>${laneRows
-        .map(
-          (h) => `<li class="headline">
-              <a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a>
-              <p class="meta">${esc(h.source)} · ${esc(h.published ? h.published.replace('T', ' ').slice(0, 16) : '—')}</p>
-            </li>`,
-        )
-        .join('')}</ul></li>`;
-    })
-    .join('');
-  return {
-    count: rows.length,
-    html:
-      grouped ||
-      `<p class="empty-note">${esc(river?.error ?? 'No fresh headlines yet — check back in a minute.')}</p>`,
-  };
+export function renderNews(): string {
+  return `${pageHero(
+    'Wire',
+    'Quant, as the story',
+    'Sourced filings and this month’s record — each card opens the source. No live river, no invented headlines.',
+    'unfolds.',
+  )}
+  ${sourcedNews()}
+  ${renderThisMonth()}
+  ${renderCalendar()}
+  ${renderVoices()}`;
 }
 
 function sourcedNews(): string {
@@ -1170,25 +1277,6 @@ function sourcedNews(): string {
     <h2 class="display">Sourced news. <span class="display-mute">Click through to the filing.</span></h2>
     <div class="notes-index">${cards}</div>
   </section>`;
-}
-
-export function renderNews(river?: NewsRiver, filter = ''): string {
-  const list = newsListMarkup(river, filter);
-  return `${pageHero(
-    'Wire',
-    'Quant, as the story',
-    'Official Quant feed, Overledger docs, IETF SATP, and Google News — newest first. Click a headline and you leave for the source. This month’s sourced filings stay on the page when the river is quiet.',
-    'unfolds.',
-  )}
-  ${filterBox('news-filter', 'Search headlines…', filter)}
-  <section class="wire">
-    <div class="tape-head"><span class="chip ${(river?.status ?? 'loading').toLowerCase()}" data-news-status>${esc(river?.status ?? 'loading')}</span><span class="mono subtle" data-news-count>${list.count} matching headlines</span></div>
-    <ul class="headlines" data-news-list>${list.html}</ul>
-  </section>
-  ${sourcedNews()}
-  ${renderThisMonth()}
-  ${renderCalendar()}
-  ${renderVoices()}`;
 }
 
 function renderCalendar(compact = false): string {
@@ -1205,7 +1293,7 @@ function renderCalendar(compact = false): string {
   return `<section class="calendar">
     ${kicker('Upcoming')}
     <h2 class="display">What is <span class="display-mute">next</span></h2>
-    <p>USDC becomes margin at ICE Futures U.S. on 21 December. The DIGIT gilt is the Treasury’s Q1 2027 date for wholesale digital markets — the speech does not name Quant, but it is the same landscape.</p>
+    <p>USDC becomes margin at ICE Futures U.S. on 21 December. The DIGIT gilt is the Treasury’s Q1 2027 date for wholesale digital markets — the speech does not name Quant, but it is the same landscape. The Clearing House’s On-Chain Money network and DTCC/Broadridge on-chain proxy voting are both targeted for the first half of 2027; settlement in central bank money and the Clearstream/Euroclear network’s first phase are 2028 dates.</p>
     <ul class="cal-grid">${items}</ul>
   </section>`;
 }
@@ -1242,6 +1330,7 @@ function renderVoices(): string {
 }
 
 function renderLiveRail(): string {
+  const month = [...THIS_MONTH].slice(0, 3);
   return `<section class="live-rail">
     <article class="panel" id="home-tape">
       ${kicker('Live QNT')}
@@ -1251,8 +1340,13 @@ function renderLiveRail(): string {
     </article>
     <article class="panel live-news-panel">
       ${kicker('On Quant, right now')}
-      <p class="subtle" data-home-news-meta>Headlines that name Quant, Overledger or QNT.</p>
-      <ul class="headlines compact" data-home-news><li class="empty-note">Headlines load when the wire answers.</li></ul>
+      <p class="subtle">This month’s sourced filings.</p>
+      <ul class="headlines compact">${month
+        .map(
+          (n) =>
+            `<li><span class="kicker">${esc(n.lane)}</span> <a href="${esc(sourceUrl(n.href))}" target="_blank" rel="noopener noreferrer">${esc(n.title)}</a></li>`,
+        )
+        .join('')}</ul>
       <a class="text-link" href="/news">News →</a>
     </article>
   </section>`;
@@ -1262,7 +1356,7 @@ export function renderGone(_kind: 'desk' | 'ops'): string {
   return `${pageHero(
     'Moved',
     'This page now lives',
-    'The live desk is News, Programmes, Research and the twenty-part podcast.',
+    'The live desk is News, Programmes, Research and the thirty-part podcast.',
     'with the record.',
   )}<p class="masthead" style="padding-top:0">${pill('/news', 'Open the news', 'Official wire')} ${pill('/podcast', 'Start the series', 'From the beginning', 'ghost')}</p>`;
 }
@@ -1299,7 +1393,7 @@ export function renderPodcast(): string {
   if (!first) return renderNotFound();
   return `${pageHero(
     'Podcast',
-    'Twenty-nine conversations on Quant,',
+    'Thirty conversations on Quant,',
     'Adam explains Quant, tokenisation, programmable money, AI and tech — simply, from the record. One voice throughout, the same narrator as the QNT Desk YouTube videos.',
     'from the beginning.',
   )}${playerMarkup(first)}${filmRail()}`;

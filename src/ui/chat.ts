@@ -82,11 +82,11 @@ export function chatMarkup(): string {
       <ol class="grok-log" id="grok-log">
         <li class="grok-assistant grok-welcome" data-grok-welcome>
           <p>Ask about Overledger, GBTD, QNT, SATP, Fusion, or the people who signed the papers. I keep the thread as you move through the desk.</p>
-          <div class="grok-chips">
-            ${PROMPTS.map((p) => `<button type="button" class="grok-chip" data-grok-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
-          </div>
         </li>
       </ol>
+      <div class="grok-chips" style="padding:.2rem 1rem 0" aria-label="Suggested questions">
+        ${PROMPTS.map((p) => `<button type="button" class="grok-chip" data-grok-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
+      </div>
       <form id="grok-form">
         <label class="sr-only" for="grok-input">Ask the Desk</label>
         <input id="grok-input" type="text" autocomplete="off" maxlength="2000" placeholder="What is GBTD?" />
@@ -164,11 +164,15 @@ export function wireChat(root: HTMLElement): void {
     persist();
   });
 
+  // The suggested prompts live outside the scrollable log, in a fixed strip
+  // above the form, so they stay tappable after every answer. They used to
+  // live inside the welcome message at the top of the log: the log scrolls
+  // to the bottom on each answer, so after the first answer the chips were
+  // scrolled out of sight — and tapping where they had been hit whatever
+  // lay underneath (a citation link, which navigated the desk away, or the
+  // panel header), so asking a second question did nothing visible.
   const welcomeHtml = `<li class="grok-assistant grok-welcome" data-grok-welcome>
     <p>Ask about Overledger, GBTD, QNT, SATP, Fusion, or the people who signed the papers. I keep the thread as you move through the desk.</p>
-    <div class="grok-chips">
-      ${PROMPTS.map((p) => `<button type="button" class="grok-chip" data-grok-prompt="${esc(p)}">${esc(p)}</button>`).join('')}
-    </div>
   </li>`;
 
   const bindPromptChips = (scope: ParentNode): void => {
@@ -184,7 +188,6 @@ export function wireChat(root: HTMLElement): void {
     store.turns.length = 0;
     history.length = 0;
     log.innerHTML = welcomeHtml;
-    bindPromptChips(log);
     persist();
     input.focus();
   });

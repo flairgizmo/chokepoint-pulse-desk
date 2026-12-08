@@ -14,7 +14,6 @@ import { PEOPLE } from '../src/data/people';
 import { featuredNote, notesFromDesk, noteById } from '../src/data/notes';
 import { EPISODES, episodesNewestFirst } from '../src/data/podcast';
 import { GBTD_BANKS, THIS_MONTH } from '../src/data/timeline';
-import { laneFor, parseGoogleNewsRss } from '../src/modules/news';
 
 describe('QntDesk encyclopedia contract', () => {
   it('keeps the QNT ERC-20 address unmodified', () => {
@@ -95,9 +94,9 @@ describe('QntDesk encyclopedia contract', () => {
     expect(notes.some((n) => n.era === 'future')).toBe(true);
   });
 
-  it('ships a twenty-part podcast with one narrator, Adam, and sourced quotes', () => {
-    expect(EPISODES).toHaveLength(29);
-    expect(episodesNewestFirst()[0].n).toBe(29);
+  it('ships a thirty-part podcast with one narrator, Adam, and sourced quotes', () => {
+    expect(EPISODES).toHaveLength(30);
+    expect(episodesNewestFirst()[0].n).toBe(30);
     expect(EPISODES.some((e) => /Keep the names on it|Exactly\. Stay with that thread/.test(e.script))).toBe(
       false,
     );
@@ -115,36 +114,3 @@ describe('QntDesk encyclopedia contract', () => {
   });
 });
 
-describe('Google News RSS parser', () => {
-  it('extracts Quant headlines and grades market copy', () => {
-    const xml = `<?xml version="1.0"?>
-      <rss><channel>
-        <item>
-          <title>Quant (QNT) Drops 4.47% Amid Broad Crypto Pullback - CoinMarketCap</title>
-          <link>https://news.google.com/rss/articles/abc</link>
-          <pubDate>Fri, 11 Sep 2026 12:00:00 GMT</pubDate>
-          <source url="https://coinmarketcap.com">CoinMarketCap</source>
-        </item>
-        <item>
-          <title>Unrelated soybean futures rally</title>
-          <link>https://example.com/soy</link>
-          <source>Example</source>
-        </item>
-        <item>
-          <title>Quantinuum (QNT) Stock May Be Too Expensive</title>
-          <link>https://example.com/quantinuum</link>
-          <source>simplywall.st</source>
-        </item>
-        <item>
-          <title>Overledger is not a twelfth blockchain</title>
-          <link>https://example.net/ol</link>
-          <source>Industry Desk</source>
-        </item>
-      </channel></rss>`;
-    const items = parseGoogleNewsRss(xml);
-    expect(items).toHaveLength(2);
-    expect(items[0].lane).toBe('Markets');
-    expect(items[1].title).toContain('Overledger');
-    expect(laneFor('The Trusted Node Program', 'quant.network')).toBe('Official');
-  });
-});

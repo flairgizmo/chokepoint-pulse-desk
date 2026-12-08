@@ -113,6 +113,8 @@ export function paperRegions(p: Paper): PaperRegion[] {
 export const CHAPTER_WHEN: Record<string, string> = {
   'trusted-node': '2026-09-10',
   'uk-digital-markets': '2026-09-08',
+  'clearing-house': '2026-09-24',
+  'capgemini': '2026-07-01',
   'sibos-2026': '2026-09-28',
   panels: '2026-06-30',
   dentsu: '2026-01-14',

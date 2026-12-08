@@ -5,7 +5,6 @@ import {
   QUANT_FEED,
   SATP_ATOM,
 } from '../src/modules/liveSources';
-import { parseAtomFeed, parseGoogleNewsRss, parseNamedRss } from '../src/modules/news';
 import { renderHome, renderPeople, renderNews } from '../src/ui/views';
 
 describe('Live source URLs', () => {
@@ -16,62 +15,9 @@ describe('Live source URLs', () => {
   });
 });
 
-describe('Official and standards parsers', () => {
-  it('files a Quant perspective without requiring the words Quant Network in the title', () => {
-    const xml = `<?xml version="1.0"?>
-      <rss><channel>
-        <item>
-          <title>The Trusted Node Program: Who's processing your transaction?</title>
-          <link>https://quant.network/perspectives/the-trusted-node-program/</link>
-          <pubDate>Thu, 10 Sep 2026 13:51:32 +0000</pubDate>
-        </item>
-      </channel></rss>`;
-    const items = parseNamedRss(xml, { source: 'Quant', lane: 'Official', requireMatch: false });
-    expect(items).toHaveLength(1);
-    expect(items[0].lane).toBe('Official');
-    expect(items[0].source).toBe('Quant');
-    expect(items[0].title).toContain("Who's processing");
-  });
-
-  it('decodes numeric entities and drops convert-widget spam', () => {
-    const xml = `<?xml version="1.0"?>
-      <rss><channel>
-        <item>
-          <title>The Trusted Node Program: Who&#8217;s processing your transaction?</title>
-          <link>https://quant.network/perspectives/x</link>
-          <source>Quant Network</source>
-        </item>
-        <item>
-          <title>Convert 5 QNT (QNT) to CHF (Swiss Franc) - Bybit</title>
-          <link>https://example.com/fx</link>
-          <source>Bybit</source>
-        </item>
-      </channel></rss>`;
-    const items = parseGoogleNewsRss(xml);
-    expect(items).toHaveLength(1);
-    expect(items[0].title).toMatch(/Who.s processing/);
-    expect(items[0].title).not.toContain('&#8217;');
-  });
-
-  it('resolves relative IETF SATP Atom links', () => {
-    const xml = `<?xml version="1.0"?>
-      <feed xmlns="http://www.w3.org/2005/Atom">
-        <entry>
-          <title>Secure Asset Transfer Protocol (SATP) Core</title>
-          <link href="/doc/draft-ietf-satp-core/"/>
-          <updated>2026-09-03T02:01:10Z</updated>
-        </entry>
-      </feed>`;
-    const items = parseAtomFeed(xml, {
-      source: 'IETF SATP',
-      lane: 'Industry',
-      linkBase: 'https://datatracker.ietf.org',
-    });
-    expect(items).toHaveLength(1);
-    expect(items[0].url).toBe('https://datatracker.ietf.org/doc/draft-ietf-satp-core/');
-    expect(items[0].source).toBe('IETF SATP');
-  });
-});
+// News river removed 2026-12-08: the live headline feed (src/modules/news.ts)
+// was deleted with its broken/degraded block on /news. The news page now
+// shows sourced filings and this month's record only.
 
 describe('Brand mark', () => {
   it('ships the bright Q mark, icon, motion beds, and lockup', () => {

@@ -1,13 +1,12 @@
 import { QNT_CONTRACT } from '../data/catalog';
 import { fetchMarkets, staleCache, type MarketPrint } from '../modules/markets';
-import { fetchNews, type NewsRiver } from '../modules/news';
 import { chatMarkup, wireChat } from './chat';
+import { mountMiniPlayer, resumeMiniPlayerIfPlaying } from './miniplayer';
 import { wirePlayer } from './player';
 import { mountGateway } from './gateway';
 import { esc, fmtCompact, fmtMoney, fmtPct, fmtQty } from './html';
 import {
   DISCLAIMER,
-  newsListMarkup,
   sparklineSvg,
   venueBarsHtml,
   renderCbdc,
@@ -18,6 +17,7 @@ import {
   renderEpisode,
   renderNews,
   renderNotFound,
+  renderPatents,
   renderPodcast,
   renderPeople,
   renderProgrammes,
@@ -37,7 +37,6 @@ export class QntDesk {
   private root: HTMLElement;
   private tessDispose: (() => void) | null = null;
   private markets: MarketPrint | null = staleCache();
-  private news: NewsRiver | null = null;
   private abort: AbortController | null = null;
 
   constructor(root: HTMLElement) {
@@ -46,6 +45,7 @@ export class QntDesk {
 
   start(): void {
     this.bindNav();
+    mountMiniPlayer();
     this.render();
     void this.refreshFeeds();
     window.setInterval(() => void this.refreshFeeds(), 30_000);
@@ -141,6 +141,9 @@ export class QntDesk {
     const body = this.body(route);
     this.root.innerHTML = this.shell(body, route);
     this.wire(route);
+    // The mini player lives outside #root; if something was playing when the
+    // last page unmounted, it resumes here from the saved position.
+    resumeMiniPlayerIfPlaying();
   }
 
   private body(route: Route): string {
@@ -158,6 +161,8 @@ export class QntDesk {
         return renderCbdc();
       case 'standards':
         return renderStandards();
+      case 'patents':
+        return renderPatents();
       case 'team':
       case 'people':
         return renderPeople();
@@ -175,7 +180,7 @@ export class QntDesk {
       case 'markets':
         return renderMarkets(this.markets ?? undefined);
       case 'news':
-        return renderNews(this.news ?? undefined);
+        return renderNews();
       case 'donate':
         return renderDonate();
       default:
@@ -214,6 +219,7 @@ export class QntDesk {
                 <a href="/markets">Markets</a>
                 <a href="/cbdc">CBDC</a>
                 <a href="/standards">Standards</a>
+                <a href="/patents">Patents</a>
                 <a href="/glossary">Glossary</a>
                 <a href="/donate">Donate</a>
               </div>
@@ -243,6 +249,7 @@ export class QntDesk {
             <a href="/people">People</a>
             <a href="/research">Research</a>
             <a href="/standards">Standards</a>
+            <a href="/patents">Patents</a>
             <a href="/glossary">Glossary</a>
             <a href="/donate">Donate</a>
           </div>
@@ -254,7 +261,7 @@ export class QntDesk {
           <span data-bar-cap>${esc(cap)}</span>
           <span class="chip ${live ? 'live' : 'degraded'}" data-bar-status>${live ? 'Live' : esc(this.markets?.status ?? 'loading')}</span>
           <span data-bar-venue>${esc(this.markets?.venue ? `${this.markets.venue} QNT-USD` : '')}</span>
-          <a href="/news" class="push">Live news →</a>
+          <a href="/news" class="push">News →</a>
         </div>
         <main>${body}</main>
         <footer class="foot">
@@ -282,6 +289,7 @@ export class QntDesk {
               <a href="/research">Library</a>
               <a href="/people">People</a>
               <a href="/standards">Standards</a>
+              <a href="/patents">Patents</a>
               <a href="/glossary">Glossary</a>
             </nav>
           </div>
@@ -315,10 +323,6 @@ export class QntDesk {
     this.wireMotionBeds();
     if (route.name === 'podcast' || route.name === 'episode') wirePlayer(this.root);
     if (route.name === 'markets') this.hydrateMarkets();
-    if (route.name === 'news') {
-      if (this.news) this.hydrateNews();
-      else this.bindNewsFilter();
-    }
     if (route.name === 'home') this.hydrateHomeLive();
     if (route.name === 'research' || route.name === 'library') {
       const input = this.root.querySelector<HTMLInputElement>('#lib-search');
@@ -353,6 +357,17 @@ export class QntDesk {
         const main = this.root.querySelector('main');
         if (main) main.innerHTML = renderGlossary(input.value);
         this.wire(route);
+      });
+    }
+    if (route.name === 'technology') {
+      // Stack accordion: clicking a rung opens it and closes the others.
+      this.root.querySelectorAll<HTMLDetailsElement>('.stack-rung').forEach((rung) => {
+        rung.addEventListener('toggle', () => {
+          if (!rung.open) return;
+          this.root.querySelectorAll<HTMLDetailsElement>('.stack-rung').forEach((other) => {
+            if (other !== rung) other.open = false;
+          });
+        });
       });
     }
     if (route.name === 'standards') {
@@ -472,40 +487,6 @@ export class QntDesk {
     }
   }
 
-  private hydrateNews(): void {
-    const list = this.root.querySelector('[data-news-list]');
-    const prev = this.root.querySelector<HTMLInputElement>('#news-filter')?.value ?? '';
-    if (!list) {
-      const main = this.root.querySelector('main');
-      if (main) main.innerHTML = renderNews(this.news ?? undefined, prev);
-      this.bindNewsFilter();
-      return;
-    }
-    const painted = newsListMarkup(this.news ?? undefined, prev);
-    list.innerHTML = painted.html;
-    const count = this.root.querySelector('[data-news-count]');
-    if (count) count.textContent = `${painted.count} matching headlines`;
-    const status = this.root.querySelector('[data-news-status]');
-    if (status) {
-      status.textContent = this.news?.status ?? 'loading';
-      status.className = `chip ${(this.news?.status ?? 'loading').toLowerCase()}`;
-    }
-    this.bindNewsFilter();
-  }
-
-  private bindNewsFilter(): void {
-    const input = this.root.querySelector<HTMLInputElement>('#news-filter');
-    if (!input || input.dataset.bound === '1') return;
-    input.dataset.bound = '1';
-    input.addEventListener('input', () => {
-      const painted = newsListMarkup(this.news ?? undefined, input.value);
-      const list = this.root.querySelector('[data-news-list]');
-      if (list) list.innerHTML = painted.html;
-      const count = this.root.querySelector('[data-news-count]');
-      if (count) count.textContent = `${painted.count} matching headlines`;
-    });
-  }
-
   private hydrateHomeLive(): void {
     const price = this.root.querySelector('[data-home-price]');
     const meta = this.root.querySelector('[data-home-meta]');
@@ -515,22 +496,6 @@ export class QntDesk {
     if (meta && this.markets) {
       meta.textContent = `${this.markets.venue} · ${this.markets.status} · ${this.markets.change24h != null ? fmtPct(this.markets.change24h) : ''}`;
     }
-    const news = this.root.querySelector('[data-home-news]');
-    if (news && this.news) {
-      const meta = this.root.querySelector('[data-home-news-meta]');
-      if (meta) {
-        meta.textContent = `${this.news.items.length} headlines · ${this.news.status}`;
-      }
-      news.innerHTML = this.news.items.length
-        ? this.news.items
-            .slice(0, 5)
-            .map(
-              (h) =>
-                `<li><span class="kicker">${esc(h.lane)}</span> <a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.title)}</a></li>`,
-            )
-            .join('')
-        : `<li class="empty-note">${esc(this.news.error ?? 'No matching headlines yet.')}</li>`;
-    }
   }
 
   private async refreshFeeds(): Promise<void> {
@@ -538,9 +503,8 @@ export class QntDesk {
     this.abort = new AbortController();
     const { signal } = this.abort;
     try {
-      const [m, n] = await Promise.all([fetchMarkets(signal), fetchNews(signal)]);
+      const m = await fetchMarkets(signal);
       this.markets = m;
-      this.news = n;
       const chip = this.root.querySelector('.qnt-chip strong');
       if (chip && m.priceUsd != null) chip.textContent = fmtMoney(m.priceUsd);
       const bar = this.root.querySelector('[data-bar-print]');
@@ -560,7 +524,6 @@ export class QntDesk {
       if (venueEl) venueEl.textContent = m.venue ? `${m.venue} QNT-USD` : '';
       const route = this.parse();
       if (route.name === 'markets') this.hydrateMarkets();
-      if (route.name === 'news') this.hydrateNews();
       if (route.name === 'home') this.hydrateHomeLive();
     } catch {
       /* last-good already applied inside fetchers */

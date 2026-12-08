@@ -2420,7 +2420,8 @@ button.chip {
   text-decoration: none;
 }
 
-.pod-tease video {
+.pod-tease video,
+.pod-tease img {
   width: 100%;
   border-radius: 12px;
   aspect-ratio: 16 / 9;
@@ -2907,4 +2908,220 @@ button.chip {
 
 .dyk-card details {
   margin: 0.4rem 0;
+}
+
+/* ---- Persistent mini player (one audio element, lives outside #root) ---- */
+.mini-player {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  z-index: 200;
+  width: min(680px, calc(100vw - 1.5rem));
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--ink));
+  border-radius: 999px;
+  box-shadow: 0 12px 32px rgba(4, 16, 31, 0.35);
+}
+.mini-player[hidden] {
+  display: none;
+}
+.mini-player .mp-play {
+  flex: none;
+  min-width: 4.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 600 0.85rem var(--sans);
+  cursor: pointer;
+}
+.mini-player .mp-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+.mini-player .mp-title a {
+  color: #fff;
+  text-decoration: none;
+}
+.mini-player .mp-title a:hover {
+  color: var(--gold);
+}
+.mini-player .mp-seek,
+.mini-player [data-mp-seek] {
+  flex: 1 1 8rem;
+  min-width: 4rem;
+  accent-color: var(--live);
+}
+.mini-player .mp-time {
+  flex: none;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+}
+.mini-player .mp-btn {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+.mini-player .mp-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+/* Minimised: a small floating chip — title, seek and time hidden. */
+.mini-player.is-min {
+  width: auto;
+  padding: 0.45rem 0.55rem;
+}
+.mini-player.is-min .mp-title,
+.mini-player.is-min [data-mp-seek],
+.mini-player.is-min .mp-time,
+.mini-player.is-min [data-mp-close] {
+  display: none;
+}
+.mini-player.is-min [data-mp-min] {
+  transform: rotate(180deg);
+}
+@media (max-width: 640px) {
+  .mini-player {
+    gap: 0.45rem;
+    padding: 0.5rem 0.55rem;
+  }
+  .mini-player .mp-play {
+    min-width: 3.8rem;
+  }
+  .mini-player .mp-time {
+    display: none;
+  }
+}
+
+/* ---- Stack accordion (click a rung to highlight + expand) ---- */
+.stack-rungs li {
+  display: block;
+  padding: 0;
+}
+.stack-rung {
+  display: block;
+  padding: 1.15rem 1.3rem;
+}
+.stack-rung summary {
+  display: grid;
+  grid-template-columns: minmax(9rem, 14rem) 1fr;
+  gap: 1rem 1.4rem;
+  cursor: pointer;
+  list-style: none;
+  align-items: baseline;
+}
+.stack-rung summary::-webkit-details-marker {
+  display: none;
+}
+.stack-rung summary::after {
+  content: '+';
+  position: absolute;
+  right: 1.3rem;
+  top: 1.15rem;
+  color: var(--gold);
+  font-weight: 700;
+}
+.stack-rung {
+  position: relative;
+}
+@media (max-width: 640px) {
+  .stack-rung summary {
+    grid-template-columns: 1fr;
+    padding-right: 1.5rem;
+  }
+}
+.stack-rung .stack-more {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.stack-rung .stack-more p {
+  margin: 0;
+  color: var(--fg);
+}
+.stack-rung[open] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 16%, var(--surface)), var(--surface));
+  border-left: 4px solid var(--gold);
+}
+.stack-rung[open] summary::after {
+  content: '–';
+}
+.stack-rung[open][data-rung='gate'] {
+  background: var(--accent);
+  color: #fff;
+}
+.stack-rung[open][data-rung='gate'] summary span,
+.stack-rung[open][data-rung='gate'] .stack-more p {
+  color: rgba(255, 255, 255, 0.88);
+}
+.stack-rung[open][data-rung='gate'] .stack-more {
+  border-top-color: rgba(255, 255, 255, 0.35);
+}
+.stack-rung[open][data-rung='gate'] summary::after {
+  color: #fff;
+}
+
+/* ---- Patents page ---- */
+.patent-callout,
+.patent-strip {
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--gold) 12%, var(--surface)), var(--surface));
+}
+.patent-callout-line {
+  margin: 0.9rem 0 0;
+}
+.grant-list {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.grant-list .grant {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  align-items: baseline;
+}
+.grant-list .grant h3 {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 1rem;
+}
+.grant-list .grant p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+.grant-list .grant .n {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.patent-family summary h2 {
+  display: inline;
 }

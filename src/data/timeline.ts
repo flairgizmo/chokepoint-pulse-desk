@@ -37,8 +37,8 @@ export const TIMELINE: TimelineBeat[] = [
   },
   {
     year: '2026',
-    title: 'Dentsu. Murex. Lab. ISO 23516.',
-    body: 'January: Dentsu Soken, Tokyo. February: Synchronisation Lab (simulated RT2). March: Murex MX.3. April: three-layer essay. ISO/TS 23516:2026 is the vocabulary the decade was for. Sibos Miami, stand DISL51, 28 September–1 October.',
+    title: 'Dentsu. Murex. Lab. ISO 23516. The Clearing House.',
+    body: 'January: Dentsu Soken, Tokyo. February: Synchronisation Lab (simulated RT2). March: Murex MX.3. April: three-layer essay. ISO/TS 23516:2026 is the vocabulary the decade was for. 24 September: The Clearing House selects Quant for its On-Chain Money Initiative, network due to participating institutions in H1 2027. Sibos Miami, stand DISL51, 28 September–1 October.',
   },
 ];
 
@@ -191,6 +191,42 @@ export const CALENDAR: CalendarEvent[] = [
     body: 'Economic Secretary’s 8 September 2026 speech at UK Finance: DIGIT gilt in Q1 2027, wholesale digital markets.',
     href: 'hmtUkfSpeech',
     hrefLabel: 'HMT speech',
+  },
+  {
+    id: 'tch-onchain-h1-2027',
+    when: '2027-H1',
+    where: 'The Clearing House (US)',
+    title: 'On-Chain Money Initiative — network due in H1 2027',
+    body: 'The Clearing House selected Quant on 24 September 2026 to provide the interoperability, orchestration and transaction-management layer for its tokenised-deposit network, connecting to RTP and CHIPS. The network is expected to be available to participating institutions in the first half of 2027.',
+    href: 'tchQuant',
+    hrefLabel: 'Quant press release',
+  },
+  {
+    id: 'dtcc-proxy-h1-2027',
+    when: '2027-H1',
+    where: 'DTCC / Broadridge',
+    title: 'On-chain proxy voting for tokenised equities — target H1 2027',
+    body: 'DTCC and Broadridge announced on 7 December 2026 they will build on-chain proxy voting for equities tokenised through the DTCC Tokenization Service, targeting launch in the first half of 2027 pending regulatory review.',
+    href: 'dtccBroadridge',
+    hrefLabel: 'DTCC',
+  },
+  {
+    id: 'fca-boe-central-bank-settlement-2028',
+    when: '2028',
+    where: 'FCA / Bank of England',
+    title: 'Settlement in central bank money — 2028',
+    body: 'The FCA and Bank of England tokenisation roadmap of 7 December 2026 sets out 18 initiatives, including settlement in central bank money in 2028 and the UK’s first digital gilt in Q1 2027. The roadmap does not name Quant.',
+    href: 'fcaBoeRoadmap',
+    hrefLabel: 'Bank of England / FCA',
+  },
+  {
+    id: 'clearstream-euroclear-2028',
+    when: '2028',
+    where: 'Clearstream / Euroclear',
+    title: 'Joint European digital assets network — first phase targeted 2028',
+    body: 'Clearstream and Euroclear announced on 7 December 2026 they will jointly develop a DLT network for digitally native and tokenised assets. Tokenised Eurobonds are the first use case; the first phase is targeted for 2028, subject to approvals.',
+    href: 'clearstreamEuroclear',
+    hrefLabel: 'The TRADE',
   },
 ];
 
