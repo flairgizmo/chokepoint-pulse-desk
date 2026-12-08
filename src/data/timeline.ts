@@ -64,6 +64,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'bitcoin-post-quantum',
+    date: '2026-12-07',
+    source: 'The Block',
+    title: 'Bitcoin developers publish post-quantum upgrade design',
+    body: 'Bitcoin developers published a design for a new post-quantum output type built around the SHRINCS hash-based signature scheme, with the P-521 curve as an option to ease adoption. The Bitcoin Security Consortium, including BlackRock, Fidelity Digital Assets, Coinbase and Strategy, pledged support the same day.',
+    href: 'bitcoinPostQuantum',
+    lane: 'Landscape',
+  },
+  {
+    id: 'chainalysis-gen-labs',
+    date: '2026-12-07',
+    source: 'CoinDesk',
+    title: 'Chainalysis acquires AI-agent payments startup Gen Labs in reported $100m deal',
+    body: 'Chainalysis acquired Gen Labs, a startup building crypto payment infrastructure for AI agents, in an all-stock deal reported at about $100 million. More than 30 Gen Labs staff join Chainalysis, with its three founders taking chief strategy, technology and product roles.',
+    href: 'chainalysisGenLabs',
+    lane: 'Landscape',
+  },
+  {
     id: 'ice-usdc-margin',
     date: '2026-12-07',
     source: 'CoinDesk',
