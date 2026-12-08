@@ -1,7 +1,7 @@
 import { ACT3 } from './podcast-act3';
 import { CODA } from './podcast-coda';
 
-export type HostId = 'james' | 'amelia';
+export type HostId = 'adam';
 
 export interface EpisodeQuote {
   who: string;
@@ -28,15 +28,12 @@ export interface Episode {
   script: string;
 }
 
+// One speaker for the whole series: Adam. One voice throughout — Fretful Oak,
+// the same voice as the QNT Desk YouTube narration.
 export const HOSTS: Record<HostId, { name: string; title: string; voice: string }> = {
-  james: {
-    name: 'James Hale',
-    title: 'QntDesk correspondent',
-    voice: 'avocado_v2:vd2_quivering_oak',
-  },
-  amelia: {
-    name: 'Amelia Crowe',
-    title: 'QntDesk correspondent',
+  adam: {
+    name: 'Adam',
+    title: 'QNT Desk narrator',
     voice: 'avocado_v2:vd2_quivering_oak',
   },
 };
@@ -44,9 +41,11 @@ export const HOSTS: Record<HostId, { name: string; title: string; voice: string 
 // One narrator voice for every episode — Fretful Oak, the same voice as the
 // QNT Desk YouTube narration. Durations are the real re-voiced lengths
 // (December 2026), rounded to the nearest minute.
+// Durations are the real lengths (December 2026) after the QNT Desk intro was
+// prepended to every episode, rounded to the nearest minute.
 const EPISODE_MINUTES: Record<number, number> = {
-  1: 7, 2: 7, 3: 7, 4: 6, 5: 6, 6: 6, 7: 6, 8: 7, 9: 6, 10: 6,
-  11: 6, 12: 6, 13: 6, 14: 6, 15: 5, 16: 5, 17: 5, 18: 6, 19: 6, 20: 7,
+  1: 8, 2: 7, 3: 7, 4: 6, 5: 7, 6: 6, 7: 6, 8: 7, 9: 6, 10: 6,
+  11: 6, 12: 6, 13: 6, 14: 6, 15: 6, 16: 6, 17: 5, 18: 6, 19: 6, 20: 8,
 };
 
 export interface TalkLine {
@@ -134,7 +133,7 @@ const MEMORY: Record<number, Memory> = {
     ],
     close: [
       'GBTD is not a CBDC. Say it kindly, and say it every time.',
-      'Next we sit with the six names. Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander. The banks owe the holder.',
+      'Next we sit with the six names. GBTD is live. Now the six names behind it: Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander. The banks owe the holder.',
     ],
   },
   9: {
@@ -159,7 +158,7 @@ const MEMORY: Record<number, Memory> = {
   },
   11: {
     open: [
-      'Fusion. Layer 2.5. A multi-ledger rollup. Trusted Node is who processes it.',
+      'Fusion. Layer 2.5. Assets can move once. Now how many ledgers settle in one operating hour: a multi-ledger rollup. Trusted Node is who processes it.',
       'Last conversation we had a protocol. Today we have an operating model. Someone has to run the node. Quant is naming who.',
     ],
     close: [
@@ -259,16 +258,13 @@ const MEMORY: Record<number, Memory> = {
   },
 };
 
-const JAMES_BRIDGES = [
+const BRIDGES = [
   'That line still gets me.',
   'Hold that — this is why the banks walked in.',
   'You can hear the 2018 paper in that sentence.',
   'I keep a map: gate, rooms, token, standard.',
   'Optimistic, yes — because the rooms are named.',
   'Same architecture. Different liability.',
-];
-
-const AMELIA_BRIDGES = [
   'And this is where sterling stops being a thought experiment.',
   'Right. The filing actually says it.',
   'Stay with the title on the quote. It earns the next room.',
@@ -277,17 +273,9 @@ const AMELIA_BRIDGES = [
   'The banks still owe the holder. The instruction is new.',
 ];
 
-function otherHost(who: HostId): HostId {
-  return who === 'james' ? 'amelia' : 'james';
-}
-
-export function talkTrack(script: string, opener: HostId = 'james', n = 1): TalkLine[] {
+export function talkTrack(script: string, opener: HostId = 'adam', n = 1): TalkLine[] {
   const cleaned = script
-    .replace(/This is QntDesk, and I am James Hale\.\s*/g, '')
     .replace(/This is QntDesk\.\s*/g, '')
-    .replace(/Amelia Crowe, QntDesk\.\s*/g, '')
-    .replace(/James Hale and Amelia Crowe open the Quant story from the beginning[^.]*\.\s*/g, '')
-    .replace(/^(James Hale|Amelia Crowe)\.\s*/gm, '')
     .replace(/Twenty short films\. Five minutes each\.\s*/gi, '')
     .replace(/Twenty films\. Five minutes\.\s*/gi, '')
     .replace(/Twenty films\./gi, 'Twenty conversations.')
@@ -299,32 +287,28 @@ export function talkTrack(script: string, opener: HostId = 'james', n = 1): Talk
     .filter((s) => s.length > 6);
   const lines: TalkLine[] = [];
   const memory = MEMORY[n];
-  let who: HostId = opener;
+  const who: HostId = opener;
   if (memory) {
     lines.push({ who, text: memory.open[0] });
-    who = otherHost(who);
     lines.push({ who, text: memory.open[1] });
-    who = otherHost(who);
   }
   let cue = 0;
   for (let i = 0; i < sentences.length; i += 2) {
     const chunk = sentences.slice(i, i + 2).join(' ');
     if (!chunk) continue;
-    const bridgeBank = who === 'amelia' ? AMELIA_BRIDGES : JAMES_BRIDGES;
     const useBridge = lines.length > 1 && i > 0 && i % 6 === 0;
     lines.push({
       who,
-      text: useBridge ? `${bridgeBank[cue % bridgeBank.length]} ${chunk}` : chunk,
+      text: useBridge ? `${BRIDGES[cue % BRIDGES.length]} ${chunk}` : chunk,
     });
     if (useBridge) cue += 1;
-    who = otherHost(who);
   }
   if (memory) {
     lines.push({ who, text: memory.close[0] });
-    lines.push({ who: otherHost(who), text: memory.close[1] });
+    lines.push({ who, text: memory.close[1] });
   } else if (lines.length === 1) {
     lines.push({
-      who: otherHost(opener),
+      who,
       text: 'And the next conversation picks up the next room — same network, same record.',
     });
   }
@@ -332,9 +316,8 @@ export function talkTrack(script: string, opener: HostId = 'james', n = 1): Talk
 }
 
 export function dialogueScript(lines: TalkLine[]): string {
-  return lines
-    .map((l) => `${HOSTS[l.who].name}: ${l.text}`)
-    .join('\n\n');
+  // Single narrator: the transcript is plain paragraphs, no speaker labels.
+  return lines.map((l) => l.text).join('\n\n');
 }
 
 function ep(
@@ -382,7 +365,7 @@ export const EPISODES: Episode[] = [
     'internet-of-value',
     'The Internet of Value',
     'Paolo Tasca called it a risky necessity. Quant built a company on that sentence.',
-    'james',
+    'adam',
     '2026-09-12',
     '/vision',
     'future',
@@ -398,7 +381,7 @@ export const EPISODES: Episode[] = [
         text: 'Leading pioneers in unlocking the power of programmable money.',
       },
     ],
-    `This is QntDesk. James Hale and Amelia Crowe open the Quant story from the beginning — the rooms, the rails, and the people who built the gateway. The story of Quant Network, Overledger, and the future of money, told from the record, voices named.
+    `This is QntDesk. Adam opens the Quant story from the beginning — the rooms, the rails, and the people who built the gateway. The story of Quant Network, Overledger, and the future of money, told from the record.
 
 Paolo Tasca, writing in Frontiers in Blockchain on the fifteenth of September, twenty twenty, titled his essay with four words that still set the temperature of this industry: Internet of Value: A Risky Necessity. He pictured an information society of digital things and digital citizens, a world where value is exchanged as freely and easily as information. That is the destination. The road is the work.
 
@@ -418,8 +401,8 @@ Stay with us. The Internet of Value is no longer a slogan. It is a set of named 
     2,
     'overledger-gateway',
     'Overledger — the gateway',
-    'The twenty eighteen whitepaper files a gateway operating system.',
-    'amelia',
+    'The destination is set. Now the object: the twenty eighteen whitepaper files a gateway operating system.',
+    'adam',
     '2026-09-12',
     '/technology',
     'gateway',
@@ -453,8 +436,8 @@ That is why this desk keeps saying gateway. The scarce resource, if money is goi
     3,
     'qnt-utility',
     'QNT — the token of the network',
-    'An ERC-20, burned in twenty eighteen. Overledger licences settle in it.',
-    'james',
+    'The gateway is filed. Now the token that licences it: an ERC-20, burned in twenty eighteen. Overledger licences settle in it.',
+    'adam',
     '2026-09-12',
     '/markets',
     'gateway',
@@ -470,7 +453,7 @@ That is why this desk keeps saying gateway. The scarce resource, if money is goi
         text: 'Quant is the horizontal interoperability layer connecting all three tiers of the digital money architecture.',
       },
     ],
-    `James Hale. QNT is an ERC-20 on Ethereum. The contract is zero x four a two two zero E six zero nine six B two five E A D b eight eight three five eight c b four four zero six eight A three two four eight two five four six seven five. Check it yourself on Etherscan before you send anything.
+    `QNT is an ERC-20 on Ethereum. The contract is zero x four a two two zero E six zero nine six B two five E A D b eight eight three five eight c b four four zero six eight A three two four eight two five four six seven five. Check it yourself on Etherscan before you send anything.
 
 On the fourteenth of September, twenty eighteen, Quant burned unsold QNT. The transaction is on the chain: zero x seven six three f three two a zero. Quant’s own post records a post-burn total of fourteen million, six hundred and twelve thousand, four hundred and ninety three point zero eight QNT. Public allocation nine million, nine hundred and sixty four thousand. Company four million, six hundred and forty eight thousand.
 
@@ -488,8 +471,8 @@ If you came here for a price target, leave with a contract address and two suppl
     4,
     'iso-decade',
     'A decade at ISO',
-    'From Technical Committee three hundred and seven to ISO/TS 23516.',
-    'amelia',
+    'The token is licensed. Now the standards room behind the gateway: from Technical Committee three hundred and seven to ISO/TS 23516.',
+    'adam',
     '2026-09-12',
     '/standards',
     'london',
@@ -505,7 +488,7 @@ If you came here for a price target, leave with a contract address and two suppl
         text: 'The future of Distributed Ledger Technology (DLT) is interoperability.',
       },
     ],
-    `Amelia Crowe. Standards are slow on purpose. In twenty fifteen Gilbert Verdian put a blockchain committee in front of ISO. That proposal became ISO Technical Committee three hundred and seven. A decade later the interoperability framework is ISO/TS 23516, project eighty two thousand and ninety eight: DLT to DLT, and DLT to the world outside the ledger.
+    `Standards are slow on purpose. In twenty fifteen Gilbert Verdian put a blockchain committee in front of ISO. That proposal became ISO Technical Committee three hundred and seven. A decade later the interoperability framework is ISO/TS 23516, project eighty two thousand and ninety eight: DLT to DLT, and DLT to the world outside the ledger.
 
 That is the vocabulary the decade was for. Quant’s product bet is that a gateway can ship while the vocabulary is still being written down in Geneva.
 
@@ -523,8 +506,8 @@ The enthusiasm here is not for a committee number. It is for the moment a bank c
     5,
     'lacchain',
     'LACChain, twenty twenty one',
-    'Quant and IDB Lab announce Overledger for Latin America and the Caribbean.',
-    'james',
+    'Standards are written. Now the first public programme that tried them: Quant and IDB Lab announce Overledger for Latin America and the Caribbean.',
+    'adam',
     '2026-09-12',
     '/programmes',
     'london',
@@ -540,7 +523,7 @@ The enthusiasm here is not for a committee number. It is for the moment a bank c
         text: 'Synchronised settlement across jurisdictions is technically achievable today. The reason it is not the default is a coordination problem, not a capability problem.',
       },
     ],
-    `James Hale. First of February, twenty twenty one. Quant and LACChain, the IDB Lab programme, announce Overledger interoperability and tokenised cross-border payments for Latin America and the Caribbean. The grade on this desk is announced. It is a named room in twenty twenty one.
+    `First of February, twenty twenty one. Quant and LACChain, the IDB Lab programme, announce Overledger interoperability and tokenised cross-border payments for Latin America and the Caribbean. The grade on this desk is announced. It is a named room in twenty twenty one.
 
 That announcement matters because the Internet of Value was never going to be a London-only story. Cross-border value is where single-ledger dependency hurts first. A payment that has to become a message, then a correspondent, then another message, is the old internet of value — slow, expensive, and full of reconciliation.
 
@@ -556,8 +539,8 @@ From an announced corridor in twenty twenty one to a bank-facing gateway in twen
     6,
     'rosalind',
     'Project Rosalind',
-    'BIS Innovation Hub London and the Bank of England, twenty twenty three.',
-    'amelia',
+    'A regional programme is live. Now the London lab: BIS Innovation Hub London and the Bank of England, twenty twenty three.',
+    'adam',
     '2026-09-12',
     '/cbdc',
     'london',
@@ -568,7 +551,7 @@ From an announced corridor in twenty twenty one to a bank-facing gateway in twen
         text: 'And for institutional clients, this is key, as it addresses the challenge of securely connecting, orchestrating and programming the movement of money and assets across multiple networks of value.',
       },
     ],
-    `Amelia Crowe. Project Rosalind is a twenty twenty three experiment. The Bank for International Settlements Innovation Hub in London, with the Bank of England, tested APIs for a retail central-bank digital currency. Quant says it was on the vendor team with UST. The BIS page records a concluded experiment.
+    `Project Rosalind is a twenty twenty three experiment. The Bank for International Settlements Innovation Hub in London, with the Bank of England, tested APIs for a retail central-bank digital currency. Quant says it was on the vendor team with UST. The BIS page records a concluded experiment.
 
 That sentence has three jobs. It names the room. It names Quant’s own claim. It keeps Rosalind in twenty twenty three, where it lives.
 
@@ -584,8 +567,8 @@ Basel appears on our globe as bibliography: Project Agora, speeches on the singl
     7,
     'rln',
     'The Regulated Liability Network',
-    'The twenty twenty four dress rehearsal GBTD sits on.',
-    'james',
+    'An API experiment concludes. Now the rehearsal for live sterling: the twenty twenty four dress rehearsal GBTD sits on.',
+    'adam',
     '2026-09-12',
     '/programmes',
     'sterling',
@@ -596,7 +579,7 @@ Basel appears on our globe as bibliography: Project Agora, speeches on the singl
         text: 'We have partnered with Oracle not only to bring the concept of a unified ledger to life, but also to enable seamless interoperability for Oracle’s platform for implementations of assets and regulated networks such the Regulated Liability Network (RLN).',
       },
     ],
-    `James Hale. Before the Great British Tokenised Deposit, there was the Regulated Liability Network. UK Finance’s RLN phase in twenty twenty four is the dress rehearsal. Same problem: the singleness of commercial-bank money across institutions. Can a deposit at one bank be programmed, moved, and recognised at another, without becoming a different kind of money.
+    `Before the Great British Tokenised Deposit, there was the Regulated Liability Network. UK Finance’s RLN phase in twenty twenty four is the dress rehearsal. Same problem: the singleness of commercial-bank money across institutions. Can a deposit at one bank be programmed, moved, and recognised at another, without becoming a different kind of money.
 
 Gilbert Verdian, CEO and Founder, Oracle Blockchain blog, twelfth of February, twenty twenty five: Quant is delighted with the launch of Oracle’s Blockchain Platform Digital Assets Edition. We have partnered with Oracle not only to bring the concept of a unified ledger to life, but also to enable seamless interoperability for Oracle’s platform for implementations of assets and regulated networks such the Regulated Liability Network.
 
@@ -612,8 +595,8 @@ So the company’s own product page draws a straight line: RLN, GBTD, QuantNet. 
     8,
     'gbtd',
     'GBTD — live sterling, programmed',
-    'Twenty sixth of September, twenty twenty five. Six banks. Quant as technology partner.',
-    'amelia',
+    'The rehearsal is done. Now the live show: twenty sixth of September, twenty twenty five. Six banks. Quant as technology partner.',
+    'adam',
     '2026-09-12',
     '/programmes',
     'sterling',
@@ -639,7 +622,7 @@ So the company’s own product page draws a straight line: RLN, GBTD, QuantNet. 
         text: 'This project is a powerful example of industry collaboration to deliver next generation payments for the benefit of customers and businesses - and an opportunity for the UK to lead globally in setting standards for tokenised money.',
       },
     ],
-    `Amelia Crowe. This is the live one. Twenty sixth of September, twenty twenty five. UK Finance selects Quant to provide the technology for live tokenised sterling deposits with Barclays, HSBC, Lloyds Bank, NatWest, Nationwide and Santander. EY and Linklaters support. Overledger and PayScript are named as the foundation.
+    `This is the live one. Twenty sixth of September, twenty twenty five. UK Finance selects Quant to provide the technology for live tokenised sterling deposits with Barclays, HSBC, Lloyds Bank, NatWest, Nationwide and Santander. EY and Linklaters support. Overledger and PayScript are named as the foundation.
 
 The tokens are liabilities of those six commercial banks. The holder is owed by the bank. Quant supplies Overledger and PayScript. That is the partnership.
 
@@ -658,7 +641,7 @@ If you have been waiting for the moment programmable money left the whitepaper, 
     'six-banks',
     'The six banks',
     'Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander.',
-    'james',
+    'adam',
     '2026-09-12',
     '/programmes',
     'sterling',
@@ -669,7 +652,7 @@ If you have been waiting for the moment programmable money left the whitepaper, 
         text: 'Our involvement underscores Quant’s leadership in digital finance, as we work alongside the UK’s leading institutions to build the infrastructure powering tomorrow’s economy.',
       },
     ],
-    `James Hale. Say the names the way UK Finance said them. Barclays. HSBC. Lloyds Bank. NatWest. Nationwide. Santander.
+    `Say the names the way UK Finance said them. Barclays. HSBC. Lloyds Bank. NatWest. Nationwide. Santander.
 
 Those six are the GBTD cohort. Each token is that bank’s liability. The holder does not become a customer of Quant. The holder remains a customer of the bank that issued the deposit.
 
@@ -689,8 +672,8 @@ Episode ten is how an asset is supposed to move from one network to another with
     10,
     'satp',
     'SATP — how assets move',
-    'Secure Asset Transfer Protocol. IETF work. Two-phase commit inside stage three.',
-    'amelia',
+    'The banks are named. Now how the asset moves between networks: Secure Asset Transfer Protocol. IETF work. Two-phase commit inside stage three.',
+    'adam',
     '2026-09-12',
     '/standards',
     'gateway',
@@ -701,7 +684,7 @@ Episode ten is how an asset is supposed to move from one network to another with
         text: 'The future of Distributed Ledger Technology (DLT) is interoperability.',
       },
     ],
-    `Amelia Crowe. SATP is the Secure Asset Transfer Protocol. It is an IETF work item. ODAP was the twenty twenty name. Martin Hargreaves and Alex Chiriac appear as Quant authors. Others on the drafts include Thomas Hardjono of MIT, Rafael Belchior of Técnico Lisboa, and Ramakrishna of IBM Research.
+    `SATP is the Secure Asset Transfer Protocol. It is an IETF work item. ODAP was the twenty twenty name. Martin Hargreaves and Alex Chiriac appear as Quant authors. Others on the drafts include Thomas Hardjono of MIT, Rafael Belchior of Técnico Lisboa, and Ramakrishna of IBM Research.
 
 Stage zero is pre-transfer verification — a context ID, identity checks, the FATF travel rule. Out of the core spec. Stage one is initiation. Gateways exchange claims and agree to commence. Stage two is lock assertion. The origin gateway signs that the asset is immobilised, because the other side may not be able to read a private ledger. Stage three is commitment. Classic two-phase commit lives here: prepare, then burn and mint. Both sides commit, or both abort.
 
@@ -720,7 +703,7 @@ Crash recovery is a separate Belchior draft. Read the architecture before the co
     'fusion',
     'Fusion — Layer 2.5',
     'A multi-ledger rollup. Trusted Node is who processes it.',
-    'james',
+    'adam',
     '2026-09-12',
     '/technology',
     'gateway',
@@ -731,7 +714,7 @@ Crash recovery is a separate Belchior draft. Read the architecture before the co
         text: 'Overledger is Quant’s enterprise blockchain platform, the connectivity and orchestration layer that sits across public and private distributed ledger networks.',
       },
     ],
-    `James Hale. Fusion is Quant’s multi-ledger rollup. The company calls it Layer 2.5 — an execution environment that connects many networks at once. A twenty twenty six Japanese patent, Quant says, protects the multi-DLT token method behind it.
+    `Fusion is Quant’s multi-ledger rollup. The company calls it Layer 2.5 — an execution environment that connects many networks at once. A twenty twenty six Japanese patent, Quant says, protects the multi-DLT token method behind it.
 
 Trusted Node, in Quant’s tenth of September twenty twenty six essay, is the question of who processes the transaction. KYC-verified operators. Chosen jurisdictions. DORA Article twenty eight as the compliance test.
 
@@ -749,8 +732,8 @@ Connect once. Transact across. That is Fusion’s job description in motion. Epi
     12,
     'payscript',
     'PayScript — money that takes an instruction',
-    'Martin Hargreaves puts programmability at the account.',
-    'amelia',
+    'The rollup is filed. Now the language at the account: Martin Hargreaves puts programmability at the account.',
+    'adam',
     '2026-09-12',
     '/technology',
     'sterling',
@@ -766,7 +749,7 @@ Connect once. Transact across. That is Fusion’s job description in motion. Epi
         text: 'PayScript, our fully customisable, open standard language enables businesses to develop programmable workflows that improve the efficiency of payment processes by removing repetitive manual tasks.',
       },
     ],
-    `Amelia Crowe. Martin Hargreaves is Chief Product Officer, Financial Services. On the second of May, twenty twenty five, he writes the programmable payments note that this desk keeps next to the whitepaper.
+    `Martin Hargreaves is Chief Product Officer, Financial Services. On the second of May, twenty twenty five, he writes the programmable payments note that this desk keeps next to the whitepaper.
 
 Martin Hargreaves, Chief Product Officer, Financial Services: Programmable payments present a transformative opportunity for financial transactions – enabling automation, customisation and greater control beyond the traditional payment mechanisms we have today.
 
@@ -786,8 +769,8 @@ That is worth a British reporter raising her voice a little. The banks already h
     13,
     'flow-agents',
     'Flow Applications — humans and agents, same steps',
-    'Dr Luke Riley’s workflows, callable by a person or a model.',
-    'james',
+    'Money takes an instruction. Now who can call the steps: Dr Luke Riley’s workflows, callable by a person or a model.',
+    'adam',
     '2026-09-12',
     '/technology',
     'future',
@@ -798,7 +781,7 @@ That is worth a British reporter raising her voice a little. The banks already h
         text: 'Flow Applications are where Overledger’s network connectivity becomes something you can ship: pre-built, reusable workflows that any interface can consume from day one.',
       },
     ],
-    `James Hale. Twenty first of May, twenty twenty six. Dr Luke Riley, Head of Innovation, publishes Flow Applications.
+    `Twenty first of May, twenty twenty six. Dr Luke Riley, Head of Innovation, publishes Flow Applications.
 
 Dr Luke Riley, Head of Innovation: Flow Applications are where Overledger’s network connectivity becomes something you can ship: pre-built, reusable workflows that any interface can consume from day one.
 
@@ -820,8 +803,8 @@ Ship the workflow. Let the interface be a human or a model. Keep the audit. That
     14,
     'x402',
     'x402 — Payment Required, twenty twenty six',
-    'HTTP 402, reserved since nineteen ninety seven, revived for software that pays software.',
-    'amelia',
+    'Agents can call workflows. Now how software pays software: HTTP 402, reserved since nineteen ninety seven, revived for software that pays software.',
+    'adam',
     '2026-09-12',
     '/technology',
     'future',
@@ -832,7 +815,7 @@ Ship the workflow. Let the interface be a human or a model. Keep the audit. That
         text: 'Ready to redefine how money works for you?',
       },
     ],
-    `Amelia Crowe. HTTP 402, Payment Required, has been reserved since nineteen ninety seven. It sat unused in the web stack for a generation. x402, hosted at the Linux Foundation, revives it so software can pay software. Quant is a general member.
+    `HTTP 402, Payment Required, has been reserved since nineteen ninety seven. It sat unused in the web stack for a generation. x402, hosted at the Linux Foundation, revives it so software can pay software. Quant is a general member.
 
 Quant’s published claim is that Fusion Layer 2.5 is x402-ready from day one, and that the missing piece is settling those agent payments in tokenised bank money rather than only in unregulated tokens.
 
@@ -850,8 +833,8 @@ That is a vision of the future of money I can say with energy, because the piece
     15,
     'oracle-fabric',
     'Oracle, Fabric, a unified ledger',
-    'February twenty twenty five. Oracle names Overledger on a Hyperledger Fabric platform.',
-    'james',
+    'Payment rails are named. Now a platform that size writing Overledger into its own sentence: February twenty twenty five. Oracle names Overledger on a Hyperledger Fabric platform.',
+    'adam',
     '2026-09-12',
     '/programmes',
     'gateway',
@@ -862,7 +845,7 @@ That is a vision of the future of money I can say with energy, because the piece
         text: 'Quant is delighted with the launch of Oracle’s Blockchain Platform Digital Assets Edition.',
       },
     ],
-    `James Hale. February twenty twenty five. Oracle Blockchain Platform Digital Assets Edition. Fabric underneath. Besu also in the family. Oracle’s own blog names Quant Overledger as the orchestration layer for cross-ledger, two-phase workflows.
+    `February twenty twenty five. Oracle Blockchain Platform Digital Assets Edition. Fabric underneath. Besu also in the family. Oracle’s own blog names Quant Overledger as the orchestration layer for cross-ledger, two-phase workflows.
 
 Gilbert Verdian, CEO and Founder, Oracle Blockchain blog, twelfth of February, twenty twenty five: Quant is delighted with the launch of Oracle’s Blockchain Platform Digital Assets Edition. We have partnered with Oracle not only to bring the concept of a unified ledger to life, but also to enable seamless interoperability for Oracle’s platform for implementations of assets and regulated networks such the Regulated Liability Network.
 
@@ -878,8 +861,8 @@ Episode sixteen is the capital-markets twin. Paris. Murex. MX.3.`,
     16,
     'murex',
     'Murex — programmable markets',
-    'Twenty fifth of March, twenty twenty six. Tokenised deposits inside MX.3.',
-    'amelia',
+    'Oracle is the operations plane. Now Paris: twenty fifth of March, twenty twenty six. Tokenised deposits inside MX.3.',
+    'adam',
     '2026-09-12',
     '/programmes',
     'sterling',
@@ -890,7 +873,7 @@ Episode sixteen is the capital-markets twin. Paris. Murex. MX.3.`,
         text: 'The next generation of capital markets infrastructure will not replace what works. It will make what works programmable.',
       },
     ],
-    `Amelia Crowe. Twenty fifth of March, twenty twenty six. Murex and Quant announce a partnership to put tokenised deposits and digital-bond settlement inside MX.3, the cross-asset platform used by more than three hundred institutions.
+    `Twenty fifth of March, twenty twenty six. Murex and Quant announce a partnership to put tokenised deposits and digital-bond settlement inside MX.3, the cross-asset platform used by more than three hundred institutions.
 
 Gilbert Verdian, Founder and CEO, Murex newsroom, twenty fifth of March, twenty twenty six: Banks and capital markets firms know tokenization is happening. The question they are working through is how to operationalize it without compromising the risk management, compliance and operational resilience they have spent decades building.
 
@@ -908,8 +891,8 @@ If you want to know whether the future of money is a demo or a desk, look at MX.
     17,
     'dentsu',
     'Dentsu Soken, Tokyo',
-    'Fourteenth of January, twenty twenty six. A named room in Japan.',
-    'james',
+    'Paris is live. Now Tokyo: fourteenth of January, twenty twenty six. A named room in Japan.',
+    'adam',
     '2026-09-12',
     '/programmes',
     'future',
@@ -920,7 +903,7 @@ If you want to know whether the future of money is a demo or a desk, look at MX.
         text: 'The scale of a task won’t deter us when we believe it will take us closer to our vision.',
       },
     ],
-    `James Hale. Fourteenth of January, twenty twenty six. Dentsu Soken, Tokyo. A named Quant programme in Japan. On this globe Tokyo is a room, the way London is a room and Paris is a room.
+    `Fourteenth of January, twenty twenty six. Dentsu Soken, Tokyo. A named Quant programme in Japan. On this globe Tokyo is a room, the way London is a room and Paris is a room.
 
 Quant’s own note on that announcement lists prior regulated pilots. We file Quant’s sentence as Quant’s sentence. The pin means a named partner on a named date.
 
@@ -936,8 +919,8 @@ Episode eighteen is the lab next to RTGS.`,
     18,
     'sync-lab',
     'The Synchronisation Lab',
-    'February twenty twenty six. Simulated RT2. Quant as a Synchronisation Operator.',
-    'amelia',
+    'Tokyo practises the same design. Now home: February twenty twenty six. Simulated RT2. Quant as a Synchronisation Operator.',
+    'adam',
     '2026-09-12',
     '/cbdc',
     'london',
@@ -948,7 +931,7 @@ Episode eighteen is the lab next to RTGS.`,
         text: 'The Bank of England’s Synchronisation Lab, in which Quant participates as a Synchronisation Operator, is testing atomic multi-party settlement over the existing RTGS synchronisation capability, where QuantNet coordinates cross-ledger transactions with the GBP leg settling through RTGS.',
       },
     ],
-    `Amelia Crowe. February twenty twenty six. The Bank of England’s Synchronisation Lab. Simulated RT2. Quant’s own note files the participation.
+    `February twenty twenty six. The Bank of England’s Synchronisation Lab. Simulated RT2. Quant’s own note files the participation.
 
 Gilbert Verdian, The three-layer digital money architecture, twenty third of April, twenty twenty six: The Bank of England’s Synchronisation Lab, in which Quant participates as a Synchronisation Operator, is testing atomic multi-party settlement over the existing RTGS synchronisation capability, where QuantNet coordinates cross-ledger transactions with the GBP leg settling through RTGS.
 
@@ -964,8 +947,8 @@ The majority of financial transactions will still run on the rails we already ha
     19,
     'sibos-trusted',
     'Trusted Node, Sibos Miami',
-    'Who processes the transaction. Then the industry walks into Miami.',
-    'james',
+    'The lab is simulated. Now who processes the transaction in the real world: who processes the transaction. Then the industry walks into Miami.',
+    'adam',
     '2026-09-12',
     '/news',
     'london',
@@ -976,7 +959,7 @@ The majority of financial transactions will still run on the rails we already ha
         text: 'We trust each other, we engineer trust into our solutions, and we work hard every day to earn the trust of our clients and partners.',
       },
     ],
-    `James Hale. Tenth of September, twenty twenty six. Quant publishes The Trusted Node Program: Who’s processing your transaction? KYC-verified operators. Chosen jurisdictions for Fusion. DORA Article twenty eight as the compliance test. A company essay on who processes the transaction.
+    `Tenth of September, twenty twenty six. Quant publishes The Trusted Node Program: Who’s processing your transaction? KYC-verified operators. Chosen jurisdictions for Fusion. DORA Article twenty eight as the compliance test. A company essay on who processes the transaction.
 
 Quant, Company value — Trust: Fundamental to a prosperous economy, trust also lies at the heart of our company. Indeed, we believe it is the bedrock of a healthy society committed to equality and fairness. We trust each other, we engineer trust into our solutions, and we work hard every day to earn the trust of our clients and partners.
 
@@ -994,8 +977,8 @@ Episode twenty is the decade ahead — DIGIT, deposits, and the sentence Verdian
     20,
     'future-money',
     'The decade ahead',
-    'DIGIT in twenty twenty seven. Deposits that take an instruction. A gateway that already exists.',
-    'amelia',
+    'Miami is done. Now the decade ahead: DIGIT in twenty twenty seven. Deposits that take an instruction. A gateway that already exists.',
+    'adam',
     '2026-09-12',
     '/vision',
     'future',
@@ -1026,7 +1009,7 @@ Episode twenty is the decade ahead — DIGIT, deposits, and the sentence Verdian
         text: 'This project is a powerful example of industry collaboration to deliver next generation payments for the benefit of customers and businesses - and an opportunity for the UK to lead globally in setting standards for tokenised money.',
       },
     ],
-    `Amelia Crowe. We end where the calendar is still warm. On the eighth of September, twenty twenty six, the Economic Secretary to the Treasury speaks at UK Finance. The speech names a DIGIT gilt in the first quarter of twenty twenty seven, and wholesale digital markets. UK Finance’s report the same week names GBTD as UK innovation.
+    `We end where the calendar is still warm. On the eighth of September, twenty twenty six, the Economic Secretary to the Treasury speaks at UK Finance. The speech names a DIGIT gilt in the first quarter of twenty twenty seven, and wholesale digital markets. UK Finance’s report the same week names GBTD as UK innovation.
 
 Gilbert Verdian, The three-layer digital money architecture, twenty third of April, twenty twenty six: Start at Layer 2. Tokenised deposits are the most mature, most deployed, and most regulatory-clear component. They are where institutional use cases live today.
 

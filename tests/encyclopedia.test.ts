@@ -23,7 +23,7 @@ describe('QntDesk encyclopedia contract', () => {
 
   it('retains sourced chapters, papers, people, glossary and DYK', () => {
     expect(chapters.length).toBeGreaterThanOrEqual(40);
-    expect(papers.length).toBe(48);
+    expect(papers.length).toBe(59);
     expect(PEOPLE.length).toBeGreaterThanOrEqual(18);
     expect(GLOSSARY.length).toBeGreaterThanOrEqual(60);
     expect(didYouKnow.length).toBeGreaterThanOrEqual(40);
@@ -65,7 +65,7 @@ describe('QntDesk encyclopedia contract', () => {
 
   it('lists the library newest first', () => {
     const list = papersNewestFirst();
-    expect(list).toHaveLength(48);
+    expect(list).toHaveLength(59);
     expect(paperYearKey(list[0])).toBeGreaterThanOrEqual(paperYearKey(list[list.length - 1]));
   });
 
@@ -95,7 +95,7 @@ describe('QntDesk encyclopedia contract', () => {
     expect(notes.some((n) => n.era === 'future')).toBe(true);
   });
 
-  it('ships a twenty-part podcast with named hosts and sourced quotes', () => {
+  it('ships a twenty-part podcast with one narrator, Adam, and sourced quotes', () => {
     expect(EPISODES).toHaveLength(20);
     expect(episodesNewestFirst()[0].n).toBe(20);
     expect(EPISODES.some((e) => /Keep the names on it|Exactly\. Stay with that thread/.test(e.script))).toBe(

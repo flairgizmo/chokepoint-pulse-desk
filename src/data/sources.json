@@ -166,5 +166,15 @@
   "lloydsWallet": "https://www.pymnts.com/news/banking/2026/lloyds-lets-clients-explore-tokenization-via-digital-wallet/",
   "fcaBoeRoadmap": "https://www.bankofengland.co.uk/news/2026/december/fca-and-bank-of-england-set-out-path-to-tranform-uk-wholesale-markets-through-tokenisation",
   "chainalysisGenLabs": "https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal",
-  "bitcoinPostQuantum": "https://www.tradingview.com/news/the_block:aa9f5062a094b:0-bitcoin-developers-detail-post-quantum-upgrade-as-industry-giants-pledge-support-for-security-efforts/"
+  "bitcoinPostQuantum": "https://www.tradingview.com/news/the_block:aa9f5062a094b:0-bitcoin-developers-detail-post-quantum-upgrade-as-industry-giants-pledge-support-for-security-efforts/",
+  "tchQuant": "https://quant.network/press-releases/the-clearing-house-partners-with-quant-to-advance-the-on-chain-money-initiative/",
+  "capgeminiQuant": "https://quant.network/perspectives/reimagining-payment-architecture-for-tokenised-deposits-and-dlt-based-funds-transfer/",
+  "dentsuQuant": "https://quant.network/press-releases/quant-and-dentsu-soken-partner-to-support-japans-adoption-of-tokenised-deposits/",
+  "quantnetLaunch": "https://quant.network/news/quant-launches-quantnet-the-worlds-first-programmable-settlement-network-revolutionising-banking-infrastructure/",
+  "dtccTokenization": "https://unchainedcrypto.com/dtcc-turns-on-its-tokenized-securities-service-for-20-clients-meeting-its-october-target/",
+  "bisAgora": "https://flow.db.com/Topics/cash-management/project-agora-and-cross-border-payments",
+  "ecbPioneer": "https://quant.network/news/quant-selected-as-a-pioneer-partner-in-the-european-central-banks-digital-euro-project/",
+  "verdianFfnews": "https://ffnews.com/news/fintech-connects-with-gilbert-verdian-ceo-and-founder-quant-network",
+  "patentEp": "https://patents.google.com/patent/EP3493141A1",
+  "patentUsMulti": "https://patents.google.com/patent/US12695634B2"
 }

@@ -16,7 +16,7 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
           <span class="n">${String(item.n).padStart(2, '0')}</span>
           <span>
             <strong>${esc(item.title)}</strong>
-            <em>James Hale and Amelia Crowe</em>
+            <em>Adam</em>
           </span>
         </a>
       </li>`,
@@ -32,14 +32,10 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
     .join('');
   const next = episodeByN(ep.n + 1);
   const prev = episodeByN(ep.n - 1);
+  // Single narrator: the transcript is plain paragraphs, no speaker labels.
   const bubbles = ep.script
     .split(/\n\n+/)
-    .map((block) => {
-      const m = /^(James Hale|Amelia Crowe):\s*([\s\S]+)$/.exec(block.trim());
-      if (!m) return `<p>${esc(block)}</p>`;
-      const who = m[1] === 'James Hale' ? 'james' : 'amelia';
-      return `<p class="pod-line ${who}"><strong>${esc(m[1])}</strong> ${esc(m[2])}</p>`;
-    })
+    .map((block) => `<p class="pod-line adam">${esc(block)}</p>`)
     .join('');
   const dots = playlist
     .map(
@@ -53,7 +49,7 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
         <img class="player-still" src="${esc(ep.posterSrc)}" alt="" width="1920" height="1080" />
         <canvas class="player-wave" data-wave aria-hidden="true"></canvas>
         <div class="player-scrim">
-          <p class="kicker">Episode ${String(ep.n).padStart(2, '0')} · James Hale and Amelia Crowe</p>
+          <p class="kicker">Episode ${String(ep.n).padStart(2, '0')} · Adam</p>
           <h2 class="display">${esc(ep.title)}</h2>
         </div>
       </div>
@@ -72,9 +68,8 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
         </select>
       </div>
       <p class="player-byline">
-        <span class="host-tile james" aria-hidden="true">JH</span>
-        <span class="host-tile amelia" aria-hidden="true">AC</span>
-        <strong>James Hale</strong> and <strong>Amelia Crowe</strong> · correspondents · series ${String(ep.n).padStart(2, '0')} of 20
+        <span class="host-tile adam" aria-hidden="true">A</span>
+        <strong>Adam</strong> · narrator · series ${String(ep.n).padStart(2, '0')} of 20
       </p>
       <nav class="series-dots" aria-label="Series">${dots}</nav>
       <nav class="player-adjacent">
@@ -212,7 +207,7 @@ export function relatedEpisodeCard(id: string): string {
     <span>
       <p class="kicker">Podcast · Episode ${String(ep.n).padStart(2, '0')}</p>
       <strong>${esc(ep.title)}</strong>
-      <em>James Hale and Amelia Crowe</em>
+      <em>Adam</em>
     </span>
   </a>`;
 }

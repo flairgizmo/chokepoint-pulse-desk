@@ -18,13 +18,13 @@
     "id": "mondelli-thesis-2017",
     "title": "Blockchain a business solution in the Bitcoin Era",
     "year": "2017",
-    "venue": "Politecnico di Torino \u00b7 UCL CBT",
+    "venue": "Politecnico di Torino · UCL CBT",
     "kind": "primary",
     "hrefKey": "mondelliThesis",
     "authors": [
       "Gaetano Mondelli"
     ],
-    "lede": "Master\u2019s thesis in Computer Engineering (rel. Elio Piccolo), placed at UCL\u2019s Centre for Blockchain Technologies \u2014 the same centre Tasca directed. Full text is secretated on PoliTo WebThesis; bibliographic record only."
+    "lede": "Master’s thesis in Computer Engineering (rel. Elio Piccolo), placed at UCL’s Centre for Blockchain Technologies — the same centre Tasca directed. Full text is secretated on PoliTo WebThesis; bibliographic record only."
   },
   {
     "id": "treasury",
@@ -47,10 +47,10 @@
       "Rafael Belchior",
       "Luke Riley",
       "Thomas Hardjono",
-      "Andr\u00e9 Vasconcelos",
+      "André Vasconcelos",
       "Miguel Correia"
     ],
-    "lede": "The academic paper behind Overledger\u2019s taxonomy. Modes (data transfer, asset transfer, asset exchange) \u00d7 infrastructure (nodes, proxies, gateways). Quant\u2019s product claim sits in the gateway cell."
+    "lede": "The academic paper behind Overledger’s taxonomy. Modes (data transfer, asset transfer, asset exchange) × infrastructure (nodes, proxies, gateways). Quant’s product claim sits in the gateway cell."
   },
   {
     "id": "belchior-survey",
@@ -61,8 +61,8 @@
     "hrefKey": "belchiorSurveyArxiv",
     "authors": [
       "Rafael Belchior",
-      "Andr\u00e9 Vasconcelos",
-      "S\u00e9rgio Guerreiro",
+      "André Vasconcelos",
+      "Sérgio Guerreiro",
       "Miguel Correia"
     ],
     "lede": "The canonical literature review (284 papers + grey literature). Public connectors, blockchain engines, hybrid connectors. Context for SATP and Cacti, not a Quant SKU."
@@ -75,10 +75,10 @@
     "kind": "survey",
     "hrefKey": "sokArxiv",
     "authors": [
-      "Andr\u00e9 Augusto",
+      "André Augusto",
       "Rafael Belchior",
       "Miguel Correia",
-      "Andr\u00e9 Vasconcelos",
+      "André Vasconcelos",
       "Luyao Zhang",
       "Thomas Hardjono"
     ],
@@ -95,7 +95,7 @@
       "Rafael Belchior",
       "Thomas Hardjono"
     ],
-    "lede": "Why interoperability is needed and what a decade of attempts actually produced. Academic corridor (Lisbon\u2013Boston), not a product brochure."
+    "lede": "Why interoperability is needed and what a decade of attempts actually produced. Academic corridor (Lisbon–Boston), not a product brochure."
   },
   {
     "id": "dlt-options",
@@ -107,7 +107,7 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "WEF-shaped categories compared on resilience, decentralisation and UX. Riley\u2019s conclusion: API gateway, and Overledger as the instance Quant ships."
+    "lede": "WEF-shaped categories compared on resilience, decentralisation and UX. Riley’s conclusion: API gateway, and Overledger as the instance Quant ships."
   },
   {
     "id": "tasca-enabling",
@@ -120,7 +120,7 @@
       "Paolo Tasca (ed.)",
       "Horst Treiblmaier (ed.)"
     ],
-    "lede": "How blockchain connects global businesses. The philosophical library behind \u2018network of networks\u2019."
+    "lede": "How blockchain connects global businesses. The philosophical library behind ‘network of networks’."
   },
   {
     "id": "tasca-banking",
@@ -171,7 +171,7 @@
     "authors": [
       "Gilbert Verdian"
     ],
-    "lede": "Wholesale CBDC, tokenised deposits, public-chain stablecoins \u2014 plus a horizontal interoperability layer. Quant\u2019s published map of the future of money, not a central-bank paper."
+    "lede": "Wholesale CBDC, tokenised deposits, public-chain stablecoins — plus a horizontal interoperability layer. Quant’s published map of the future of money, not a central-bank paper."
   },
   {
     "id": "satp-core",
@@ -229,22 +229,22 @@
       "Paulina Davita",
       "Luke Riley"
     ],
-    "lede": "UCL master\u2019s work supervised by Riley: how SATP\u2019s transfer machine can be adapted for exchange, not only transfer. Academic adjacency, not a product spec."
+    "lede": "UCL master’s work supervised by Riley: how SATP’s transfer machine can be adapted for exchange, not only transfer. Academic adjacency, not a product spec."
   },
   {
     "id": "iso-23516",
-    "title": "ISO/TS 23516:2026 \u2014 DLT interoperability framework",
+    "title": "ISO/TS 23516:2026 — DLT interoperability framework",
     "year": "2026",
     "venue": "ISO/TC 307 (project 82098)",
     "kind": "standards",
     "hrefKey": "iso23516",
     "authors": [],
-    "lede": "Framework for interoperability between DLT systems and entities outside them. Verdian convened WG7; the standard is ISO\u2019s, not a product."
+    "lede": "Framework for interoperability between DLT systems and entities outside them. Verdian convened WG7; the standard is ISO’s, not a product."
   },
   {
     "id": "iso-tc307",
-    "title": "ISO/TC 307 \u2014 Blockchain and distributed ledger technologies",
-    "year": "2016\u2013",
+    "title": "ISO/TC 307 — Blockchain and distributed ledger technologies",
+    "year": "2016–",
     "venue": "ISO",
     "kind": "standards",
     "hrefKey": "isoTc307",
@@ -254,7 +254,7 @@
   {
     "id": "patent-us",
     "title": "Blockchain communications and ordering (US11842335B2)",
-    "year": "2023",
+    "year": "2024",
     "venue": "USPTO",
     "kind": "patent",
     "hrefKey": "patentUs",
@@ -268,7 +268,7 @@
   },
   {
     "id": "patent-app",
-    "title": "US20200311718A1 \u2014 application publication",
+    "title": "US20200311718A1 — application publication",
     "year": "2020",
     "venue": "USPTO",
     "kind": "patent",
@@ -278,25 +278,25 @@
   },
   {
     "id": "patent-jp",
-    "title": "Japanese patent \u2014 multi-DLT token / Fusion rollup",
+    "title": "Japanese patent — multi-DLT token / Fusion rollup",
     "year": "2026",
     "venue": "Quant / JPO",
     "kind": "patent",
     "hrefKey": "patentJp",
     "authors": [],
-    "lede": "Quant\u2019s note on Japanese acceptance covering updates across two or more ledgers \u2014 the Fusion rollup claim."
+    "lede": "Quant’s note on Japanese acceptance covering updates across two or more ledgers — the Fusion rollup claim."
   },
   {
     "id": "hargreaves-vocalink",
     "title": "Vocalink / Mastercard payment patents (Hargreaves)",
-    "year": "2018\u20132019",
+    "year": "2018–2019",
     "venue": "USPTO",
     "kind": "patent",
     "hrefKey": "hargreavesPatents",
     "authors": [
       "Martin Hargreaves"
     ],
-    "lede": "Two Vocalink-era filings Quant\u2019s people page cites: data-processing / merchant-mandate review, and international ACH with addressing. Payments rails before DLT."
+    "lede": "Two Vocalink-era filings Quant’s people page cites: data-processing / merchant-mandate review, and international ACH with addressing. Payments rails before DLT."
   },
   {
     "id": "gbtd-quant",
@@ -320,9 +320,9 @@
   },
   {
     "id": "rosalind-quant",
-    "title": "Quant on Project Rosalind (BIS \u00d7 Bank of England)",
+    "title": "Quant on Project Rosalind (BIS × Bank of England)",
     "year": "2023",
-    "venue": "Quant news \u00b7 16 June 2023",
+    "venue": "Quant news · 16 June 2023",
     "kind": "note",
     "hrefKey": "rosalindQuant",
     "authors": [],
@@ -330,7 +330,7 @@
   },
   {
     "id": "rosalind-bis",
-    "title": "Project Rosalind \u2014 CBDC API prototypes",
+    "title": "Project Rosalind — CBDC API prototypes",
     "year": "2023",
     "venue": "BIS Innovation Hub London",
     "kind": "note",
@@ -366,11 +366,11 @@
     "kind": "note",
     "hrefKey": "boeLab",
     "authors": [],
-    "lede": "Industry experimentation in a simulated RT2 environment. Quant\u2019s own note says this is not BoE endorsement, policy or a live deployment."
+    "lede": "Industry experimentation in a simulated RT2 environment. Quant’s own note says this is not BoE endorsement, policy or a live deployment."
   },
   {
     "id": "murex",
-    "title": "Murex \u00d7 Quant \u2014 tokenised deposits in MX.3",
+    "title": "Murex × Quant — tokenised deposits in MX.3",
     "year": "2026",
     "venue": "Murex / Quant",
     "kind": "note",
@@ -400,7 +400,7 @@
   },
   {
     "id": "verdian-cv",
-    "title": "Gilbert Verdian \u2014 public biography pack",
+    "title": "Gilbert Verdian — public biography pack",
     "year": "2019",
     "venue": "Source pack",
     "kind": "note",
@@ -418,7 +418,7 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "Riley\u2019s 2021 public walkthrough of the same taxonomy as the Quant research note, hosted by Hyperledger."
+    "lede": "Riley’s 2021 public walkthrough of the same taxonomy as the Quant research note, hosted by Hyperledger."
   },
   {
     "id": "riley-voting",
@@ -433,7 +433,7 @@
       "Peter McBurney",
       "Luke Riley"
     ],
-    "lede": "Riley\u2019s King\u2019s College years: what a ledger can and cannot do for elections. Pre-Quant academic work, not an Overledger feature."
+    "lede": "Riley’s King’s College years: what a ledger can and cannot do for elections. Pre-Quant academic work, not an Overledger feature."
   },
   {
     "id": "riley-shareholder",
@@ -449,7 +449,7 @@
       "Toktam Mahmoodi",
       "Peter McBurney"
     ],
-    "lede": "AAMAS paper from the KCL voting-and-governance lab. How a permissioned ledger can record shareholder rights \u2014 adjacency to programmable assets, not a Quant product."
+    "lede": "AAMAS paper from the KCL voting-and-governance lab. How a permissioned ledger can record shareholder rights — adjacency to programmable assets, not a Quant product."
   },
   {
     "id": "hardjono-design",
@@ -477,7 +477,7 @@
       "Alexander Lipton",
       "Alex Pentland"
     ],
-    "lede": "IEEE TEMS special issue. The architecture paper SATP\u2019s gateway model sits next to. MIT, not Quant."
+    "lede": "IEEE TEMS special issue. The architecture paper SATP’s gateway model sits next to. MIT, not Quant."
   },
   {
     "id": "hardjono-gateways",
@@ -500,7 +500,7 @@
     "hrefKey": "hermes",
     "authors": [
       "Rafael Belchior",
-      "Andr\u00e9 Vasconcelos",
+      "André Vasconcelos",
       "Miguel Correia",
       "Thomas Hardjono"
     ],
@@ -546,12 +546,12 @@
   {
     "id": "cacti-whitepaper",
     "title": "Hyperledger Cacti whitepaper",
-    "year": "2019\u2013",
+    "year": "2019–",
     "venue": "Linux Foundation",
     "kind": "standards",
     "hrefKey": "cactiWhitepaper",
     "authors": [],
-    "lede": "LF Decentralized Trust\u2019s enterprise interoperability project. Belchior maintains it. Open-source neighbour of Overledger, not a Quant SKU."
+    "lede": "LF Decentralized Trust’s enterprise interoperability project. Belchior maintains it. Open-source neighbour of Overledger, not a Quant SKU."
   },
   {
     "id": "satp-impl",
@@ -573,13 +573,13 @@
     "authors": [
       "Kjell-Erik Marstein"
     ],
-    "lede": "Lock-and-assign instead of burn-and-mint: SATP\u2019s cousin for exchange rather than transfer."
+    "lede": "Lock-and-assign instead of burn-and-mint: SATP’s cousin for exchange rather than transfer."
   },
   {
     "id": "ai-agents-delegation",
     "title": "Authenticated Delegation and Authorized AI Agents",
     "year": "2025",
-    "venue": "arXiv 2501.09674 \u00b7 ICML 2025 position",
+    "venue": "arXiv 2501.09674 · ICML 2025 position",
     "kind": "primary",
     "hrefKey": "aiAgentsArxiv",
     "authors": [
@@ -593,5 +593,144 @@
       "Alex Pentland"
     ],
     "lede": "Extends OAuth 2.0 and OpenID Connect with agent-specific credentials. The ethics constraint next to Flow/MCP and x402. MIT, not a Quant product."
+  },
+  {
+    "id": "tch-quant",
+    "title": "The Clearing House partners with Quant on the On-Chain Money Initiative",
+    "year": "2026",
+    "venue": "Quant press release",
+    "kind": "primary",
+    "hrefKey": "tchQuant",
+    "authors": [
+      "Quant Network"
+    ],
+    "lede": "The Clearing House selects Quant for the interoperability, orchestration and transaction-management layer of its tokenised-deposit network; available to participating institutions in H1 2027."
+  },
+  {
+    "id": "capgemini-quant",
+    "title": "Reimagining payment architecture for tokenised deposits and DLT-based funds transfer",
+    "year": "2026",
+    "venue": "Quant × Capgemini",
+    "kind": "primary",
+    "hrefKey": "capgeminiQuant",
+    "authors": [
+      "Quant Network",
+      "Capgemini"
+    ],
+    "lede": "Joint paper: Quant's orchestration plus Capgemini's integration and delivery, embedding tokenised deposits across a bank's existing estate."
+  },
+  {
+    "id": "dentsu-quant",
+    "title": "Quant and Dentsu Soken partner on tokenised deposits in Japan",
+    "year": "2026",
+    "venue": "Quant press release",
+    "kind": "primary",
+    "hrefKey": "dentsuQuant",
+    "authors": [
+      "Quant Network"
+    ],
+    "lede": "Strategic partnership for tokenised deposits, institutional stablecoins and programmable settlement in Japan; Dentsu Soken's StreamR is BOJ-NET compatible."
+  },
+  {
+    "id": "quantnet",
+    "title": "QuantNet — the world's first programmable settlement network",
+    "year": "2025",
+    "venue": "Quant",
+    "kind": "primary",
+    "hrefKey": "quantnetLaunch",
+    "authors": [
+      "Quant Network"
+    ],
+    "lede": "Unified orchestration layer connecting tokenised money rails, tokenised asset platforms and traditional systems; DvP, PvP, atomic settlement and rollback."
+  },
+  {
+    "id": "fusion-mainnet",
+    "title": "Fusion rollup live on mainnet",
+    "year": "2026",
+    "venue": "Quant",
+    "kind": "primary",
+    "hrefKey": "fusionMainnet",
+    "authors": [
+      "Quant Network"
+    ],
+    "lede": "Multi-ledger rollup live on mainnet, connected to 74 networks; architecture protected by three patent families with grants in the US, Europe and Japan."
+  },
+  {
+    "id": "dtcc-tokenization",
+    "title": "DTCC Tokenization Service goes live",
+    "year": "2026",
+    "venue": "DTCC",
+    "kind": "primary",
+    "hrefKey": "dtccTokenization",
+    "authors": [
+      "DTCC"
+    ],
+    "lede": "DTC-held securities minted as tokens; 20 participants and 34 securities at launch, on Canton and DTCC's private Besu network, Stellar to follow."
+  },
+  {
+    "id": "bis-agora",
+    "title": "Project Agorá — tokenised deposits and central-bank money on a shared ledger",
+    "year": "2024",
+    "venue": "BIS Innovation Hub",
+    "kind": "primary",
+    "hrefKey": "bisAgora",
+    "authors": [
+      "BIS"
+    ],
+    "lede": "Seven central banks and around forty firms testing a unified ledger; prototype succeeded May 2026, Bank of Canada joining as the eighth central bank."
+  },
+  {
+    "id": "ecb-pioneer",
+    "title": "Quant selected as pioneer partner, ECB digital euro project",
+    "year": "2025",
+    "venue": "ECB / Quant",
+    "kind": "primary",
+    "hrefKey": "ecbPioneer",
+    "authors": [
+      "Quant Network"
+    ],
+    "lede": "Innovation-platform testing role for programmable payments and conditional payments; participation is not a production decision."
+  },
+  {
+    "id": "verdian-ffnews",
+    "title": "Fintech Connects with Gilbert Verdian",
+    "year": "2019",
+    "venue": "FF News",
+    "kind": "primary",
+    "hrefKey": "verdianFfnews",
+    "authors": [
+      "Gilbert Verdian"
+    ],
+    "lede": "The 'network of networks' interview: open networks, the operating-system claim, and why interoperability is market access."
+  },
+  {
+    "id": "patent-ep",
+    "title": "Blockchain communications and ordering (EP3493141B1)",
+    "year": "2024",
+    "venue": "Google Patents",
+    "kind": "primary",
+    "hrefKey": "patentEp",
+    "authors": [
+      "Gilbert Verdian",
+      "Colin Paterson",
+      "Gaetano Mondelli",
+      "Paolo Tasca"
+    ],
+    "lede": "European grant in the ordering family; the inventors are the four authors of the 2018 Overledger whitepaper."
+  },
+  {
+    "id": "patent-us-multi",
+    "title": "Secure multi distributed ledger system (US12695634B2)",
+    "year": "2026",
+    "venue": "Google Patents",
+    "kind": "primary",
+    "hrefKey": "patentUsMulti",
+    "authors": [
+      "Gilbert Verdian",
+      "Luke Riley",
+      "Martin Hargreaves",
+      "Peter Marirosans"
+    ],
+    "lede": "US grant in the execution family; the Fusion rollup claim, with a Japanese grant reported in January 2026."
   }
 ]

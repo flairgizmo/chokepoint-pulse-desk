@@ -2681,12 +2681,8 @@ button.chip {
   background: var(--elevated);
 }
 
-.pod-line.james {
+.pod-line.adam {
   background: var(--accent-soft);
-}
-
-.pod-line.amelia {
-  background: color-mix(in srgb, var(--live) 14%, var(--surface));
 }
 
 .pod-line strong {
@@ -2721,14 +2717,9 @@ button.chip {
   border-color: var(--accent);
 }
 
-.host-tile.james {
+.host-tile.adam {
   background: var(--accent-soft);
   color: var(--accent-ink);
-}
-
-.host-tile.amelia {
-  background: color-mix(in srgb, var(--live) 18%, var(--surface));
-  color: #08705c;
 }
 
 .person-cta {
