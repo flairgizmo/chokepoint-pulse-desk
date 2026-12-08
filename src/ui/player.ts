@@ -86,7 +86,7 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
       ${bubbles}
     </details>
     <nav class="pod-list" aria-label="All episodes">
-      <p class="kicker">The series, in order</p>
+      <p class="kicker">All episodes</p>
       <ol>${list}</ol>
     </nav>`;
 }

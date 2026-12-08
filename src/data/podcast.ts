@@ -45,7 +45,8 @@ export const HOSTS: Record<HostId, { name: string; title: string; voice: string 
 // prepended to every episode, rounded to the nearest minute.
 const EPISODE_MINUTES: Record<number, number> = {
   1: 8, 2: 7, 3: 7, 4: 6, 5: 7, 6: 6, 7: 6, 8: 7, 9: 6, 10: 6,
-  11: 6, 12: 6, 13: 6, 14: 6, 15: 6, 16: 6, 17: 5, 18: 6, 19: 6, 20: 8,
+  11: 6, 12: 6, 13: 6, 14: 6, 15: 6, 16: 5, 17: 5, 18: 6, 19: 5, 20: 8,
+  21: 7, 22: 7, 23: 7, 24: 7, 25: 7, 26: 7, 27: 7, 28: 7, 29: 7,
 };
 
 export interface TalkLine {
@@ -58,11 +59,11 @@ type Memory = { open: [string, string]; close: [string, string] };
 const MEMORY: Record<number, Memory> = {
   1: {
     open: [
-      'We start at the beginning because every room later — GBTD, SATP, Fusion — hangs off this one sentence.',
+      'We start at the beginning because everything later — GBTD, SATP, Fusion — hangs off this one sentence.',
       'And I want the people on it. Tasca wrote the destination. Verdian built a company that treats it as an engineering problem, not a slogan.',
     ],
     close: [
-      'That is the map we will keep walking: a gateway, named rooms, a utility token, and a standard that moves an asset once.',
+      'That is the map: a gateway, a utility token, and a standard that moves an asset once.',
       'Next we open the object itself. Overledger. Not a twelfth chain. The gate.',
     ],
   },
@@ -83,7 +84,7 @@ const MEMORY: Record<number, Memory> = {
     ],
     close: [
       'The 2018 burn retired the unsold allocation. Two supply figures sit on the record. Today’s circulating print comes from CoinGecko.',
-      'The next room is older than the token. ISO. Verdian’s standards life — the reason a gateway company sounds like a standards company.',
+      'Next is something older than the token. ISO. Verdian’s standards life — the reason a gateway company sounds like a standards company.',
     ],
   },
   4: {
@@ -92,7 +93,7 @@ const MEMORY: Record<number, Memory> = {
       'I love this chapter because it explains the voice. Quant talks like people who have already sat in the room where the language is written down.',
     ],
     close: [
-      'Standards first, then Latin America. LACChain is the first big public room on this map.',
+      'Standards first, then Latin America. LACChain is the first big public programme on this map.',
       'Same founder. Same instinct: connect what already exists. Do not ask a continent to move house.',
     ],
   },
@@ -102,7 +103,7 @@ const MEMORY: Record<number, Memory> = {
       'I keep this next to ISO on purpose. The committee writes the language. The development bank tries it in the wild.',
     ],
     close: [
-      'From a regional chain of chains to a London API experiment. Rosalind is the next room — and it has already concluded.',
+      'From a regional chain of chains to a London API experiment. Rosalind — and it has already concluded.',
       'Concluded matters. We do not leave a 2023 lab sounding like it is still warm.',
     ],
   },
@@ -143,7 +144,7 @@ const MEMORY: Record<number, Memory> = {
     ],
     close: [
       'Sterling that can take an instruction, still owed by a bank you already know.',
-      'The next room is not a bank. It is a protocol. SATP. How an asset moves once, and only once.',
+      'Next is not a bank. It is a protocol. SATP. How an asset moves once, and only once.',
     ],
   },
   10: {
@@ -222,7 +223,7 @@ const MEMORY: Record<number, Memory> = {
       'I keep GBTD in one hand when I read this. London is live. Tokyo is a second market practising the same idea.',
     ],
     close: [
-      'Programmable deposits are not a UK curiosity. They are a design that other rooms can pick up.',
+      'Programmable deposits are not a UK curiosity. They are a design other markets can pick up.',
       'Home again. The Bank of England Synchronisation Lab. Simulated RT2. A different liability from GBTD. Stay kind, and stay precise.',
     ],
   },
@@ -233,7 +234,7 @@ const MEMORY: Record<number, Memory> = {
     ],
     close: [
       'Layer one in Verdian’s diagram. Wholesale central-bank money. GBTD remains layer two. Different who-owes-it.',
-      'Then the industry fair. Trusted Node, and Sibos Miami. Who processes the transaction — and who walks over to the stand.',
+      'Then trust. Trusted Node: who processes the transaction — and who a bank is comfortable with.',
     ],
   },
   19: {
@@ -242,18 +243,107 @@ const MEMORY: Record<number, Memory> = {
       'If Fusion is a multi-ledger rollup, someone has to run the node. Naming the operator is how you earn a bank’s afternoon.',
     ],
     close: [
-      'Sibos Miami, stand DISL fifty-one, with Murex on programmable settlement. The industry still walks the floor.',
-      'The last conversation is the decade ahead. DIGIT. Deposits. A gateway that already exists.',
+      'A named operator is what makes a bank comfortable. Trust is not a slogan here — it is a job, with a name on it.',
+      'The next episode is the decade ahead. DIGIT. Deposits. A gateway that already exists.',
     ],
   },
   20: {
     open: [
-      'We end where the calendar is still warm. The Economic Secretary, eighth of September, twenty twenty-six, at UK Finance.',
+      'We pause where the calendar is still warm. The Economic Secretary, eighth of September, twenty twenty-six, at UK Finance.',
       'A DIGIT gilt in the first quarter of twenty twenty-seven. The speech does not name Quant. It is the same week’s landscape, and we will not invent a credit.',
     ],
     close: [
-      'Twenty conversations. The people named, the titles attached, the dates on the page. The Internet of Value is already in the room.',
-      'QNT meters the network. Overledger lets the networks speak. The banks still owe the holder. The instruction is new. Thank you for listening.',
+      'The people named, the titles attached, the dates on the page. The Internet of Value is already here.',
+      'QNT meters the network. Overledger lets the networks speak. The banks still owe the holder. The instruction is new. And the story continues.',
+    ],
+  },  21: {
+    open: [
+      'Tokenisation is a simple idea with a long tail. Take something real, and give it a digital twin that can move.',
+      'That twin is called a token. The asset stays where it is. The token is what travels.',
+    ],
+    close: [
+      'A token is a claim you can move at the speed of software.',
+      'The claim that matters next is the one your bank already owes you. A deposit.',
+    ],
+  },
+  22: {
+    open: [
+      'A tokenised deposit is still a deposit. The bank still owes you the money.',
+      'What changes is what the deposit can do: take an instruction, and settle in seconds.',
+    ],
+    close: [
+      'Sterling that can take an instruction, still owed by a bank you already know.',
+      'The next step is the instruction itself. Money that does what you tell it.',
+    ],
+  },
+  23: {
+    open: [
+      'Programmable money is money with an instruction attached.',
+      'Pay when the delivery arrives. Release the deposit when the work is done. No phone calls, no waiting.',
+    ],
+    close: [
+      'The instruction is the product. The money is just the thing that obeys it.',
+      'The next step is who gives the instruction. Sometimes it is not a person at all.',
+    ],
+  },
+  24: {
+    open: [
+      'An agent is software that acts for you. When it needs to pay, it needs money that software can use.',
+      'That is the machine-native economy: programs paying programs, inside rules a human wrote.',
+    ],
+    close: [
+      'The agent is only as good as its authority. Auditable, limited, and yours to revoke.',
+      'The next step is the institution that already moves the money. The clearing house.',
+    ],
+  },
+  25: {
+    open: [
+      'A clearing house stands between a trade and its settlement, and makes sure one failure does not freeze the market.',
+      'The Clearing House chose Quant to carry tokenised deposits on top of rails from the last century.',
+    ],
+    close: [
+      'Old rails, new money, same job: make sure the payment arrives.',
+      'The next step is the stage. Why Quant is suddenly on all of them.',
+    ],
+  },
+  26: {
+    open: [
+      'Sibos, the Future of Finance, the Innovate Finance summit. Quant is on stages it was not on five years ago.',
+      'A stage is not a prize. It is where a bank decides whether to take you seriously.',
+    ],
+    close: [
+      'Presence is earned in public, one dated announcement at a time.',
+      'The next step is the person who built the company in the first place.',
+    ],
+  },
+  27: {
+    open: [
+      'Gilbert Verdian read the Bitcoin white paper while working at HM Treasury, and asked a different question from everyone else.',
+      'Not what is Bitcoin worth. What would it take for banks to use this safely?',
+    ],
+    close: [
+      'A career in security, a standard at ISO, and a company built like an engineering problem.',
+      'The next step is the idea that career points at. A network of networks.',
+    ],
+  },
+  28: {
+    open: [
+      'The internet connects networks to networks. Verdian’s argument is that money should work the same way.',
+      'No single chain wins. The gateway is the product.',
+    ],
+    close: [
+      'One gate, many ledgers, and the same rails underneath.',
+      'The next step is the market itself, and how all of this lands in it.',
+    ],
+  },
+  29: {
+    open: [
+      'Every payment you make crosses plumbing you never see. RTGS, clearing, settlement, custody.',
+      'This episode walks the pipes, and shows what tokenisation changes inside them.',
+    ],
+    close: [
+      'The plumbing does not disappear. It learns a new instruction.',
+      'That is the series. Quant, tokenisation, programmable money, AI and tech — simply, from the record.',
     ],
   },
 };
@@ -262,12 +352,12 @@ const BRIDGES = [
   'That line still gets me.',
   'Hold that — this is why the banks walked in.',
   'You can hear the 2018 paper in that sentence.',
-  'I keep a map: gate, rooms, token, standard.',
-  'Optimistic, yes — because the rooms are named.',
+  'I keep a map: gate, token, standard.',
+  'Optimistic, yes — because the names are on the record.',
   'Same architecture. Different liability.',
   'And this is where sterling stops being a thought experiment.',
   'Right. The filing actually says it.',
-  'Stay with the title on the quote. It earns the next room.',
+  'Stay with the title on the quote. It earns the next step.',
   'That is the through-line, and it is a kind one.',
   'I can feel the decade connecting here.',
   'The banks still owe the holder. The instruction is new.',
@@ -309,7 +399,7 @@ export function talkTrack(script: string, opener: HostId = 'adam', n = 1): TalkL
   } else if (lines.length === 1) {
     lines.push({
       who,
-      text: 'And the next conversation picks up the next room — same network, same record.',
+      text: 'And the next conversation takes the next step — same network, same record.',
     });
   }
   return lines;
@@ -381,7 +471,7 @@ export const EPISODES: Episode[] = [
         text: 'Leading pioneers in unlocking the power of programmable money.',
       },
     ],
-    `This is QntDesk. Adam opens the Quant story from the beginning — the rooms, the rails, and the people who built the gateway. The story of Quant Network, Overledger, and the future of money, told from the record.
+    `This is QNT Desk. Adam explains the Quant story from the beginning — the rails, and the people who built the gateway. The story of Quant Network, Overledger, and the future of money, told from the record.
 
 Paolo Tasca, writing in Frontiers in Blockchain on the fifteenth of September, twenty twenty, titled his essay with four words that still set the temperature of this industry: Internet of Value: A Risky Necessity. He pictured an information society of digital things and digital citizens, a world where value is exchanged as freely and easily as information. That is the destination. The road is the work.
 
@@ -393,9 +483,9 @@ Gilbert Verdian’s career is the industrial version of Tasca’s sentence. Voca
 
 Overledger, in the twenty eighteen whitepaper archived at UCL Discovery, is introduced as a technology for the design, deployment and execution of multi-ledger decentralized applications. The authors are Gilbert Verdian, Paolo Tasca, Colin Paterson, and Gaetano Mondelli. Their abstract is the cold open of this entire series: applications have been trapped on a single ledger. Overledger is the proposed way out.
 
-This desk files that argument as journalism. QNT is the utility token of the network. Six UK commercial banks are already programming sterling deposits on the architecture. The next nineteen films walk the decade: the burn, the standards rooms, Latin America, Rosalind, the Regulated Liability Network, GBTD, SATP, Fusion, PayScript, agents, Oracle, Murex, Tokyo, the Bank of England lab, Sibos Miami, and the Treasury’s DIGIT gilt.
+This desk files that argument as journalism. QNT is the utility token of the network. Six UK commercial banks are already programming sterling deposits on the architecture. The episodes ahead walk the decade: the burn, the standards, Latin America, Rosalind, the Regulated Liability Network, GBTD, SATP, Fusion, PayScript, agents, Oracle, Murex, Tokyo, the Bank of England lab, Sibos 2026, and the Treasury’s DIGIT gilt.
 
-Stay with us. The Internet of Value is no longer a slogan. It is a set of named rooms.`,
+Stay with us. The Internet of Value is no longer a slogan. It is a set of named standards, programmes and banks.`,
   ),
   ep(
     2,
@@ -471,7 +561,7 @@ If you came here for a price target, leave with a contract address and two suppl
     4,
     'iso-decade',
     'A decade at ISO',
-    'The token is licensed. Now the standards room behind the gateway: from Technical Committee three hundred and seven to ISO/TS 23516.',
+    'The token is licensed. Now the standards work behind the gateway: from Technical Committee three hundred and seven to ISO/TS 23516.',
     'adam',
     '2026-09-12',
     '/standards',
@@ -496,9 +586,9 @@ Gilbert Verdian, The three-layer digital money architecture, twenty third of Apr
 
 SATP, which we film in episode ten, is IETF work. ISO 23516 is the committee vocabulary. They are cousins, not the same object. Hyperledger Cacti, where Rafael Belchior is a maintainer, is the Linux Foundation’s enterprise interoperability project — again a cousin.
 
-The people in those rooms have names. Martin Hargreaves and Alex Chiriac appear on SATP drafts from Quant. Thomas Hardjono writes from MIT. Belchior writes from Técnico Lisboa. The protocol is larger than any one vendor. That is what a standard is.
+The people in those committees have names. Martin Hargreaves and Alex Chiriac appear on SATP drafts from Quant. Thomas Hardjono writes from MIT. Belchior writes from Técnico Lisboa. The protocol is larger than any one vendor. That is what a standard is.
 
-When this desk pins Geneva, Sydney, Brussels, Cambridge and Boston on the globe, those pins are rooms where interoperability is written down. They are documents, and the people who sign them.
+When this desk pins Geneva, Sydney, Brussels, Cambridge and Boston on the globe, those pins are places where interoperability is written down. They are documents, and the people who sign them.
 
 The enthusiasm here is not for a committee number. It is for the moment a bank can say: we connected once, and the other networks already have a word for what we just did. ISO gave them the word. Overledger gave them the gate.`,
   ),
@@ -523,7 +613,7 @@ The enthusiasm here is not for a committee number. It is for the moment a bank c
         text: 'Synchronised settlement across jurisdictions is technically achievable today. The reason it is not the default is a coordination problem, not a capability problem.',
       },
     ],
-    `First of February, twenty twenty one. Quant and LACChain, the IDB Lab programme, announce Overledger interoperability and tokenised cross-border payments for Latin America and the Caribbean. The grade on this desk is announced. It is a named room in twenty twenty one.
+    `First of February, twenty twenty one. Quant and LACChain, the IDB Lab programme, announce Overledger interoperability and tokenised cross-border payments for Latin America and the Caribbean. The grade on this desk is announced. It is a named programme in twenty twenty one.
 
 That announcement matters because the Internet of Value was never going to be a London-only story. Cross-border value is where single-ledger dependency hurts first. A payment that has to become a message, then a correspondent, then another message, is the old internet of value — slow, expensive, and full of reconciliation.
 
@@ -533,7 +623,7 @@ LACChain is an early public attempt to put a gateway under that coordination pro
 
 QuantNet, on Quant’s product page, is the later bank-facing name for the same architecture. Quant, QuantNet product page: QuantNet: The Infrastructure of Money. And: QuantNet connects banks to tokenised money and digital assets through a single programmable gateway, enabling value movement across public and private networks, payment systems, and asset platforms with certainty and control.
 
-From an announced corridor in twenty twenty one to a bank-facing gateway in twenty twenty five is one company’s walk. The next films name the labs and the live sterling.`,
+From an announced corridor in twenty twenty one to a bank-facing gateway in twenty twenty five is one company’s walk. The next episodes name the labs and the live sterling.`,
   ),
   ep(
     6,
@@ -553,15 +643,15 @@ From an announced corridor in twenty twenty one to a bank-facing gateway in twen
     ],
     `Project Rosalind is a twenty twenty three experiment. The Bank for International Settlements Innovation Hub in London, with the Bank of England, tested APIs for a retail central-bank digital currency. Quant says it was on the vendor team with UST. The BIS page records a concluded experiment.
 
-That sentence has three jobs. It names the room. It names Quant’s own claim. It keeps Rosalind in twenty twenty three, where it lives.
+That sentence has three jobs. It names the experiment. It names Quant’s own claim. It keeps Rosalind in twenty twenty three, where it lives.
 
-A central-bank digital currency is a liability of the central bank. GBTD tokens, which we reach in episode eight, are liabilities of commercial banks. Rosalind sat on the CBDC side of that line. The Synchronisation Lab of February twenty twenty six, later in this series, sits adjacent to wholesale RTGS. Different objects. Same company walking through the rooms where the future of money is being designed.
+A central-bank digital currency is a liability of the central bank. GBTD tokens, which we reach in episode eight, are liabilities of commercial banks. Rosalind sat on the CBDC side of that line. The Synchronisation Lab of February twenty twenty six, later in this series, sits adjacent to wholesale RTGS. Different objects. Same company walking through the places where the future of money is being designed.
 
 Gilbert Verdian, CEO and Founder, Oracle Blockchain blog, twelfth of February, twenty twenty five: And for institutional clients, this is key, as it addresses the challenge of securely connecting, orchestrating and programming the movement of money and assets across multiple networks of value.
 
 Rosalind was an API experiment for retail CBDC. The skill Quant says it brought is orchestration — connecting, programming, moving value across networks. That skill is the Overledger claim, reused wherever the client is a central bank, a commercial bank, or a market infrastructure.
 
-Basel appears on our globe as bibliography: Project Agora, speeches on the singleness of money, wholesale CBDC research. London appears as the Rosalind room and as Quant’s home. The pins mean rooms. The papers mean dates. The future of money is being written in both.`,
+Basel appears on our globe as bibliography: Project Agora, speeches on the singleness of money, wholesale CBDC research. London is where Rosalind happened, and Quant’s home. The pins mean places. The papers mean dates. The future of money is being written in both.`,
   ),
   ep(
     7,
@@ -883,7 +973,7 @@ That is the whole Quant vision in one breath. Keep the system that already has t
 
 Alex Chiriac’s public bio lists connectors under Overledger including Hyperledger Fabric, Corda, Polkadot and the XRP Ledger. Murex is the named capital-markets integration: one connector, many ledgers, inside a system the industry already runs.
 
-Sibos Miami, later this month as we record, puts Quant and Murex on a Discover Stage on the twenty eighth of September, twenty twenty six, talking programmable settlement. Episode nineteen will meet them there.
+Sibos 2026 puts Quant and Murex on a Discover Stage, talking programmable settlement. The next episode is about trust: who processes the transaction.
 
 If you want to know whether the future of money is a demo or a desk, look at MX.3. That is a desk.`,
   ),
@@ -891,7 +981,7 @@ If you want to know whether the future of money is a demo or a desk, look at MX.
     17,
     'dentsu',
     'Dentsu Soken, Tokyo',
-    'Paris is live. Now Tokyo: fourteenth of January, twenty twenty six. A named room in Japan.',
+    'Paris is live. Now Tokyo: fourteenth of January, twenty twenty six. A named programme in Japan.',
     'adam',
     '2026-09-12',
     '/programmes',
@@ -903,15 +993,15 @@ If you want to know whether the future of money is a demo or a desk, look at MX.
         text: 'The scale of a task won’t deter us when we believe it will take us closer to our vision.',
       },
     ],
-    `Fourteenth of January, twenty twenty six. Dentsu Soken, Tokyo. A named Quant programme in Japan. On this globe Tokyo is a room, the way London is a room and Paris is a room.
+    `Fourteenth of January, twenty twenty six. Dentsu Soken, Tokyo. A named Quant programme in Japan. On this globe Tokyo is a programme, the way London is a programme and Paris is a programme.
 
 Quant’s own note on that announcement lists prior regulated pilots. We file Quant’s sentence as Quant’s sentence. The pin means a named partner on a named date.
 
 Quant, Company value — Ambition: The scale of a task won’t deter us when we believe it will take us closer to our vision. Every problem is an opportunity. Every obstacle is a chance to take a calculated risk and question assumptions. In short, we’re not afraid to think big.
 
-The Internet of Value has to be a multi-city story or it is a pamphlet. Tokyo is how this desk remembers that. Dentsu Soken is the fourteenth of January. Murex is the twenty fifth of March. The Bank of England lab is February. Sibos Miami is the last week of September.
+The Internet of Value has to be a multi-city story or it is a pamphlet. Tokyo is how this desk remembers that. Dentsu Soken is the fourteenth of January. Murex is the twenty fifth of March. The Bank of England lab is February. Sibos 2026 is the last week of September.
 
-Corridors on the globe — Dentsu, Murex, Oracle, LACChain, Sibos — are sourced programme arcs. They are how a gateway company looks when it is walking.
+Dentsu, Murex, Oracle, LACChain, Sibos — these are sourced programme arcs. They are how a gateway company looks when it is walking.
 
 Episode eighteen is the lab next to RTGS.`,
   ),
@@ -946,8 +1036,8 @@ The majority of financial transactions will still run on the rails we already ha
   ep(
     19,
     'sibos-trusted',
-    'Trusted Node, Sibos Miami',
-    'The lab is simulated. Now who processes the transaction in the real world: who processes the transaction. Then the industry walks into Miami.',
+    'Trusted Node: Who Processes Your Transaction',
+    'The lab is simulated. Now the real question: who processes your transaction — and how do you know you can trust them?',
     'adam',
     '2026-09-12',
     '/news',
@@ -965,11 +1055,11 @@ Quant, Company value — Trust: Fundamental to a prosperous economy, trust also 
 
 Trusted Node is that value turned into an operating model. If Fusion is a multi-ledger rollup, someone has to run the node. Quant is naming who, and under which rule.
 
-Then the calendar. Sibos twenty twenty six, Miami Beach Convention Center, the twenty eighth of September to the first of October, stand DISL fifty one. Posted from the official Quant account on the fifth of August. Discover Stage on the twenty eighth at half past ten with Murex on programmable settlement. Welcome drinks the twenty ninth. Conference stage the first of October.
+Here is why that matters. A transaction on a rollup is only as trustworthy as the operator running it. So Quant names the operators, checks them — know your customer, chosen jurisdictions — and tests them against DORA Article twenty eight, the European rule on third-party risk. Trust, in this episode, is not a feeling. It is a checklist with names on it.
 
-Sibos twenty twenty five was Frankfurt, stand thirteen. The industry fair is where a gateway company stands still long enough for the banks to walk over.
+That is the whole point of this episode. Not the fair, not the stand, not the calendar. Who processes your transaction — and how do you know you can trust them?
 
-This desk will be reading the wire that week the way we read it every week: headlines that name Quant, Overledger, or QNT. Official voices: at quantnetwork, at OverledgerDev, at gverdian.
+This desk will be reading the wire the way we read it every week: headlines that name Quant, Overledger, or QNT. Official voices: at quantnetwork, at OverledgerDev, at gverdian.
 
 Episode twenty is the decade ahead — DIGIT, deposits, and the sentence Verdian already wrote.`,
   ),
@@ -977,7 +1067,7 @@ Episode twenty is the decade ahead — DIGIT, deposits, and the sentence Verdian
     20,
     'future-money',
     'The decade ahead',
-    'Miami is done. Now the decade ahead: DIGIT in twenty twenty seven. Deposits that take an instruction. A gateway that already exists.',
+    'Now the decade ahead: DIGIT in twenty twenty seven. Deposits that take an instruction. A gateway that already exists.',
     'adam',
     '2026-09-12',
     '/vision',
@@ -1017,11 +1107,325 @@ Gilbert Verdian, Founder and CEO, Murex newsroom, twenty fifth of March, twenty 
 
 Paolo Tasca, Frontiers in Blockchain, twenty twenty: I, therefore, invite all the operators and stakeholders who are building the new digital economy to work together to build an open, accessible, and secure IoV for an equitable global economy.
 
-That is the future of money as this desk can state it from the record. Commercial-bank sterling, programmed, at six UK banks. A gateway operating system archived in twenty eighteen. A utility token burned down and licensed. An IETF protocol for moving an asset once. A Layer 2.5 rollup. A language called PayScript. Workflows an agent can call. Oracle on Fabric. Murex in MX.3. A lab beside RTGS. Miami at the end of September.
+That is the future of money as this desk can state it from the record. Commercial-bank sterling, programmed, at six UK banks. A gateway operating system archived in twenty eighteen. A utility token burned down and licensed. An IETF protocol for moving an asset once. A Layer 2.5 rollup. A language called PayScript. Workflows an agent can call. Oracle on Fabric. Murex in MX.3. A lab beside RTGS.
 
 QNT is how the network is metered. Overledger is how the networks speak. The banks still owe the holder. The instruction is new.
 
-Twenty films. The people named, the titles attached, the dates on the page. This is QntDesk. The Internet of Value is already in the room. Thank you for listening, and for watching.`,
+The people named, the titles attached, the dates on the page. This is QNT Desk. The Internet of Value is already here. The next episodes explain the pieces one by one — tokenisation, tokenised deposits, programmable money, agents, the clearing house, the big stages, the founder, and the markets themselves.`,
+  ),
+  ep(
+    21,
+    'tokenisation',
+    'Tokenisation, explained simply',
+    'What tokenisation actually is: a digital twin of something real, that can move at the speed of software.',
+    'adam',
+    '2026-12-08',
+    '/technology',
+    'gateway',
+    [
+      {
+        who: 'Quant',
+        role: 'About Quant',
+        text: 'Leading pioneers in unlocking the power of programmable money.',
+      },
+    ],
+    `Tokenisation is one of those words that sounds complicated and turns out to be simple. It means taking something real, something that already has value, and representing it as a digital token on a ledger. That is the whole idea. The token is not the thing itself. It is a digital record that says who owns the thing, and it can be moved, split, and settled like a digital file.
+
+Think of a house. Today, owning a share of a house means paperwork, solicitors, a land registry entry, and weeks of waiting. Tokenisation does not change who owns the house. It changes how ownership is recorded and moved. The house is valued, the ownership is recorded as tokens on a ledger, and those tokens can be transferred to someone else. The record is the point. If the record is trustworthy, the transfer is trustworthy.
+
+So how does it work, step by step? There are four steps, and they always happen in the same order. First, the asset. That can be almost anything with value: a bond, a fund, a deposit, a shareholding, a piece of real estate, a carbon credit, even a currency. Second, the token. A digital token is created to represent that asset, or a share of it. The token carries the rules: who can hold it, what rights it gives, and what has to happen before it can move. Third, the ledger. The token lives on a ledger, a shared record that the parties involved can all see and check. The ledger is what stops the same token being spent twice, and it keeps a full history of every move. Fourth, the transfer. The token moves from one account to another, and when it moves, ownership moves with it. If money is part of the deal, the money can move at the same moment, so neither side is left waiting on the other.
+
+Why does any of this matter? Start with institutions, the banks, asset managers and market firms. For them, tokenisation is about speed, cost and access. A bond that takes days to settle can settle in minutes. A fund that only large investors could buy can be split into smaller pieces, so more people can invest. Records that had to be reconciled between five different systems can sit on one shared record instead.
+
+For normal, everyday people, the benefits are quieter but just as real. You probably will not notice tokenisation happening, and that is the point. A remortgage that used to take weeks of chasing paperwork can complete with funds released automatically once the transfer is confirmed. That is not a guess about the future. It is what happened in the first live tokenised deposit transactions in the UK, which the episode on tokenised deposits covers in detail. Buying a share of something expensive, a property fund or a bond, can become possible in smaller amounts. Sending money or settling a purchase can happen at the weekend, not just on a weekday between six in the morning and six in the evening.
+
+None of this is automatic, and it is worth being honest about the limits. A token is only as good as the legal rights behind it. If the token says you own part of a building, the law has to agree, and the building has to actually exist. A ledger does not fix a bad asset. And tokenisation on its own does not connect one ledger to another. That is a separate problem, interoperability, and it is the reason this series keeps coming back to it. A token trapped on one ledger is just a newer version of a walled garden.
+
+So how does global adoption start? It starts the way it has started: with the institutions that already move the most value. In October twenty twenty six, the DTCC, the American company that clears and settles most United States equity and bond trades, opened its tokenisation service to clients. Twenty participants signed up at launch, with thirty four securities eligible. A security held at the DTCC can be minted as a token and delivered to a wallet the client picks, and the token keeps the legal and economic rights of the security behind it. The DTCC did not throw its old system away. It kept the securities in custody and added token mobility on top. That is the pattern everywhere: the big market firms adopt tokenisation by adding it to what already works, not by replacing everything at once.
+
+The same pattern shows up in the numbers. By early twenty twenty six, tokenised real world assets had crossed one hundred billion dollars in value. That is still small next to the whole financial system, but it is no longer an experiment. It is a market, growing one use case at a time: a fund here, a bond there, a deposit somewhere else.
+
+Here is the simple version to carry with you. Tokenisation takes something real and gives it a digital twin that can move like information. The asset comes first, the token represents it, the ledger records it, and the transfer moves it.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    22,
+    'tokenised-deposits',
+    'Tokenised deposits, explained simply',
+    'A tokenised deposit is still a deposit. The bank still owes you the money — what changes is what it can do.',
+    'adam',
+    '2026-12-08',
+    '/vision',
+    'sterling',
+    [
+      {
+        who: 'Jana Mackintosh',
+        role: 'Managing Director, UK Finance — 26 September 2025',
+        text: 'This project is a powerful example of industry collaboration to deliver next generation payments for the benefit of customers and businesses - and an opportunity for the UK to lead globally in setting standards for tokenised money.',
+      },
+    ],
+    `A tokenised deposit is the most ordinary thing in this whole series, and that is exactly why it matters. It is your bank deposit, the money already sitting in your account, recorded as a token on a programmable ledger instead of in a traditional bank database. It is still your money, still a claim on your bank, and it keeps the same deposit protections as an ordinary account. What changes is what the money can do.
+
+Today, your deposit is electronic money. It moves by push and pull: a payment is pushed out, or pulled in by direct debit. It works, but it is dumb. It cannot carry instructions with it. It cannot wait for a condition and then move by itself. A tokenised deposit can. The money carries its own rules, so a payment can be set to happen only when something else has happened first.
+
+Here is how it works in practice. Your bank issues a token that represents your deposit, one token for one pound, say. That token lives on a shared ledger that your bank and other banks can use together. When you pay someone, the token moves, and your bank updates your balance to match. Nothing about the value changes. A pound is still a pound. What changes is the plumbing underneath: the payment can be instant, it can happen at any hour, and it can carry conditions.
+
+The best way to understand it is through the first time it was used for real customers. In September twenty twenty five, UK Finance, the trade body for UK banks, selected Quant to build the platform for a pilot called the Great British Tokenised Deposit, with six banks: Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. Monzo joined as the seventh bank in January twenty twenty six. Then, on the twenty fourth of September, twenty twenty six, UK Finance announced the first live customer transactions using tokenised sterling deposits. Two remortgage completions and a consumer marketplace payment. In the remortgages, the funds were locked and released automatically once the property transfer was confirmed. Nobody had to chase anyone. The money moved when the condition was met.
+
+So what changes for a business? Three things. First, cash stops sitting idle. Money trapped in one account while it is needed in another is one of the oldest problems in treasury, and tokenised deposits let a company move it automatically, around the clock, instead of waiting for someone to make a phone call. Second, payments become part of the workflow, not a separate step after it. A payment can be tied to a delivery, a contract, or a stock level, and it happens when the workflow says so. Third, settlement can be synchronised. In the Bank of England Synchronisation Lab, Quant showed how a corporate's money could move between accounts at different banks as one coordinated instruction, instead of several separate transfers where one leg might move and the other might not.
+
+What changes for a normal person? Less, and that is a good thing. Your bank account looks the same. Your balance is the same. Your deposit protection is the same. The difference is what happens behind the scenes when you do something that used to involve waiting. A remortgage completes without the money sitting in limbo. A marketplace purchase holds your payment safely until the item arrives. A subscription or a bill could be set to pay only when the service is delivered. The banks and the people building this say the same thing: tokenised deposits work best when customers never notice them. The plumbing changes; the experience just gets smoother.
+
+It helps to be clear about what a tokenised deposit is not, because it gets mixed up with two other kinds of digital money. It is not a stablecoin. A stablecoin is issued by a private company, not a bank, and you rely on that company's reserves and management. A tokenised deposit is a claim on a regulated bank. And it is not a central bank digital currency. A retail CBDC would be a direct claim on the central bank, digital cash. That does not exist in the UK yet. A tokenised deposit sits in between: ordinary bank money, made programmable.
+
+There are honest limits. The service is not yet available at scale. No transaction values were disclosed for those first live transactions, and no date was given for general customer availability. The pilot began with six banks and grew to seven, and the next steps were more tests, including settling digital assets with tokenised customer money. This is real, but it is early. It is a pilot becoming a product, not a finished system.
+
+Still, the direction is clear. Banks would rather build on the deposits they already hold than watch money leave for private tokens, and the Bank of England has said much the same. The money you already trust, your deposit at a regulated bank, is the money being made programmable first. That is why tokenised deposits are the quiet centre of this whole story. Not a new currency. The old currency, finally able to follow instructions.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    23,
+    'programmable-money',
+    'Programmable money, explained simply',
+    'Money with an instruction attached: pay when the delivery arrives, release the deposit when the work is done.',
+    'adam',
+    '2026-12-08',
+    '/technology',
+    'future',
+    [
+      {
+        who: 'Martin Hargreaves',
+        role: 'Chief Product Officer, Financial Services — 2 May 2025',
+        text: 'Programmable payments present a transformative opportunity for financial transactions – enabling automation, customisation and greater control beyond the traditional payment mechanisms we have today.',
+      },
+    ],
+    `Programmable money is money that can follow instructions. That is the whole definition, and everything else is detail. Today's money can be pushed or pulled, and that is about it. Programmable money can wait, check, split, release, and report back, all by itself, because the instructions travel with the money.
+
+Gilbert Verdian put it in the simplest terms in a short interview about QuantFlow. Money today, he said, uses a design made sixty years ago that has barely changed. It is binary. It does two simple things, a push and a pull. Programmable money is different because, for the first time, money can do multiple things. It can understand a language, understand instructions, and act on your behalf to automate business processes. His vision was that money should work like information: available globally, instant, and able to understand what it needs to do.
+
+The language he was talking about is called PayScript. It is the language Quant built so that businesses, banks and consumers can program money, talk to money, and instruct it to automate things. A QuantFlow film puts it as a slogan: your money, your rules. Strip away the slogan and the meaning is plain. The rules are written into the payment, and the payment enforces them.
+
+The clearest example is also the oldest one. A buyer locks money, the seller ships the goods, the buyer confirms they arrived, and signing with the delivery company releases the money. That use case was described in Quant's Tomorrow's Money film, and it was built for real in Project Rosalind, the Bank of England and Bank for International Settlements experiment on retail central bank digital currency. In Rosalind, Quant built the escrow technology, and participants including the Central Bank of Canada, Amazon, Barclays and Mastercard used it to create new types of payments and flows. Lock the money, check the condition, release the money. That three-step pattern is the heart of programmable money.
+
+Now run through the worked examples, because this is where it stops being abstract. Pay on delivery: you buy something online, your money is locked, and it only reaches the seller when delivery is confirmed. If the item never arrives, the money comes back. No dispute, no chase, no waiting weeks for a refund. Escrow: two businesses agree a deal, the money sits in a locked state neither side controls alone, and it releases when both sides have done what they agreed. Wages: payroll runs itself. A company sets the rules once, hours, rates, tax, payday, and the payments happen automatically, on time, every time. Subscriptions: instead of a fixed charge every month whether you used the service or not, billing adjusts to usage. Use more, pay more. Use less, pay less. The subscription follows the service instead of the calendar.
+
+For institutions, the benefits are bigger and more boring, which is usually a good sign. A bank can automate the steps of a transaction that people currently do by hand: financial crime checks, availability of funds, release conditions. Verdian made this point in twenty twenty four: truly digital money programmes the steps of a transaction into the money itself. That removes manual approvals and delays, cuts the cost of each payment, and leaves an audit trail, because every step is recorded. For a business, that means fewer errors, less cash sitting idle, and treasury work that happens overnight instead of waiting for Monday morning.
+
+For everyday people, the benefit is control. Money that can wait is money that cannot be taken early. Money that can check a condition is money that cannot be spent on the wrong thing by mistake. A parent could set a child's spending money so it only works for transport and lunch, not for anything else. A household budget could split itself the moment wages arrive: rent to the landlord, bills to the suppliers, savings to the savings account, all without anyone remembering to do it. The money does what you told it to do, and nothing else.
+
+But there are limits, and they matter. First, programmable money is only as good as the rules written into it. A badly written rule can lock money that should have been released, or release money that should have stayed locked. That is why the institutions building this insist on controls, audit trails and human oversight. Second, the money still needs a home. Programmability does not change who owes you the money. A programmable bank deposit is still a bank deposit. A programmable stablecoin is still a claim on a private issuer. The programming is the feature, not the backing. Third, none of this works if the systems cannot talk to each other. A payment that is programmable on one ledger and dumb on the next is only half programmable. That is why the same names keep appearing in this series: interoperability, standards, and the shared rails underneath.
+
+So when you hear programmable money, think of a payment with a brain, or at least with a checklist. It waits for the delivery. It checks the balance. It splits itself between the bills. And when the conditions are met, it moves, on its own, at any hour, without anyone having to remember. That is the idea. The rest is engineering.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    24,
+    'ai-agents',
+    'AI agents that pay, explained simply',
+    'Software that acts for you needs money that software can use. Agents, x402, and the rules that keep them honest.',
+    'adam',
+    '2026-12-08',
+    '/technology',
+    'gateway',
+    [
+      {
+        who: 'Dr Luke Riley',
+        role: 'Head of Innovation — 21 May 2026',
+        text: 'Flow Applications are where Overledger’s network connectivity becomes something you can ship: pre-built, reusable workflows that any interface can consume from day one.',
+      },
+    ],
+    `Imagine you ask a computer program to do a job for you, and it needs to pay for something along the way. Not you paying. The program itself, paying another program, on your behalf, while you get on with your day. That is what an AI agent that pays is. It is a piece of software that can act, and part of acting is spending money.
+
+First, the agent has to be able to call a proper workflow, a bank-grade job like checking a balance or moving funds. At Quant that piece is called Flow Applications, and the wider industry calls the connection method MCP. Second, the agent has to be able to pay for something on the internet. That piece is called x402. Third, the payment itself has to be real, regulated money. That piece is the tokenised deposit. Workflow, payment, money. If any one of the three is missing, the agent stays in a demo and never reaches real life.
+
+Start with x402, because it has the best story. When the web was being built, the people who wrote the rules for it left a gap. The web's language, HTTP, has status codes, little numbers that say what happened. Four zero four means the page was not found. Four zero two was set aside to mean payment required. It was written into the rules and then never used, for almost thirty years. In July twenty twenty six, the x402 Foundation was launched, hosted by the Linux Foundation, to finally use it. The idea is simple. An agent asks a website for something, a piece of data, a service, a file. The website answers with four zero two, payment required, and says how much. The agent pays, and the website hands over what was asked for. Coinbase contributed the protocol, and Quant joined the foundation in July twenty twenty six as a general member. Quant's position, stated in its own note at the time, is that Fusion, its multi-ledger rollup, is x402-ready out of the box, and that agent payments should settle in tokenised bank money, not only in unregulated tokens. That last part is the argument that matters. An agent can already pay in a cryptocurrency. The question is whether it can pay in the same regulated bank money that businesses already use. That is what Quant is trying to make possible.
+
+So how does an agent actually pay, step by step? You give the agent a job and a limit. Find the cheapest way to move this money, or keep my treasury topped up, and do not spend more than this amount without asking me. The agent checks what is available, picks a service, and makes a request. The service answers with a price. The agent pays from the money you authorised, using a tokenised deposit, and the service delivers.
+
+That trust question is where the honest limits come in. A research paper from MIT, by Thomas Hardjono and Mark South, published in twenty twenty five, sets out the rule that matters most: an agent must carry authenticated, authorised, auditable delegation. In plain English, the agent must prove who it is acting for, it must only do what that person actually allowed, and there must be a record that can be checked afterwards. A person grants a scope, not a key left in a prompt. That is the difference between an assistant and a runaway. If an agent can spend without a limit, without a record, and without a way to stop it, it is not a product. It is a liability.
+
+The industry is building with that limit in mind. At Sibos in twenty twenty six, Quant and Capgemini demonstrated an agentic treasury system together. An AI agent watched a company's liquidity, and when it spotted a shortfall, it acted. A small shortfall, the agent fixed on its own. A large shortfall, the agent recommended a funding action and waited for a human to approve it before Quant moved the money using tokenised deposits. That is the shape of how this will work in real life: the agent does the routine work, and the human keeps the big decisions. Capgemini built the alerts, the agent decisioning and the approval experience. Quant built the tokenised deposit issuance, the workflow and the policy engine underneath.
+
+But be clear about what is not true yet. Agents are not clearing sterling at a high street bank today. The three pieces, the workflow, the payment, and the regulated money, have been demonstrated together, but they have not been put into general production. The x402 work is real, the foundation exists, the members are real, and the demos are real. The everyday product is still being built. Anyone who tells you agents are already running the financial system is selling something.
+
+Here is the simple version. An AI agent that pays is software that can do a job and settle the bill itself, within limits you set, with a record you can check. x402 is how it pays on the internet. Flow Applications are how it calls a proper banking workflow. Tokenised deposits are how the payment stays real, regulated money. And the rule that holds it all together is that the agent acts for you, only as far as you allowed, and always on the record.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    25,
+    'clearing-house-deal',
+    'The Clearing House deal',
+    'The Clearing House chose Quant to carry tokenised deposits. What a clearing house does, and why a small blockchain company.',
+    'adam',
+    '2026-12-08',
+    '/programmes',
+    'london',
+    [
+      {
+        who: 'Quant',
+        role: 'Company value — Trust',
+        text: 'We trust each other, we engineer trust into our solutions, and we work hard every day to earn the trust of our clients and partners.',
+      },
+    ],
+    `On the twenty fourth of September, twenty twenty six, two announcements landed on the same day. In the UK, seven banks completed the first live customer transactions using tokenised deposits. In the United States, The Clearing House selected Quant to power its On-Chain Money Initiative. This episode is about the second one, and to understand it, you first have to understand what a clearing house actually does.
+
+A clearing house sits between a trade being agreed and it being finally settled, and it does five jobs. First, trade capture and matching: checking both sides agree on what was traded, how much, and at what price. Second, novation: the original contract between buyer and seller is replaced by two contracts, one between the buyer and the clearing house, and one between the seller and the clearing house. The clearing house becomes the buyer to every seller and the seller to every buyer. Third, netting: instead of settling every trade one by one, each member's net obligation is calculated. If a firm bought a thousand shares and sold eight hundred of the same stock, it nets to two hundred. Fourth, margining: members post collateral, upfront and daily, so losses can be absorbed. Fifth, settlement and default management: if a member fails, losses are absorbed in a set order, the defaulter's margin first, then its fund contribution, then the clearing house's own capital, then the surviving members. The point of all five jobs is the same. One failure should not freeze the whole market.
+
+But here is a twist that catches almost everyone out. The Clearing House, the one in this story, is not a securities clearing house at all. It is a bank-owned payments company, the oldest banking association and payments company in the United States, founded in eighteen fifty three. It runs payment networks, not a stock exchange clearer. Its two big systems are CHIPS, the Clearing House Interbank Payments System, the largest private-sector dollar clearing and settlement network in the world, moving about two trillion dollars each business day, and the RTP network, the real-time payments network launched in November twenty seventeen, the first new core payment rail in the United States in more than forty years, settling within seconds, around the clock. In July twenty twelve, it was designated a systemically important financial market utility, which means it gets enhanced oversight. This is the plumbing of the American dollar.
+
+In June twenty twenty six, The Clearing House first announced its On-Chain Money Initiative, with seventeen participating institutions named, including Bank of America, BNY, Citi, HSBC, J.P. Morgan Payments, PNC, Truist, U.S. Bank and Wells Fargo. The idea is a network to clear and settle tokenised deposits between banks. Then, on the twenty fourth of September, it selected Quant to provide the interoperability, orchestration and transaction-management layer for that network, connected to the RTP and CHIPS payment networks, so banks keep the rails they already rely on. Availability to participating institutions is expected in the first half of twenty twenty seven, with the first real transactions targeted for the second quarter of twenty twenty seven, according to reporting of the Clearing House president's public remarks.
+
+First, Quant had already done this exact job, three times over. Project Rosalind, with the Bank of England and the Bank for International Settlements, testing retail central bank digital currency. The UK Regulated Liability Network, with R3, building programmability across forms of money. And the Great British Tokenised Deposit platform, live with real customers on the very same day as the Clearing House announcement. A small company with a live record beats a large company with a slide deck.
+
+Second, the job is interoperability, and that is what Quant was built for. The Clearing House did not need another ledger. It needed a layer that lets tokenised deposits move between banks, and connects to the payment networks banks already use, without asking anyone to throw their systems away. That is the Overledger idea from the start: a gateway, not a new chain.
+
+Third, the background fits. Verdian spent more than twenty years in cybersecurity, including as chief information security officer at Vocalink, where he was responsible for the security of the UK's payment infrastructure for the Bank of England. The Clearing House is critical national infrastructure. It picks vendors who understand that.
+
+And there is an honest footnote to keep. Neither The Clearing House nor Quant said whether the QNT token will play a role on the new network. Do not let anyone tell you otherwise. What was announced is a technology job: interoperability, orchestration and transaction management.
+
+What does the future of clearing look like from here? The honest answer is hybrid. Atomic settlement, where both legs of a deal settle together or not at all, can remove the gap between trade and settlement where counterparty risk lives. It does not replace netting, which saves liquidity. It does not replace margin, which prices risk. It does not replace the default waterfall, or the legal certainty of a regulated institution. The Clearing House deal is that future in miniature: a payments company founded in eighteen fifty three, running networks from the last century, choosing a gateway company to carry tokenised deposits on top of them. Old rails, new money, same job: make sure the payment arrives, and make sure one failure does not stop the rest.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    26,
+    'big-stages',
+    'Quant on the big stages',
+    'Sibos, the Future of Finance, the Innovate Finance summit. Why Quant is suddenly on the stages that matter.',
+    'adam',
+    '2026-12-08',
+    '/news',
+    'future',
+    [
+      {
+        who: 'Gilbert Verdian',
+        role: 'Founder and CEO — Murex newsroom, 25 March 2026',
+        text: 'The next generation of capital markets infrastructure will not replace what works. It will make what works programmable.',
+      },
+    ],
+    `There is a simple way to tell whether an industry is taking a company seriously. Watch where the company gets invited to speak. A startup can buy a stand. It cannot buy its way onto the main stages, year after year, in front of the banks and central banks it wants to work with. Quant has been on those stages for years now, and this episode walks through them, one by one, as they happened.
+
+It starts small, in London, on the fifth of March, twenty eighteen. Gilbert Verdian speaks at a cryptocurrency and blockchain seminar run by Blockchain24-7, one of his earliest recorded public pitches of Overledger. He explains that Overledger is a blockchain operating system that sits on top of blockchains, not a blockchain itself, and compares it to a travel adapter: it does not make electricity, it lets you plug in wherever you land.
+
+Then Sibos returns in person. In October twenty twenty two, in Amsterdam, Verdian is interviewed by Finextra TV on the thirteenth of October about digital assets, and separately by an interviewer named Andrew on the final day of the conference, outside the main centre. In that interview he says the biggest challenge in the industry is interoperability, and that Quant has solved that problem since twenty eighteen. He also says something that dates the moment: capital markets are further ahead on digital assets than anyone expected, they have tokenised assets and a roadmap to do more, and this was not on anyone's agenda at Sibos twenty nineteen. In the same interview he looks ahead and says he wants to see collaboration and real institutional use cases by the next Sibos in Toronto in twenty twenty three.
+
+In twenty twenty three, Quant appears at the Innovate Finance Global Summit in London, the summit known as IFGS, on a panel about why wholesale needs distributed ledger technology. The argument is that private, permissioned interbank networks need privacy, security and interoperability built in, and that nobody should be forced onto one platform. To mobilise capital markets efficiently, the argument goes, we actually need DLT.
+
+Then comes the run that changes the scale of it. Sibos twenty twenty five, in Frankfurt, from the twenty ninth of September to the second of October. Quant is on the floor at stand thirteen. On the first of October, Verdian speaks on the Discover stage about institutional money in transition: real-time, programmable, and sovereign. Six months later, on the twenty first of April, twenty twenty six, he is on a panel at the Innovate Finance Global Summit at the Guildhall in London, called Building a Multi-Moneyverse, Are We There Yet, alongside Victoria Cleland from the Bank of England, John Howells from Link, Kate Lowe from Euroclear, Myles Stephenson from Modulr and Kunal Jhanji from BCG. No video of that session has been found, but the agenda is public.
+
+Then Sibos twenty twenty six, from the twenty eighth of September to the first of October, and this is the busiest week in the company's history. On Monday the twenty eighth, Quant and Murex present programmable settlement for tokenised assets on the Discover Stage, a dollar repo against a tokenised United States Treasury, booked entirely from Murex's system. On Tuesday the twenty ninth, Verdian is listed as a panellist in an Amazon Web Services session on the tokenised money stack. On Thursday the first of October, the final afternoon, he moderates a panel on why regions are racing to tokenise deposits, with Lloyds, UK Finance, The Clearing House, TD Bank and SMBC, days after the Great British Tokenised Deposit went live and The Clearing House announced its initiative. The same week he records the Payments Nerds episode with The Clearing House, and sits for a Finextra TV interview with Marc Natale of Murex about scaling digital asset adoption.
+
+So why does Quant have this presence? Three reasons, and they build on each other. First, the problem Quant works on is the problem the industry itself names. At Sibos in Amsterdam, Verdian said vendors, banks and central banks keep repeating that the biggest challenge is interoperability. When the industry agrees on the problem, it invites the people who claim to have solved it. Second, Quant brings receipts. It is one thing to talk about tokenised deposits. It is another to arrive at Sibos the same week your platform has just completed live customer transactions in the UK and been selected by The Clearing House in the United States. Third, the work is standards work as much as product work. Verdian established the blockchain ISO standard initiative in twenty fifteen. Conference organisers invite the people writing the rules, not just the people selling the tools.
+
+None of this means every appearance was a triumph, and none of it is a promise about the future. A stage is not a contract. But the pattern is hard to miss: from a London seminar in twenty eighteen to the main stages of Sibos in twenty twenty six, the stages got bigger, the audiences got more senior, and the subject stayed the same. Connect the networks, and let the money move.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    27,
+    'verdian-story',
+    'Gilbert Verdian: the story',
+    'From HM Treasury to the Bitcoin white paper, from ISO to a company built like an engineering problem.',
+    'adam',
+    '2026-12-08',
+    '/vision',
+    'london',
+    [
+      {
+        who: 'Paolo Tasca',
+        role: 'Frontiers in Blockchain, 2020',
+        text: 'I, therefore, invite all the operators and stakeholders who are building the new digital economy to work together to build an open, accessible, and secure IoV for an equitable global economy.',
+      },
+    ],
+    `Gilbert Verdian is the founder and chief executive of Quant, and his story explains the company better than any product description does. Because Quant is not a company that started with a coin and went looking for a use. It started with a man who had spent his career securing the systems that money runs on, and who saw, earlier than most, that those systems would need to change.
+
+He was born and raised in Australia, and earned his MBA from the University of Technology, Sydney. His degree, a Bachelor of Business in e-business, came first, followed by the MBA in strategic management. But the part of his background that matters most is the twenty plus years in cybersecurity that followed. He worked as a consultant at Ernst and Young, and as a senior security architect at DXC Technology. He was senior manager of security at EY. He led security at the UK Ministry of Justice. He was director of cybersecurity at PwC. He was chief information security officer at eHealth New South Wales, and interim chief information officer of New South Wales Ambulance at the same time. He did security projects at HSBC and at BP. This is not a founder who arrived in finance from the outside. He spent two decades inside the institutions that run it, guarding them.
+
+The two roles that shape the Quant story most are the ones in the middle of that career. From June twenty oh nine to August twenty eleven, he served at HM Treasury as chief security officer and deputy chief technology officer. And from July twenty sixteen to June twenty eighteen, he was chief information security officer at Vocalink, a Mastercard company, responsible for the security of the UK's payment infrastructure for the Bank of England, covering BACS, Faster Payments, Link and the Cheque and Credit schemes. Think about what that means. For two years, the security of the pipes that move British money sat with him.
+
+The origin story, in his own words, goes back to twenty oh nine, when he was working at HM Treasury and first came across Satoshi Nakamoto's original Bitcoin white paper. He has told that story more than once, and the detail that matters is the timing. He was not a trader, and he was not looking for an investment. He was the person responsible for securing government systems, reading a paper about money without a central operator, and asking what it would mean if it worked. That question, asked from inside the Treasury, is where Quant begins.
+
+What he did next tells you how he thinks. He did not start a coin. He started a standard. In twenty fifteen, he established the Blockchain ISO Standard TC307 initiative, the international effort to standardise blockchain and distributed ledger technology, and he is convenor of its interoperability working group. In January twenty seventeen, he was elected chair of BSI DLT slash one, the UK's national blockchain committee. Standards work is slow, unglamorous, and invisible to the public. It is also the work that decides whether different systems can ever talk to each other. Verdian did it first, and the product came later.
+
+The company itself has two dates, and the honest way to say it is to give both. It was incorporated in London on the twenty eighth of September, twenty fifteen, under the name Remitt Limited, with Verdian appointed a director the same day. It was renamed Quant Network Limited on the second of June, twenty seventeen. Quant's own biography dates the founding to twenty eighteen, the year of the token sale and the product launch. So the safe statement is this: incorporated twenty fifteen, renamed twenty seventeen, launched twenty eighteen.
+
+The launch came fast once the pieces were in place. Overledger was announced on the seventh of December, twenty seventeen, as a cross-blockchain operating system. The white paper followed in January twenty eighteen, authored by Verdian, Colin Paterson, Paolo Tasca and Gaetano Mondelli. The QNT token sale ran in March and April twenty eighteen, and the unsold tokens, roughly nine and a half million of them, were burned on the fourteenth of September, twenty eighteen. Overledger version one was released in June twenty twenty, and version two arrived in September twenty twenty one.
+
+Verdian chairs the board of Quant as well as running it as chief executive. He is, by every account in the sources, a technologist first. In his own short interview about QuantFlow, he describes himself simply as a technologist with a deep background in cybersecurity and a passion for turning ideas into reality, focused on tackling large transformational problems for the next generation. That is the story in one sentence. The problems are large, the work is transformational, and it started the day a security officer in the Treasury read a white paper about money and asked what came next.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    28,
+    'network-of-networks',
+    'The network of networks',
+    'Verdian’s vision in depth: the internet connects networks to networks. Money should work the same way.',
+    'adam',
+    '2026-12-08',
+    '/vision',
+    'gateway',
+    [
+      {
+        who: 'Gilbert Verdian',
+        role: 'The three-layer digital money architecture, 23 April 2026',
+        text: 'Quant is the horizontal interoperability layer connecting all three tiers of the digital money architecture.',
+      },
+    ],
+    `The network of networks is the idea this whole series is built on. Everything else, tokenisation, programmable money, tokenised deposits, clearing, is a chapter of it. So this episode slows down and explains it properly, from the beginning, because once you see it, you cannot unsee it.
+
+Start with the internet, because the idea comes from there. In October nineteen sixty nine, the first host-to-host message travelled from a computer at UCLA to one at Stanford, on a network called ARPANET. The message was supposed to say login. It crashed after two letters. But the network worked, and it grew. The breakthrough came in nineteen seventy four, when Vint Cerf and Bob Kahn published their design for internetworking, and on the first of January, nineteen eighty three, ARPANET switched to TCP/IP. That date is often called the birthday of the internet.
+
+Here is what TCP/IP actually did, in plain English. Before it, every network was its own closed world, with its own rules. TCP/IP was a common layer that sat above them all. IP addressed each packet and routed it across networks. TCP made sure the packets arrived complete and in sequence, and re-sent any that were lost. Different networks, built by different organisations, on different hardware, could now interoperate as one internet. Nobody had to rebuild their network. They just had to speak the common language on top of it.
+
+Now look at blockchains, and the same pattern appears. Every blockchain is its own walled garden, with its own rules, its own developers, its own assets. An asset built for one chain has to be rebuilt for the next. A bank that picks one chain is locked into it. That is the problem Gilbert Verdian saw, and it is the problem he has spent his career trying to solve.
+
+His most direct statement of the idea comes from an interview with FF News in October twenty nineteen. He said, and this is his wording, the Overledger Network is the network of networks which allows for enterprises to safely host their own gateways to access all blockchains while complying to security and regulatory requirements and having access to new markets through the hyper-connected network. In the same interview he gave the history lesson: it was only when the closed proprietary internet networks and walled gardens from the likes of Compuserve and AOL were opened that the internet of today was created. Society operates in open networks to communicate, transact and trade, he said, and this should be the same for blockchains. And he made the claim plainly: we have built the world's first blockchain operating system which interconnects blockchains and existing enterprise platforms, solving interoperability at scale.
+
+The engineering behind that claim was set out in the Overledger white paper of January twenty eighteen. It proposed four layers, transaction, messaging, filtering and ordering, and application, so that an application could be written once and use several ledgers, the way TCP/IP sits over physical networks. Verdian's plainer image, from a London seminar in March twenty eighteen, is a travel adapter. It does not make electricity. It lets you plug in wherever you land. Overledger, he said in that seminar, is not a blockchain. It sits on top of blockchains, the way an operating system sits on top of hardware, and lets developers build applications that work across them.
+
+It is important to be precise about what Overledger is and is not. It is not a blockchain, and it has no consensus mechanism of its own. It is commercial software, an API gateway and operating system layer run by Quant Network Limited, that sits above existing blockchains and legacy systems. Applications connect through it with standard interfaces rather than being rebuilt for each chain. So what does a network of networks actually enable? Start with the simplest thing: applications written once that run across several ledgers, what Quant calls multi-chain applications. Then tokenisation without lock-in: a token created on one chain that can be moved to another, by burning it on the first and minting it on the second, in a single step, with no escrow in the middle. Then programmable money and tokenised deposits, live in the Great British Tokenised Deposit programme and being built for The Clearing House in the United States. And then machine payments, through the x402 work and the agentic treasury demo with Capgemini, where an AI agent can pay another machine in regulated bank money.
+
+Verdian put the business case first in a twenty twenty four interview: the need for interoperability is really business-driven. It is market access. That is worth repeating, because it cuts through the hype. Interoperability is not a technical hobby. It is the difference between selling to one market and selling to all of them. A bank that can reach every ledger from one gateway can serve every customer. A bank locked to one chain can only serve the customers on that chain.
+
+Thanks for listening. More from QNT Desk soon.`,
+  ),
+  ep(
+    29,
+    'markets-in-depth',
+    'The markets, in depth',
+    'The plumbing, walked end to end: RTGS, clearing, settlement, custody — and what tokenisation changes inside it.',
+    'adam',
+    '2026-12-08',
+    '/programmes',
+    'sterling',
+    [
+      {
+        who: 'Gilbert Verdian',
+        role: 'The three-layer digital money architecture, 23 April 2026',
+        text: 'Start at Layer 2. Tokenised deposits are the most mature, most deployed, and most regulatory-clear component. They are where institutional use cases live today.',
+      },
+    ],
+    `This episode is about the plumbing. Not the coins, not the headlines, but the pipes underneath the financial system that move money and securities from one place to another. If you understand the plumbing, you understand why tokenisation matters, and why it is harder than it looks.
+
+Start with the biggest pipe of all: RTGS, which stands for Real-Time Gross Settlement. It is the Bank of England's system for settling payments between banks, introduced in nineteen ninety six. Every payment is settled individually, in real time, in full, in central bank money. Gross means no netting: each payment stands on its own. Once it is settled, it is final and irrevocable. Banks hold accounts at the Bank of England and settle what they owe each other across them. Central bank money is the risk-free anchor of a currency. Everything else settles against it.
+
+Sitting on top of RTGS is CHAPS, the UK's high-value payment system. CHAPS is small in volume and enormous in value: about half a percent of UK payment volumes, but about ninety two percent of total sterling payment values. In twenty twenty five it settled ninety three point nine trillion pounds, averaging three hundred and seventy one point three billion pounds each working day, with an average payment of one point eight million pounds. Its core window is six in the morning to six in the evening, Monday to Friday. It does not operate at weekends. That gap, a system that sleeps for two days a week while the rest of the world stays awake, is one of the practical problems tokenised settlement is designed to close.
+
+Now follow a trade. You buy a share or a bond. The trade is agreed, but it is not settled yet, and the gap between the two is where risk lives. First comes clearing. A clearing house sits in the middle and does five jobs: it captures and matches the trade, it becomes the buyer to every seller and the seller to every buyer, it nets each member's obligations so a thousand shares bought and eight hundred sold becomes two hundred, it collects margin as collateral, and it manages settlement and default, absorbing losses in a set order if a member fails. Clearing is the calculation. Settlement is the final transfer, and the two should never be confused.
+
+Then comes the depository. A central securities depository is where securities are registered, safekept and delivered against payment. Securities exist as electronic book entries, not paper certificates. The depository is the single source of truth for who owns what, it processes corporate actions like coupons and dividends, and it ensures delivery versus payment: you only get the security if the payment clears, and vice versa. In the United States, the DTC is the central securities depository, holding more than a hundred and fourteen trillion dollars in assets under custody. In Europe there are two international depositories: Euroclear, founded in Brussels in nineteen sixty eight, with assets under custody above forty one trillion euros in the first nine months of twenty twenty five, and Clearstream, based in Luxembourg and owned by Deutsche Börse, holding around nineteen to twenty one trillion euros. Euroclear's UK arm, CREST, looks after an average of five trillion pounds in assets. A standing link between Euroclear and Clearstream, called the Bridge, lets a bond bought through one settle against a seller in the other.
+
+So how does tokenisation change any of this? It changes the settlement step, and it changes the hours, but it does not throw the plumbing away. A tokenised security and a tokenised deposit can settle atomically, both legs together or neither, instead of waiting for a settlement date. That removes the gap where counterparty risk lives. It can settle outside business hours, at the weekend, in minutes rather than days. And it can carry conditions, so a payment releases only when delivery is confirmed.
+
+But the honest framing, which this series has kept all along, is that tokenisation does not replace the rest of the machine. It does not replace netting, which saves liquidity. It does not replace margin, which prices risk. It does not replace the default waterfall, or the legal certainty of a regulated clearing house or depository. Finality stays with the designated settlement rail. That is stated plainly in Quant's own programmable settlement paper, and it is the reason the big institutions are building tokenisation on top of what they already run. In October twenty twenty six, the DTCC opened its tokenisation service with twenty participants and thirty four securities at launch, keeping the securities in custody and issuing tokens that represent entitlements to them. The depository did not disappear. It gained a new door.
+
+That is the markets, in depth. Money moves through RTGS and CHAPS. Trades move through clearing and depositories. Messages move in ISO two zero zero two two. Tokenisation does not replace any of it. It connects it, speeds it up, and lets it run around the clock. The pipes stay. The water moves faster.
+
+Thanks for listening. More from QNT Desk soon.`,
   ),
 ];
 

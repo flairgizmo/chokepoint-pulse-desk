@@ -52,7 +52,7 @@ Gilbert Verdian, The three-layer digital money architecture, twenty third of Apr
 
 He is writing about money layers. The ISO decade is the twin: a framework every rail needs before it pretends to be a universe.
 
-SATP is IETF work. ISO 23516 is the committee vocabulary. Hyperledger Cacti, where Rafael Belchior is a maintainer, is the Linux Foundation’s enterprise interoperability project. Three rooms. One problem. Applications trapped on a single ledger.
+SATP is IETF work. ISO 23516 is the committee vocabulary. Hyperledger Cacti, where Rafael Belchior is a maintainer, is the Linux Foundation’s enterprise interoperability project. Three standards. One problem. Applications trapped on a single ledger.
 
 Martin Hargreaves and Alex Chiriac appear on SATP drafts from Quant. Claire Facer co-chairs the working group. Thomas Hardjono writes from MIT. Belchior writes from Técnico Lisboa. Ramakrishna writes from IBM Research. The protocol is larger than any one vendor. That is what a standard is.
 
@@ -80,7 +80,7 @@ Gilbert Verdian, The three-layer digital money architecture, twenty twenty six: 
 
 From an announced corridor in twenty twenty one to a bank-facing gateway in twenty twenty five is one company’s walk. The next films name the labs and the live sterling. First, Rosalind — twenty twenty three, BIS Innovation Hub London, the Bank of England, an API experiment for retail CBDC.`,
 
-  6: `Keep the liability line clean. A central-bank digital currency is a liability of the central bank. GBTD tokens are liabilities of commercial banks. Rosalind sat on the CBDC side of that line. The Synchronisation Lab of February twenty twenty six sits adjacent to wholesale RTGS. Different objects. Same company walking through the rooms where the future of money is designed.
+  6: `Keep the liability line clean. A central-bank digital currency is a liability of the central bank. GBTD tokens are liabilities of commercial banks. Rosalind sat on the CBDC side of that line. The Synchronisation Lab of February twenty twenty six sits adjacent to wholesale RTGS. Different objects. Same company walking through the places where the future of money is designed.
 
 Gilbert Verdian, CEO and Founder, Oracle Blockchain blog, twelfth of February, twenty twenty five: And for institutional clients, this is key, as it addresses the challenge of securely connecting, orchestrating and programming the movement of money and assets across multiple networks of value.
 
@@ -88,7 +88,7 @@ Rosalind was an API experiment. The skill Quant says it brought is orchestration
 
 Quant says it was on the vendor team with UST. The BIS page records a concluded experiment. This desk files both sentences.
 
-Basel on our globe is bibliography: Project Agora, speeches on the singleness of money, wholesale CBDC research. London is the Rosalind room and Quant’s home.
+Basel on our globe is bibliography: Project Agora, speeches on the singleness of money, wholesale CBDC research. London is where Rosalind happened, and Quant’s home.
 
 Gilbert Verdian, The three-layer digital money architecture, twenty twenty six: Start at Layer 2. Tokenised deposits are the most mature, most deployed, and most regulatory-clear component. They are where institutional use cases live today.
 
@@ -118,7 +118,7 @@ UK Finance, same announcement: These tokenised deposits are a digital representa
 
 UK Finance, same announcement: Participating firms currently include Barclays, HSBC, Lloyds Banking Group, NatWest, Nationwide, and Santander, with support from Quant, EY and Linklaters.
 
-Say those sentences in order. Live transactions. Commercial bank money. Six named firms. Quant in support.
+Say those sentences plainly. Live transactions. Commercial bank money. Six named firms. Quant in support.
 
 Jana Mackintosh, Managing Director, UK Finance: This project is a powerful example of industry collaboration to deliver next generation payments for the benefit of customers and businesses - and an opportunity for the UK to lead globally in setting standards for tokenised money.
 
@@ -262,21 +262,21 @@ That is the whole Quant vision in one breath. Keep the system that already has t
 
 Alex Chiriac’s public bio lists connectors under Overledger including Hyperledger Fabric, Corda, Polkadot and the XRP Ledger. Murex is the named capital-markets integration: one connector, many ledgers, inside a system the industry already runs.
 
-Sibos Miami puts Quant and Murex on a Discover Stage on the twenty eighth of September, twenty twenty six, talking programmable settlement.
+Sibos 2026 puts Quant and Murex on a Discover Stage, talking programmable settlement.
 
 Quant, QuantNet product page: QuantNet connects banks to tokenised money and digital assets through a single programmable gateway, enabling value movement across public and private networks, payment systems, and asset platforms with certainty and control.
 
 If you want to know whether the future of money is a demo or a desk, look at MX.3. That is a desk.
 
-The next film leaves Europe. Fourteenth of January, twenty twenty six. Dentsu Soken. Tokyo. A named room in Japan.`,
+The next film leaves Europe. Fourteenth of January, twenty twenty six. Dentsu Soken. Tokyo. A named programme in Japan.`,
 
   17: `The Internet of Value has to be a multi-city story or it is a pamphlet. Tokyo is how this desk remembers that.
 
 Quant, Company value — Ambition: The scale of a task won’t deter us when we believe it will take us closer to our vision. Every problem is an opportunity. Every obstacle is a chance to take a calculated risk and question assumptions. In short, we’re not afraid to think big.
 
-Dentsu Soken is the fourteenth of January, twenty twenty six. Murex is the twenty fifth of March. The Bank of England lab is February. Sibos Miami is the last week of September.
+Dentsu Soken is the fourteenth of January, twenty twenty six. Murex is the twenty fifth of March. The Bank of England lab is February. Sibos 2026 is the last week of September.
 
-Corridors on the globe — Dentsu, Murex, Oracle, LACChain, Sibos — are sourced programme arcs. They are how a gateway company looks when it is walking.
+Dentsu, Murex, Oracle, LACChain, Sibos — these are sourced programme arcs. They are how a gateway company looks when it is walking.
 
 Gilbert Verdian, The three-layer digital money architecture, twenty twenty six: The three-layer architecture functions as a coherent system only when all three layers can communicate with each other and with the legacy infrastructure, including RTGS, SWIFT, Faster Payments, and Open Banking, that will continue to process the majority of financial transactions for years alongside the new architecture.
 
@@ -300,7 +300,7 @@ Quant’s own note files the participation. This desk files Quant’s sentence a
 
 Rosalind was twenty twenty three, retail CBDC APIs, concluded. The Synchronisation Lab is twenty twenty six, simulated RT2, wholesale. Keep them in their years.
 
-Next: who processes the Fusion transaction, then the industry fair. Trusted Node, tenth of September. Sibos Miami, the twenty eighth of September to the first of October, stand DISL fifty one.`,
+Next: who processes the Fusion transaction. Trusted Node, tenth of September.`,
 
   19: `Quant, Company value — Trust: Fundamental to a prosperous economy, trust also lies at the heart of our company. Indeed, we believe it is the bedrock of a healthy society committed to equality and fairness. We trust each other, we engineer trust into our solutions, and we work hard every day to earn the trust of our clients and partners.
 
@@ -308,11 +308,9 @@ Trusted Node is that value turned into an operating model. If Fusion is a multi-
 
 Quant, Trusted Node Program, tenth of September twenty twenty six: For an institution deciding whether to issue on Fusion, the Trusted Node Program is what makes issuance defensible internally.
 
-Then the calendar. Sibos twenty twenty six, Miami Beach Convention Center, the twenty eighth of September to the first of October, stand DISL fifty one. Posted from the official Quant account on the fifth of August. Discover Stage on the twenty eighth at half past ten with Murex on programmable settlement. Welcome drinks the twenty ninth. Conference stage the first of October.
+A transaction on a rollup is only as trustworthy as the operator running it. So Quant names the operators, checks them, and tests them against the European rule on third-party risk. Trust, here, is a checklist with names on it.
 
-Sibos twenty twenty five was Frankfurt, stand thirteen. The industry fair is where a gateway company stands still long enough for the banks to walk over.
-
-This desk reads the wire that week the way we read it every week: headlines that name Quant, Overledger, or QNT. Official voices: at quantnetwork, at OverledgerDev, at gverdian.
+This desk reads the wire the way we read it every week: headlines that name Quant, Overledger, or QNT. Official voices: at quantnetwork, at OverledgerDev, at gverdian.
 
 Gilbert Verdian, Founder and CEO, Murex newsroom: The next generation of capital markets infrastructure will not replace what works. It will make what works programmable.
 
@@ -334,9 +332,9 @@ UK Finance, twenty sixth of September, twenty twenty five: These tokenised depos
 
 Jana Mackintosh, Managing Director, UK Finance: This project is a powerful example of industry collaboration to deliver next generation payments for the benefit of customers and businesses - and an opportunity for the UK to lead globally in setting standards for tokenised money.
 
-That is the future of money as this desk can state it from the record. Commercial-bank sterling, programmed, at six UK banks. A gateway operating system archived in twenty eighteen. A utility token burned down and licensed. An IETF protocol for moving an asset once. A Layer 2.5 rollup. A language called PayScript. Workflows an agent can call. Oracle on Fabric. Murex in MX.3. A lab beside RTGS. Miami at the end of September.
+That is the future of money as this desk can state it from the record. Commercial-bank sterling, programmed, at six UK banks. A gateway operating system archived in twenty eighteen. A utility token burned down and licensed. An IETF protocol for moving an asset once. A Layer 2.5 rollup. A language called PayScript. Workflows an agent can call. Oracle on Fabric. Murex in MX.3. A lab beside RTGS.
 
 QNT is how the network is metered. Overledger is how the networks speak. The banks still owe the holder. The instruction is new.
 
-Twenty films. The people named, the titles attached, the dates on the page. This is QntDesk. The Internet of Value is already in the room. Thank you for listening, and for watching.`,
+The people named, the titles attached, the dates on the page. This is QNT Desk. The Internet of Value is already here. The next episodes explain the pieces one by one — tokenisation, tokenised deposits, programmable money, agents, the clearing house, the big stages, the founder, and the markets themselves.`,
 };

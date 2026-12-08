@@ -576,7 +576,7 @@ function podcastTease(): string {
   return `<section class="pod-home">
     ${kicker('Podcast')}
     <div class="section-head">
-      <h2 class="display">Twenty conversations. The Quant story, from the beginning.</h2>
+      <h2 class="display">Twenty-nine conversations. The Quant story, from the beginning.</h2>
       <a class="text-link" href="/podcast">Start the series →</a>
     </div>
     <div class="pod-tease-grid">${cards}</div>
@@ -629,7 +629,7 @@ export function renderHome(): string {
       <div class="hero-split">
         <h1 class="display">The future of Quant is already in the banks. <span class="display-mute">The history is why it works.</span></h1>
         <div>
-          <p class="lede">Overledger is the gateway that lets money talk. QNT is the utility token of that network. GBTD is live tokenised sterling with Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. The rooms are named. The sterling is live. Adam walks the decade in twenty conversations.</p>
+          <p class="lede">Overledger is the gateway that lets money talk. QNT is the utility token of that network. GBTD is live tokenised sterling with Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. The rooms are named. The sterling is live. Adam explains the decade in twenty-nine conversations.</p>
           <div class="cta-row">
             ${pill('/news', 'Open the news', 'Official wire')}
             ${pill('/podcast', 'Start the series', 'From the beginning')}
@@ -1299,8 +1299,8 @@ export function renderPodcast(): string {
   if (!first) return renderNotFound();
   return `${pageHero(
     'Podcast',
-    'Twenty conversations on Quant,',
-    'Adam tells the Quant story in order — from ISO and the 2018 whitepaper to live sterling. One voice throughout, the same narrator as the QNT Desk YouTube videos. He remembers the rooms as he goes: the gate, the banks, the standard, the token. Each episode picks up where the last one left off.',
+    'Twenty-nine conversations on Quant,',
+    'Adam explains Quant, tokenisation, programmable money, AI and tech — simply, from the record. One voice throughout, the same narrator as the QNT Desk YouTube videos.',
     'from the beginning.',
   )}${playerMarkup(first)}${filmRail()}`;
 }

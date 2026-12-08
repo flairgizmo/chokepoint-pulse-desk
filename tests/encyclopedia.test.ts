@@ -96,8 +96,8 @@ describe('QntDesk encyclopedia contract', () => {
   });
 
   it('ships a twenty-part podcast with one narrator, Adam, and sourced quotes', () => {
-    expect(EPISODES).toHaveLength(20);
-    expect(episodesNewestFirst()[0].n).toBe(20);
+    expect(EPISODES).toHaveLength(29);
+    expect(episodesNewestFirst()[0].n).toBe(29);
     expect(EPISODES.some((e) => /Keep the names on it|Exactly\. Stay with that thread/.test(e.script))).toBe(
       false,
     );
