@@ -64,6 +64,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'cboe-ondo-tokenised-stocks',
+    date: '2026-12-09',
+    source: 'Bitcoinist',
+    title: 'Cboe and Ondo to explore tokenised stocks and a US trading venue',
+    body: 'Cboe Global Markets and Ondo Finance signed a memorandum of understanding on 9 December to explore tokenised stocks and ETFs, including international distribution and a possible US trading venue. No products, fees or launch date were announced.',
+    href: 'cboeOndoBitcoinist',
+    lane: 'Landscape',
+  },
+  {
+    id: 'qivalis-eurqi',
+    date: '2026-12-08',
+    source: 'Cointelegraph',
+    title: '37 European banks begin issuing euro stablecoin EURqi on Ethereum',
+    body: 'Qivalis, jointly owned by 37 European banks, began issuing its euro stablecoin EURqi on Ethereum on 8 December, initially to selected partners. Public listings are planned for early 2027, after the Dutch central bank authorised Qivalis as an electronic money institution in October.',
+    href: 'qivalisEurqiCointelegraph',
+    lane: 'Landscape',
+  },
+  {
     id: 'circle-usdc-eurc-sandbox',
     date: '2026-12-08',
     source: 'Circle',
@@ -106,24 +124,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Chainalysis acquires AI-agent payments startup Gen Labs in reported $100m deal',
     body: 'Chainalysis acquired Gen Labs, a startup building crypto payment infrastructure for AI agents, in an all-stock deal reported at about $100 million. More than 30 Gen Labs staff join Chainalysis, with its three founders taking chief strategy, technology and product roles.',
     href: 'chainalysisGenLabs',
-    lane: 'Landscape',
-  },
-  {
-    id: 'ice-usdc-margin',
-    date: '2026-12-07',
-    source: 'CoinDesk',
-    title: 'NYSE owner ICE turns to Circle’s USDC for futures collateral',
-    body: 'ICE Futures U.S. filed with the CFTC on 6 December to let firms accept USDC as customer margin for crypto futures, effective 21 December unless the CFTC blocks it. A 2% haircut applies; the stablecoin must keep meeting the CFTC payment-stablecoin definition or the GENIUS Act.',
-    href: 'iceUsdcCoindesk',
-    lane: 'Landscape',
-  },
-  {
-    id: 'dtcc-broadridge-vote',
-    date: '2026-12-07',
-    source: 'DTCC',
-    title: 'DTCC and Broadridge to put proxy voting onchain for tokenised equities',
-    body: 'DTCC and Broadridge announced on 7 December they will build on-chain proxy voting for equities tokenised through the DTCC Tokenization Service, targeting launch in the first half of 2027 pending regulatory review. Shareholders keep the same rights, via ProxyVote and ProxyEdge.',
-    href: 'dtccBroadridge',
     lane: 'Landscape',
   },
   {

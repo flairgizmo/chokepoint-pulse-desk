@@ -182,5 +182,7 @@
   "trustTagOverledger": "https://lacuna.tiptreesystems.com/work/blockchain-interoperability-landscape",
   "secBrokerCustody": "https://www.sec.gov/newsroom/speeches-statements/atkins-120826-statement-proposed-amendments-broker-dealer-financial-responsibility-rules-applied-crypto-assets",
   "circleUsdcEurcSandbox": "https://www.circle.com/blog/uk-regulators-allow-usdc-eurc-for-sandbox-settlement",
-  "openzeppelinBitmine": "https://www.openzeppelin.com/news/openzeppelin-and-bitmine-to-launch-open-source-solutions-for-tokenized-deposits-and-funds-on-ethereum"
+  "openzeppelinBitmine": "https://www.openzeppelin.com/news/openzeppelin-and-bitmine-to-launch-open-source-solutions-for-tokenized-deposits-and-funds-on-ethereum",
+  "qivalisEurqiCointelegraph": "https://cointelegraph.com/news/qivalis-euro-stablecoin-rollout-ethereum-partners",
+  "cboeOndoBitcoinist": "https://bitcoinist.com/ondo-finance-cboe-tokenized-stocks/"
 }
