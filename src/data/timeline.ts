@@ -64,6 +64,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'circle-usdc-eurc-sandbox',
+    date: '2026-12-08',
+    source: 'Circle',
+    title: 'Bank of England and FCA clear USDC and EURC for sandbox securities settlement',
+    body: 'Circle said on 8 December the Bank of England and the FCA have approved USDC and EURC as settlement assets for participants in the UK\'s Digital Securities Sandbox, with approvals granted case by case. Sandbox firms can now apply to settle tokenised securities trades in the two stablecoins, giving tokenised markets a regulated cash leg while settlement in central bank money is targeted for 2028.',
+    href: 'circleUsdcEurcSandbox',
+    lane: 'Landscape',
+  },
+  {
+    id: 'openzeppelin-bitmine-tokenisation',
+    date: '2026-12-07',
+    source: 'OpenZeppelin',
+    title: 'OpenZeppelin and Bitmine to build open-source tokenisation tools on Ethereum',
+    body: 'OpenZeppelin, now part of S&P Global, and Bitmine Immersion Technologies announced on 7 December they will build open-source institutional tokenisation solutions on Ethereum, starting with tokenised deposits and tokenised money market funds. Institutions run the tools under their own governance and custody, on mainnet or a layer 2, with core banking systems remaining the system of record.',
+    href: 'openzeppelinBitmine',
+    lane: 'Landscape',
+  },
+  {
     id: 'sec-broker-custody',
     date: '2026-12-08',
     source: 'SEC',
@@ -106,33 +124,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'DTCC and Broadridge to put proxy voting onchain for tokenised equities',
     body: 'DTCC and Broadridge announced on 7 December they will build on-chain proxy voting for equities tokenised through the DTCC Tokenization Service, targeting launch in the first half of 2027 pending regulatory review. Shareholders keep the same rights, via ProxyVote and ProxyEdge.',
     href: 'dtccBroadridge',
-    lane: 'Landscape',
-  },
-  {
-    id: 'clearstream-euroclear-network',
-    date: '2026-12-07',
-    source: 'The TRADE',
-    title: 'Clearstream and Euroclear to build a joint European digital assets network',
-    body: 'Europe’s two international central securities depositories announced on 7 December they will jointly develop a DLT network for digitally native and tokenised assets. Tokenised Eurobonds — a market the pair put at more than €16 trillion — are the first use case; the first phase is targeted for 2028, subject to approvals.',
-    href: 'clearstreamEuroclear',
-    lane: 'Landscape',
-  },
-  {
-    id: 'lloyds-wallet',
-    date: '2026-12-07',
-    source: 'PYMNTS',
-    title: 'Lloyds launches a private digital asset wallet for tokenised deposits',
-    body: 'Lloyds announced on 7 December the first private digital asset wallet from a UK bank on a public blockchain. Corporate and institutional clients can move deposits into the wallet as tokenised deposits and use them to buy and sell tokenised money market funds. A select group gets access first.',
-    href: 'lloydsWallet',
-    lane: 'Landscape',
-  },
-  {
-    id: 'fca-boe-roadmap',
-    date: '2026-12-07',
-    source: 'Bank of England / FCA',
-    title: 'FCA and Bank of England set out 18 initiatives to tokenise UK wholesale markets',
-    body: 'The FCA and the Bank of England published a tokenisation roadmap on 7 December: 18 initiatives, including a permanent regime for issuing and settling tokenised securities, settlement in central bank money in 2028, and the UK’s first digital gilt in Q1 2027. The roadmap does not name Quant.',
-    href: 'fcaBoeRoadmap',
     lane: 'Landscape',
   },
   {
