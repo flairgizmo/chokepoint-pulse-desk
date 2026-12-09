@@ -94,7 +94,7 @@ describe('QntDesk encyclopedia contract', () => {
     expect(notes.some((n) => n.era === 'future')).toBe(true);
   });
 
-  it('ships a thirty-part podcast with one narrator, Adam, and sourced quotes', () => {
+  it('ships a thirty-part podcast with one narrator and sourced quotes', () => {
     expect(EPISODES).toHaveLength(30);
     expect(episodesNewestFirst()[0].n).toBe(30);
     expect(EPISODES.some((e) => /Keep the names on it|Exactly\. Stay with that thread/.test(e.script))).toBe(

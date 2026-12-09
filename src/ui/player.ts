@@ -17,7 +17,7 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
           <span class="n">${String(item.n).padStart(2, '0')}</span>
           <span>
             <strong>${esc(item.title)}</strong>
-            <em>Adam</em>
+            <em>QNT Desk</em>
           </span>
         </a>
       </li>`,
@@ -50,7 +50,7 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
         <img class="player-still" src="${esc(ep.posterSrc)}" alt="" width="1920" height="1080" />
         <canvas class="player-wave" data-wave aria-hidden="true"></canvas>
         <div class="player-scrim">
-          <p class="kicker">Episode ${String(ep.n).padStart(2, '0')} · Adam</p>
+          <p class="kicker">Episode ${String(ep.n).padStart(2, '0')} · QNT Desk</p>
           <h2 class="display">${esc(ep.title)}</h2>
         </div>
       </div>
@@ -69,8 +69,8 @@ export function playerMarkup(ep: Episode, playlist = episodesInOrder()): string 
         </select>
       </div>
       <p class="player-byline">
-        <span class="host-tile adam" aria-hidden="true">A</span>
-        <strong>Adam</strong> · narrator · series ${String(ep.n).padStart(2, '0')} of 20
+        <span class="host-tile adam" aria-hidden="true">Q</span>
+        <strong>QNT Desk</strong> · series ${String(ep.n).padStart(2, '0')} of ${playlist.length}
       </p>
       <nav class="series-dots" aria-label="Series">${dots}</nav>
       <nav class="player-adjacent">
@@ -241,7 +241,7 @@ export function relatedEpisodeCard(id: string): string {
     <span>
       <p class="kicker">Podcast · Episode ${String(ep.n).padStart(2, '0')}</p>
       <strong>${esc(ep.title)}</strong>
-      <em>Adam</em>
+      <em>QNT Desk</em>
     </span>
   </a>`;
 }

@@ -541,7 +541,7 @@ function eraStrip(): string {
         <p class="kicker">Present</p>
         <h3>2024–2026</h3>
         <p>UK Finance’s RLN phase, then GBTD on 26 September 2025: Quant as technology partner with ${GBTD_BANKS.join(', ')}. 2026 adds Dentsu Soken, the Synchronisation Lab, Murex MX.3, ISO/TS 23516, and Sibos Miami stand DISL51.</p>
-        <a class="text-link" href="/programmes">Named rooms →</a>
+        <a class="text-link" href="/programmes">Programmes →</a>
         </div>
       </li>
       <li data-era="future">
@@ -566,8 +566,8 @@ function featuredStory(): string {
       ${noteCard(n, true)}
       <div class="featured-aside">
         <p class="kicker">Why this desk exists</p>
-        <h2 class="display">A correspondent’s map of Quant. <span class="display-mute">The rooms, named.</span></h2>
-        <p>The Internet of Value is already a banking story: six UK banks programming sterling deposits on Overledger. QNT is the utility token of that network. Read it as a magazine would — latest first, names and titles on every quote.</p>
+        <h2 class="display">A correspondent’s map of Quant.</h2>
+        <p>The Internet of Value is already a banking story: six UK banks programming sterling deposits on Overledger. Read it as a magazine would — latest first, names and titles on every quote.</p>
         <div class="cta-row">
           ${pill('/news', 'Open the news', 'Official wire')}
           ${pill('/podcast', 'Start the series', 'From the beginning', 'ghost')}
@@ -662,7 +662,7 @@ export function renderHome(): string {
       <div class="hero-split">
         <h1 class="display">The future of Quant is already in the banks. <span class="display-mute">The history is why it works.</span></h1>
         <div>
-          <p class="lede">Overledger is the gateway that lets money talk. QNT is the utility token of that network. GBTD is live tokenised sterling with Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. The rooms are named. The sterling is live. Adam explains the decade in thirty conversations.</p>
+          <p class="lede">Six UK banks are already moving live tokenised sterling on Quant's Overledger — the network that joins the ledgers banks already run on. QNT Desk follows the record: the programmes, the patents and the people behind it, and explains what it means, in plain language.</p>
           <div class="cta-row">
             ${pill('/news', 'Open the news', 'Official wire')}
             ${pill('/podcast', 'Start the series', 'From the beginning')}
@@ -1400,7 +1400,7 @@ export function renderPodcast(): string {
   return `${pageHero(
     'Podcast',
     'Thirty conversations on Quant,',
-    'Adam explains Quant, tokenisation, programmable money, AI and tech — simply, from the record. One voice throughout, the same narrator as the QNT Desk YouTube videos.',
+    'Quant, tokenisation, programmable money, AI and tech — explained simply, from the record. One voice throughout, the same narrator as the QNT Desk YouTube videos.',
     'from the beginning.',
   )}${playerMarkup(first)}${filmRail()}`;
 }
