@@ -64,6 +64,15 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'quant-unified-assets',
+    date: '2026-11-18',
+    source: 'Quant Network',
+    title: 'Unified Assets: Issue once, reach every network',
+    body: 'Quant\'s Fusion Rollup maps separate versions of the same tokenised fund — like BlackRock\'s BUIDL, now on around nine networks — into a single balance that can be withdrawn to any connected network. Issue once on Fusion, and the asset reaches every network it is configured for.',
+    href: 'quantUnifiedAssets',
+    lane: 'Official',
+  },
+  {
     id: 'stripe-stablecoin-payouts-51',
     date: '2026-12-09',
     source: 'Bitrue',
@@ -106,15 +115,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'NYSE to build 24/7 platform for tokenised securities trading and settlement',
     body: 'The New York Stock Exchange announced on 9 December it is developing a platform for 24/7 trading and on-chain settlement of US-listed stocks and ETFs, with multi-chain settlement, stablecoin funding and fractional shares, pending regulatory approval. ICE is also working with BNY and Citi to bring tokenised deposits to its clearinghouses for margin and collateral outside banking hours.',
     href: 'nyseTokenisedPlatformIce',
-    lane: 'Landscape',
-  },
-  {
-    id: 'broadridge-tokenised-shares',
-    date: '2026-12-08',
-    source: 'CoinDesk',
-    title: 'Broadridge tokenises its own shares in a first for US large-caps',
-    body: 'Broadridge said on 8 December it has tokenised its own common stock in a pilot for eligible employees, calling itself the first S&P 500 company to do so. Its own transfer agency minted the tokens, each representing a registered share with voting and dividend rights, and the programme is planned to extend to all registered shareholders.',
-    href: 'broadridgeTokenisedShares',
     lane: 'Landscape',
   },
   {

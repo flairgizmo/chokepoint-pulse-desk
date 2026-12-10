@@ -425,6 +425,7 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'quant-unified-assets',
   'stripe-stablecoin-payouts-51',
   'boj-tokenised-deposits',
   'tch-nyse-tokenised-deposits',
@@ -452,7 +453,8 @@ const NEWS_THUMBS = new Set([
   // article and use new AI-generated stand-ins instead (see MAPPING.md):
   // ice-usdc-margin, chainalysis-gen-labs (CoinDesk, 429-blocked),
   // nyse-tokenised-securities-platform (ICE press release is text-only),
-  // broadridge-tokenised-shares (CoinDesk, no Wayback snapshot).
+  // broadridge-tokenised-shares (CoinDesk, no Wayback snapshot),
+  // quant-unified-assets (Quant article has no og:image; Kling stand-in).
   'ice-usdc-margin',
   'chainalysis-gen-labs',
   'trusted-node',

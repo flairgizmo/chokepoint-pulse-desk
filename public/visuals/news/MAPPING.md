@@ -72,6 +72,12 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
   dissolving into plain gold tokens, no people, no text, no logos (Kling
   promo image, free, 2026-12-10).
   Article: https://www.coindesk.com/business/2026/12/08/wall-street-heavyweight-broadridge-tokenizes-its-own-stock-as-it-builds-out-blockchain-business
+- **quant-unified-assets** — the Quant article page has no og:image or
+  twitter:image (add-news-item.mjs thumbnail fetch FAILED, 2026-12-10).
+  Stand-in: AI-generated ledger blocks flowing into one central balance
+  node, no people, no text, no logos (Kling promo image, free,
+  2026-12-10). Replace with the real article image if Quant ever adds one.
+  Article: https://quant.network/perspectives/unified-assets-issue-once-reach-every-network
 - **mondelli-thesis** — page fetched (HTTP 200) but contains no real image: no
   og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. There is
   no article image to recover. Stand-in: AI-generated library desk with a
