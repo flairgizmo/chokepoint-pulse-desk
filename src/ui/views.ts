@@ -928,6 +928,8 @@ export function renderStandards(): string {
   ${dykBlock()}`;
 }
 
+// Patents page: nine verified grants, each explained in depth below
+// (how it works, problem, use, status, connections, use cases).
 export function renderPatents(): string {
   const patentPapers = ['patent-us', 'patent-ep', 'patent-us-multi', 'patent-ep-multi', 'patent-jp', 'patent-jp-multi', 'patent-app', 'hargreaves-vocalink']
     .map((id) => paperById(id))
