@@ -34,6 +34,8 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
 | ukf-report | https://www.ukfinance.org.uk/policy-and-guidance/reports/building-digital-markets-future | og:image recovered from the Wayback Machine snapshot 20261112105301: https://www.ukfinance.org.uk/sites/default/files/2024-07/gettyimages-1770654774.jpg | ukf-report.jpg (720×405, 56,787 B) |
 | rln-to-gbtd | https://www.ukfinance.org.uk/news-and-insight/press-release/uk-finance-announces-live-pilot-phase-deliver-tokenised-sterling | og:image recovered from the Wayback Machine snapshot 20261118142444: https://www.ukfinance.org.uk/sites/default/files/2024-10/GettyImages-2149585752.jpg | rln-to-gbtd.jpg (720×494, 40,944 B) |
 | iso-decade | https://www.iso.org/standard/82098.html | No article og:image beyond the generic ISO logo. Used the standard's own cover thumbnail from the Wayback Machine snapshot 20260715124947: https://www.iso.org/modules/iso-jahia-service-module/img/iso-standard-cover-thumbnail.png — presented centred on a navy canvas (720×420) because the source is portrait 200×287. | iso-decade.jpg (720×420, 10,126 B) |
+| cboe-ondo-tokenised-stocks | https://bitcoinist.com/ondo-finance-cboe-tokenized-stocks/ | https://bitcoinist.com/wp-content/uploads/2026/12/cboe-ondo-tokenized-stocks-featured.jpg (og:image) | cboe-ondo-tokenised-stocks.jpg (720×405, 54,417 B) |
+| sec-selway-tokenisation-priorities | https://www.theblock.co/news/regulation/2026-12-09-sec-framework-for-self-custodial-wallets-453156 | https://www.tbstat.com/cdn-cgi/image/width=1600,height=900,fit=cover,format=jpeg,quality=80/wp/uploads/2026/12/selway-sec.png (og:image, recovered from the Wayback Machine snapshot 20261210131654 — the direct tbstat.com URL works) | sec-selway-tokenisation-priorities.jpg (720×405, 37,180 B) |
 | oracle-fabric | https://blogs.oracle.com/blockchain/unveiling-oracle-blockchain-platform-digital-assets-edition-accelerate-innovation-in-finance-and-other-industries | og:image recovered from the Wayback Machine snapshot 20260416214702: https://blogs.oracle.com/blockchain/wp-content/uploads/sites/72/2025/10/Oracle-Blockchain-Platform-Digital-Assets-Edition.png | oracle-fabric.jpg (720×405, 72,627 B) |
 
 ### Quality flags (kept, but parent may want to drop)
@@ -59,6 +61,17 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
   Stand-in: AI-generated illustration of AI agents exchanging payment tokens
   (media-generation-news-chainalysis-gen-labs, 2026-12-08).
   Article: https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal
+- **nyse-tokenised-securities-platform** — the ICE press release page is
+  text-only (no og:image; direct fetch is Cloudflare 403, no usable Wayback
+  snapshot). Stand-in: AI-generated gold line-art NYSE trading hall with
+  teal/gold network streams, no people, no text, no logos (Kling promo
+  image, free, 2026-12-10).
+  Article: https://ir.theice.com/press/news-details/2026/The-New-York-Stock-Exchange-Develops-Tokenized-Securities-Platform
+- **broadridge-tokenised-shares** — CoinDesk 429-blocked and no Wayback
+  snapshot exists. Stand-in: AI-generated blank stock certificate
+  dissolving into plain gold tokens, no people, no text, no logos (Kling
+  promo image, free, 2026-12-10).
+  Article: https://www.coindesk.com/business/2026/12/08/wall-street-heavyweight-broadridge-tokenizes-its-own-stock-as-it-builds-out-blockchain-business
 - **mondelli-thesis** — page fetched (HTTP 200) but contains no real image: no
   og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. There is
   no article image to recover. Stand-in: AI-generated library desk with a

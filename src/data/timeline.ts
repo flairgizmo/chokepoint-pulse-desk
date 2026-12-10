@@ -64,6 +64,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'tch-nyse-tokenised-deposits',
+    date: '2026-12-07',
+    source: 'FINTECH.TV',
+    title: 'The Clearing House takes tokenised deposits to the NYSE floor',
+    body: 'Reena Verma, head of tokenized deposit commercialization at The Clearing House, joined FINTECH.TV live from the New York Stock Exchange on 7 December to discuss tokenised deposits — banks building a way to move commercial bank money 24/7 without leaving the regulated banking system.',
+    href: 'tchNyseFintechTv',
+    lane: 'Landscape',
+  },
+  {
+    id: 'fdic-genius-final-rules',
+    date: '2026-12-10',
+    source: 'CoinGape',
+    title: 'FDIC to consider final GENIUS Act rules for bank-issued stablecoins',
+    body: 'The FDIC board meets on 10 December to consider final rules for bank-issued payment stablecoins under the GENIUS Act, covering bank issuance, reserve requirements and redemption standards.',
+    href: 'fdicGeniusFinalRules',
+    lane: 'Landscape',
+  },
+  {
     id: 'sec-selway-tokenisation-priorities',
     date: '2026-12-09',
     source: 'The Block',
@@ -106,24 +124,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: '37 European banks begin issuing euro stablecoin EURqi on Ethereum',
     body: 'Qivalis, jointly owned by 37 European banks, began issuing its euro stablecoin EURqi on Ethereum on 8 December, initially to selected partners. Public listings are planned for early 2027, after the Dutch central bank authorised Qivalis as an electronic money institution in October.',
     href: 'qivalisEurqiCointelegraph',
-    lane: 'Landscape',
-  },
-  {
-    id: 'circle-usdc-eurc-sandbox',
-    date: '2026-12-08',
-    source: 'Circle',
-    title: 'Bank of England and FCA clear USDC and EURC for sandbox securities settlement',
-    body: 'Circle said on 8 December the Bank of England and the FCA have approved USDC and EURC as settlement assets for participants in the UK\'s Digital Securities Sandbox, with approvals granted case by case. Sandbox firms can now apply to settle tokenised securities trades in the two stablecoins, giving tokenised markets a regulated cash leg while settlement in central bank money is targeted for 2028.',
-    href: 'circleUsdcEurcSandbox',
-    lane: 'Landscape',
-  },
-  {
-    id: 'openzeppelin-bitmine-tokenisation',
-    date: '2026-12-07',
-    source: 'OpenZeppelin',
-    title: 'OpenZeppelin and Bitmine to build open-source tokenisation tools on Ethereum',
-    body: 'OpenZeppelin, now part of S&P Global, and Bitmine Immersion Technologies announced on 7 December they will build open-source institutional tokenisation solutions on Ethereum, starting with tokenised deposits and tokenised money market funds. Institutions run the tools under their own governance and custody, on mainnet or a layer 2, with core banking systems remaining the system of record.',
-    href: 'openzeppelinBitmine',
     lane: 'Landscape',
   },
   {

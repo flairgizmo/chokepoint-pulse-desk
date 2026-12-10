@@ -425,6 +425,12 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'tch-nyse-tokenised-deposits',
+  'fdic-genius-final-rules',
+  'sec-selway-tokenisation-priorities',
+  'nyse-tokenised-securities-platform',
+  'broadridge-tokenised-shares',
+  'cboe-ondo-tokenised-stocks',
   'qivalis-eurqi',
   'openzeppelin-bitmine-tokenisation',
   'circle-usdc-eurc-sandbox',
@@ -440,8 +446,11 @@ const NEWS_THUMBS = new Set([
   'rosalind-concluded',
   // Recovered 2026-12-08 (see public/visuals/news/MAPPING.md): real article
   // images via Wayback Machine snapshots, plus ukf-roadmap via the
-  // article page itself. Three CoinDesk/thesis images could not be
-  // recovered from the article and use new AI-generated stand-ins instead.
+  // article page itself. Four images could not be recovered from the
+  // article and use new AI-generated stand-ins instead (see MAPPING.md):
+  // ice-usdc-margin, chainalysis-gen-labs (CoinDesk, 429-blocked),
+  // nyse-tokenised-securities-platform (ICE press release is text-only),
+  // broadridge-tokenised-shares (CoinDesk, no Wayback snapshot).
   'ice-usdc-margin',
   'chainalysis-gen-labs',
   'trusted-node',
