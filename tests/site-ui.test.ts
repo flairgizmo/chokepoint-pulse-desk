@@ -31,7 +31,7 @@ describe('News page without the broken river', () => {
 });
 
 describe('Patents visibility', () => {
-  it('lists all seven verified grants on the dedicated page', () => {
+  it('lists all nine verified grants on the dedicated page', () => {
     const html = renderPatents();
     for (const no of [
       'JP7273053B2',
@@ -40,6 +40,8 @@ describe('Patents visibility', () => {
       'JP7657255B2',
       'US12614167B2',
       'CN111433803B',
+      'EP4002180B1',
+      'JP7798875B2',
       'US12695634B2',
     ]) {
       expect(html).toContain(no);
@@ -107,13 +109,13 @@ describe('Learning order', () => {
   });
 
   it('keeps the library in learning order with the patents together', () => {
-    expect(papers).toHaveLength(59);
+    expect(papers).toHaveLength(61);
     const ids = papers.map((p) => p.id);
     expect(ids[0]).toBe('mondelli-thesis-2017');
     expect(ids[1]).toBe('overledger-2018');
-    const patentIds = ['hargreaves-vocalink', 'patent-app', 'patent-us', 'patent-ep', 'patent-jp', 'patent-us-multi'];
+    const patentIds = ['hargreaves-vocalink', 'patent-app', 'patent-us', 'patent-ep', 'patent-jp', 'patent-us-multi', 'patent-ep-multi', 'patent-jp-multi'];
     const positions = patentIds.map((id) => ids.indexOf(id));
-    expect(Math.max(...positions) - Math.min(...positions)).toBe(5);
+    expect(Math.max(...positions) - Math.min(...positions)).toBe(7);
     expect(ids.indexOf('tch-quant')).toBeGreaterThan(ids.indexOf('capgemini-quant'));
   });
 

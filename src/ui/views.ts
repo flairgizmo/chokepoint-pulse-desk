@@ -746,7 +746,7 @@ export function renderHome(): string {
     <section class="patent-strip">
       ${kicker('Patents')}
       <div class="section-head">
-        <h2 class="display">Three families. Seven grants. <span class="display-mute">The plumbing, named.</span></h2>
+        <h2 class="display">Three families. Nine grants. <span class="display-mute">The plumbing, named.</span></h2>
         <a class="text-link" href="/patents">Patents →</a>
       </div>
       <p class="lede-sm">The ordering patent (US11842335B2, EP3493141B1, JP7273053B2 and three more grants), the multi-ledger execution patent (US12695634B2), and the API-server family — what each covers, what it is useful for, and the less-recognised ones.</p>
@@ -909,7 +909,7 @@ export function renderStandards(): string {
   ${quoteRail('standards')}
   <section class="chapter patent-callout">
     ${kicker('Patents')}
-    <h2>Three families. Seven grants. <span class="display-mute">The plumbing, named.</span></h2>
+    <h2>Three families. Nine grants. <span class="display-mute">The plumbing, named.</span></h2>
     <p>The ordering patent, the multi-ledger execution patent and the API-server family — with every verified grant number — now have their own page.</p>
     <p><a class="text-link" href="/patents">Patents →</a></p>
   </section>
@@ -929,18 +929,20 @@ export function renderStandards(): string {
 }
 
 export function renderPatents(): string {
-  const patentPapers = ['patent-us', 'patent-ep', 'patent-us-multi', 'patent-jp', 'patent-app', 'hargreaves-vocalink']
+  const patentPapers = ['patent-us', 'patent-ep', 'patent-us-multi', 'patent-ep-multi', 'patent-jp', 'patent-jp-multi', 'patent-app', 'hargreaves-vocalink']
     .map((id) => paperById(id))
     .filter((p): p is Paper => Boolean(p))
     .map(paperCard)
     .join('');
   const grants: Array<{ family: string; no: string; when: string; covers: string }> = [
-    { family: '1', no: 'JP7273053B2', when: 'May 2023', covers: 'Ordering — Japan' },
-    { family: '1', no: 'US11842335B2', when: '6 February 2024', covers: 'Ordering — United States' },
+    { family: '1', no: 'JP7273053B2', when: '12 May 2023', covers: 'Ordering — Japan' },
+    { family: '1', no: 'US11842335B2', when: '12 December 2023', covers: 'Ordering — United States' },
     { family: '1', no: 'EP3493141B1', when: '24 July 2024', covers: 'Ordering — Europe' },
-    { family: '1', no: 'JP7657255B2', when: '—', covers: 'Ordering — Japan' },
+    { family: '1', no: 'CN111433803B', when: '3 September 2024', covers: 'Ordering — China' },
+    { family: '1', no: 'JP7657255B2', when: '4 April 2025', covers: 'Ordering / API server — Japan' },
     { family: '1', no: 'US12614167B2', when: '28 April 2026', covers: 'Ordering — United States' },
-    { family: '1', no: 'CN111433803B', when: '—', covers: 'Ordering — China' },
+    { family: '2', no: 'EP4002180B1', when: '25 September 2024', covers: 'Multi-ledger execution — Europe' },
+    { family: '2', no: 'JP7798875B2', when: '14 January 2026', covers: 'Multi-ledger execution — Japan' },
     { family: '2', no: 'US12695634B2', when: '28 July 2026', covers: 'Multi-ledger execution — United States' },
   ];
   const grantRows = grants
@@ -950,34 +952,34 @@ export function renderPatents(): string {
     .join('');
   return `${pageHero(
     'Patents',
-    'Three families, seven grants,',
+    'Three families, nine grants,',
     'The architecture is protected by three patent families, with grants in the US, Europe, Japan and China. Patents are claims, not deployments — and the ordering family is the plumbing every cross-ledger settlement quietly depends on.',
     'the plumbing, named.',
     'london',
   )}
   <section class="chapter patent-intro">
-    <p>Family 1 proves what happened and in what order. Family 2 proves an instruction was carried out correctly across ledgers. Family 3 is described by Quant but no patent number was verified, so it is recorded descriptively with no number claimed. The social-media figure of “9 granted, 7 pending” is unverified and is not used here.</p>
-    <p class="source-row">${extLink(sources.patentUs, 'US11842335B2')} ${extLink(sources.patentEp, 'EP3493141B1')} ${extLink(sources.patentUsMulti, 'US12695634B2')} ${extLink(sources.patentJp, 'Japanese patent')}</p>
+    <p>Family 1 proves what happened and in what order. Family 2 proves an instruction was carried out correctly across ledgers. Family 3 is the API-server protection — one request triggering work across ledgers — embodied in the Japanese divisional grant JP7657255B2, which sits inside Family 1 in the patent-office record; no separate family number was verified. The social-media figure of “9 granted, 7 pending” is unverified and is not used here: the nine grants on this page were each checked against their own patent-office record. Two of them — EP4002180B1 and JP7798875B2 — were verified in this update, as were the grant dates for CN111433803B (3 September 2024) and JP7657255B2 (4 April 2025). The US ordering patent’s grant date is corrected to 12 December 2023; 6 February 2024 was the date Quant announced it.</p>
+    <p class="source-row">${extLink(sources.patentUs, 'US11842335B2')} ${extLink(sources.patentEp, 'EP3493141B1')} ${extLink(sources.patentUsMulti, 'US12695634B2')} ${extLink(sources.patentEpMulti, 'EP4002180B1')} ${extLink(sources.patentJpMulti, 'JP7798875B2')} ${extLink(sources.patentJp, 'Japanese patent')}</p>
   </section>
   <section class="patent-families">
     <details class="reveal chapter patent-family" id="family-1" open>
       <summary>${kicker('Family 1 · Blockchain communications and ordering')}<h2>One agreed order, across different blockchains</h2></summary>
       <div class="reveal-body">
-        <p>Keeps one agreed record of the order in which transactions happened across different blockchains, with verification checkpoints written back onto the chains so the record can be audited and replayed if a chain forks. Inventors: Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca — the same four authors of the 2018 Overledger whitepaper. Six grants: JP7273053B2 (May 2023), US11842335B2 (6 February 2024), EP3493141B1 (24 July 2024), JP7657255B2, US12614167B2 (28 April 2026) and CN111433803B; EP4390821A3 and CN118967246A are pending.</p>
+        <p>Keeps one agreed record of the order in which transactions happened across different blockchains, with verification checkpoints written back onto the chains so the record can be audited and replayed if a chain forks. Inventors: Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca — the same four authors of the 2018 Overledger whitepaper. Assignee: Quant Network Ltd. Priority: 1 December 2017 (European application EP17425121.5); PCT publication WO2019106006A1 (2019). Six grants: JP7273053B2 (12 May 2023), US11842335B2 (12 December 2023), EP3493141B1 (24 July 2024), CN111433803B (3 September 2024), JP7657255B2 (4 April 2025) and US12614167B2 (28 April 2026); EP4390821A3 and CN118967246A are pending.</p>
         <p><strong>What it is useful for:</strong> wherever the sequence of events across separate ledgers must be provable — which payment arrived first, audit trails for regulators, ordering in multi-ledger settlement. Its value may be under-recognised precisely because it is plumbing: every cross-ledger settlement quietly depends on ordering.</p>
       </div>
     </details>
     <details class="reveal chapter patent-family" id="family-2">
       <summary>${kicker('Family 2 · Secure multi distributed ledger system')}<h2>An instruction carried out, correctly, across ledgers</h2></summary>
       <div class="reveal-body">
-        <p>Executes instructions across ledgers: an instruction posted on one ledger is verified and executed, with verification published back onto a ledger. Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Granted: US12695634B2 (28 July 2026). A Japanese grant reported in January 2026 protects Fusion’s rollup technology — the full Japanese grant number was not verified in the public record, so no number is claimed for it.</p>
+        <p>Executes instructions across ledgers: an instruction posted on one ledger is verified and executed, with verification published back onto a ledger. Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Assignee: Quant Network Ltd. Priority: 20 November 2020 (GB); PCT publication WO2022106603A1 (2022). Three grants: EP4002180B1 (25 September 2024), JP7798875B2 (14 January 2026) and US12695634B2 (28 July 2026). The Japanese grant protects Fusion’s rollup technology. A continuation (US19/716,269) and three divisionals (EP4428737A3, EP4831858A2, JP2026053642A) are pending. The family record also shows an active member in China; no Chinese number was verified in the sources read, so none is claimed here.</p>
         <p><strong>What it is useful for:</strong> multi-ledger execution — the Fusion rollup claim — where one instruction has to be carried out across ledgers and the carrying-out itself has to be provable afterwards.</p>
       </div>
     </details>
     <details class="reveal chapter patent-family" id="family-3">
       <summary>${kicker('Family 3 · API server for DLT interoperability')}<h2>One API request, many ledgers</h2></summary>
       <div class="reveal-body">
-        <p>An API server for DLT interoperability, where a single API request triggers requests to multiple distributed ledgers. Described by Quant (February 2026). No patent number was verified, so it is recorded descriptively with no number claimed — the least-recognised of the three families, and the one most often overstated elsewhere.</p>
+        <p>An API server for DLT interoperability, where a single API request triggers requests to multiple distributed ledgers. Described by Quant (February 2026). What the record shows: Quant’s own announcement links this protection to JP7657255B2 — the Japanese divisional grant of the ordering family, explained below. No separate patent family number was verified, and the desk does not claim one. It is a divisional grant, not a third standalone family in the patent-office record — the least-recognised of the three protections, and the one most often overstated elsewhere.</p>
         <p><strong>What it is useful for:</strong> the gateway pattern itself — one request in, coordinated work across ledgers out — which is what Overledger sells as a product.</p>
       </div>
     </details>
@@ -988,16 +990,113 @@ export function renderPatents(): string {
         <p><strong>How it works.</strong> The patent filing behind it is called “Identity Authentication”. Two people — say a customer and a bank — already share some private information, a “shared secret”: a date of birth, a mother's maiden name, part of an address, an account number, the last four digits of a card, a password. When the bank wants to prove it really is the bank, it sends one of those secrets to a third-party authentication server. The server mixes the secret with a randomly generated “salt” and runs it through a hash function, producing a hashed output — the fingerprint. The server throws the secret itself away; it only keeps the salt and the fingerprint, plus a short reference code made by shortening the fingerprint, for example “PTLM345”. The bank passes that short code to the customer — spoken on the phone, or by text. The customer then types the same secret and the code into the server, through an app or a website. The server looks up the salt using the code, hashes the customer's secret with that same salt, and compares the two fingerprints. If they match, the caller is who they claim to be. If anything differs — a wrong secret, a wrong code — the fingerprints do not match. The server only ever answers true or false.</p>
         <p><strong>What problem it solves.</strong> The filing's own example is a customer who gets a call or a text claiming to be from their bank about a transaction. Anyone can fake a caller ID or a sender name. With TrustTag, the customer can check, during the same call, whether the caller really knows the shared secret — without hanging up and ringing back, and without the customer handing over the secret itself in a way that could be reused. It works for phone calls, texts, emails, letters and even parcels: a parcel can carry a reference code so the person receiving it can check it really came from the sender.</p>
         <p><strong>What it is useful for:</strong> stopping impersonation fraud — fake bank calls and texts; proving a message, a document or a parcel really came from who it claims; giving physical goods a digital fingerprint so a fake can be spotted in a supply chain; and inside Overledger, the same idea — generating and verifying hashes for messages, so an application can confirm a message has not been tampered with and give each user a unique ID.</p>
-        <p><strong>Status — stated plainly.</strong> Filed as UK application GB 1621807.5 on 21 December 2016, by inventors Colin Paterson (Coventry) and Jean-Paul Delong (London). It became the priority filing for international application PCT/GB2017/053855, published as WO/2018/115883 on 28 June 2018. The US version was published as US20200014543A1 on 9 January 2020. No grant has been found: the US application is listed as “Abandoned” on Google Patents, and no UK grant record was found. So TrustTag is a filed application, not a granted patent — and it is not counted among the seven verified grants on this page.</p>
+        <p><strong>Status — stated plainly.</strong> Filed as UK application GB 1621807.5 on 21 December 2016, by inventors Colin Paterson (Coventry) and Jean-Paul Delong (London). It became the priority filing for international application PCT/GB2017/053855, published as WO/2018/115883 on 28 June 2018. The US version was published as US20200014543A1 on 9 January 2020. No grant has been found: the US application is listed as “Abandoned” on Google Patents, and no UK grant record was found. So TrustTag is a filed application, not a granted patent — and it is not counted among the nine verified grants on this page.</p>
         <p><strong>How it connects.</strong> TrustTag predates the three patent families and sits underneath them in the story. Family 1 proves what happened and in what order; Family 2 proves an instruction was carried out correctly across ledgers; TrustTag proves identity — who sent a message, and whether it was tampered with. That is why Quant's own material calls it a key component of Overledger, not a side project.</p>
         <p class="source-row">${extLink(sources.trustTagUs, 'US20200014543A1')} ${extLink(sources.trustTagWo, 'WO/2018/115883')} ${extLink(sources.trustTagOverledger, 'TrustTag in Overledger')}</p>
       </div>
     </details>
   </section>
   <section class="block">
-    ${kicker('Seven verified grants')}
+    ${kicker('Nine verified grants')}
     <h2 class="display">The grants, by number.</h2>
     <ol class="grant-list" id="grants">${grantRows}</ol>
+  </section>
+  <section class="block">
+    ${kicker('Each grant, explained')}
+    <h2 class="display">Nine grants, one by one.</h2>
+    <p>Every grant below was read on its own patent-office record: what the invention is, who invented it, the filing history with dates and numbers, what the claims cover and what they do not, and what it means. A grant is a claim on a method, not a deployment — none of these grants means a bank uses the method.</p>
+    <details class="reveal chapter patent-family" id="grant-jp7273053b2">
+      <summary>${kicker('Family 1 · Japan · Granted 12 May 2023')}<h2>JP7273053B2 — the first grant: ordering, in Japan</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The first granted patent in the ordering family. It protects the method for keeping one agreed record of the order of transactions across different blockchains. Each chain keeps its own time, so two transactions on two chains cannot normally be compared. This method identifies transactions on any of the chains and stores a record of their relative order in a data store.</p>
+        <p><strong>Filing history.</strong> Application JP2020547298A, filed 28 November 2018 through the PCT route, priority 1 December 2017 (European application EP17425121.5). Granted 12 May 2023. Quant announced it on 1 August 2023. Assignee: Quant Network Ltd. Status: Active.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers a computer-implemented method for keeping a record of the order of transactions on one or more blockchains: identifying the transactions and storing a record that shows their relative order. What it does not cover: it does not move value between chains, it does not execute instructions, and it does not decide whether a transaction is valid on its own chain. It records order, nothing more.</p>
+        <p><strong>What it means.</strong> Japan granted first. That is the first time a patent office accepted that ordering across chains was a new invention, not an obvious step. Quant’s own words for the idea: a way to agree “a universal time zone for all blockchains”, so firms can produce “reliable, consensus-based records”.</p>
+        <p class="source-row">${extLink(sources.patentJp1, 'JP7273053B2')} ${extLink(sources.patentJpPress, 'Quant’s announcement, 1 August 2023')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-us11842335b2">
+      <summary>${kicker('Family 1 · United States · Granted 12 December 2023')}<h2>US11842335B2 — ordering, in the United States</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The US grant of the ordering method. Same invention as the Japanese grant: one agreed record of the order of transactions across blockchains that run on different protocols, with the record stored in a data store.</p>
+        <p><strong>Filing history.</strong> Application US16/768,097, filed 28 November 2018; published as US20200311718A1 on 1 October 2020. Granted 12 December 2023. Adjusted expiry 2 October 2040. Inventors: Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca — the four authors of the 2018 Overledger whitepaper. Assignee: Quant Network Ltd. Status: Active.</p>
+        <p><strong>A correction, stated plainly.</strong> This page previously gave the grant date as 6 February 2024. That is the date Quant announced the grant in a press release. The patent record itself shows the grant on 12 December 2023. The date is corrected here.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers a method for keeping a record of the order of messages on one or more blockchains: identifying the messages and storing a record that shows their relative order. What it does not cover: it does not execute instructions across ledgers — that is Family 2 — and it does not cover the API-server pattern, which is JP7657255B2 below. A grant does not mean any bank uses the method.</p>
+        <p><strong>What it means.</strong> The US grant is the one most often cited, because the US patent record is the one most people check first. It is also the grant that anchors the family in the United States, where The Clearing House is building its tokenised-deposit network on Quant’s technology.</p>
+        <p class="source-row">${extLink(sources.patentUs, 'US11842335B2')} ${extLink(sources.patentApp, 'US20200311718A1')} ${extLink(sources.patentUsPress, 'Quant’s announcement, 6 February 2024')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-ep3493141b1">
+      <summary>${kicker('Family 1 · Europe · Granted 24 July 2024')}<h2>EP3493141B1 — ordering, in Europe</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The European grant of the ordering method. Same invention: keeping a record of the order of transactions, each on any one of several blockchains that run on different protocols, and storing that record in a data store.</p>
+        <p><strong>Filing history.</strong> Application EP17425121.5, filed 1 December 2017 — the priority filing for the whole family. Published as EP3493141A1 on 5 June 2019. Granted 24 July 2024. Anticipated expiry 1 December 2037. Also published as ES2986314T3 (Spanish validation). Inventors: the same four whitepaper authors. Assignee: Quant Network Ltd. Status: Active.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers identifying transactions across blockchains that run on different protocols and storing a record of their relative order, in consecutive verification sets — checkpoints written back onto the chains so the record can be audited and replayed if a chain forks. What it does not cover: it does not cover a single chain’s own ordering, and it does not cover executing an instruction. Ordering is the record; execution is Family 2.</p>
+        <p><strong>What it means.</strong> Europe is where the family started — the first filing was European. The grant closes a loop that began in December 2017. A European divisional is still pending (EP4390821A3), so this branch of the family is not finished.</p>
+        <p class="source-row">${extLink(sources.patentEp, 'EP3493141B1')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-cn111433803b">
+      <summary>${kicker('Family 1 · China · Granted 3 September 2024')}<h2>CN111433803B — ordering, in China</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The Chinese grant of the ordering method. Same invention, same priority date, granted in the jurisdiction where much of the world’s blockchain hardware is built and many of its banks operate.</p>
+        <p><strong>Filing history.</strong> Application CN201880077922.9, filed 28 November 2018 through the PCT route, priority 1 December 2017. Granted 3 September 2024. Patent term adjusted; new expiry 2 March 2039. Assignee: Quant Network Ltd. Status: Active. A Chinese divisional, CN118967246A, is pending.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers a computer-implemented method for keeping a record of transaction order across blockchains: identifying transactions on a first blockchain and on a second blockchain, and storing a record of their relative order made of consecutive verification sets, each set holding transaction identifiers. What it does not cover: the same limits as the rest of the family — order, not execution; a record, not movement of value.</p>
+        <p><strong>What it means.</strong> With this grant, the ordering method is protected in all four of the family’s jurisdictions — Japan, the United States, Europe and China. That is the full set Quant claimed for the family.</p>
+        <p class="source-row">${extLink(sources.patentCn, 'CN111433803B')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-jp7657255b2">
+      <summary>${kicker('Family 1 divisional · Japan · Granted 4 April 2025')}<h2>JP7657255B2 — the API-server patent</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> A divisional grant of the ordering family that covers the communication layer between an application and several blockchains — including cross-ledger transactions that move data from a first chain to a second. Quant’s own February 2026 announcement lists this number as the “API Server for DLT Interoperability Patent”: the protection for a single API request triggering requests to multiple ledgers.</p>
+        <p><strong>Filing history.</strong> Application JP2023072900A, a divisional filed 27 April 2023, priority 1 December 2017. Granted 4 April 2025. Assignee: Quant Network Ltd. Status: Active.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers a method for a blockchain communication layer that sits between an application function layer and several different blockchains: receiving a blockchain request from the application, then interfacing with the blockchains under their own protocols to carry out the operation — including a cross-ledger transaction (XLT) that moves data from one chain to another. What it does not cover: it does not cover the ordering record itself — the other grants in the family do that — and it does not cover executing a multi-ledger instruction with verification published back, which is Family 2. It covers the request-and-interface layer.</p>
+        <p><strong>What it means.</strong> This is the grant that connects the patent portfolio to the product. Overledger sells itself as a gateway: one request in, coordinated work across ledgers out. This grant is the patent-office version of that sentence. It is also why the desk counts three protections, not two — even though this grant sits inside Family 1 in the patent-office record.</p>
+        <p class="source-row">${extLink(sources.patentJpApi, 'JP7657255B2')} ${extLink(sources.patentJp, 'Quant’s February 2026 announcement')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-us12614167b2">
+      <summary>${kicker('Family 1 · United States · Granted 28 April 2026')}<h2>US12614167B2 — ordering, continued</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> A continuation of the US ordering patent. Same invention, same priority date, a second US grant that covers the message-ordering variant: keeping a record of the order of messages, not just transactions.</p>
+        <p><strong>Filing history.</strong> Application US18/373,114, filed 26 September 2023; published as US20240029054A1 on 25 January 2024. Granted 28 April 2026. Anticipated expiry 28 November 2038. Inventors: the same four whitepaper authors. Assignee: Quant Network Ltd. Status: Active.</p>
+        <p><strong>What the claims cover.</strong> The same ordering method, applied to messages appearing on one or more blockchains. What it does not cover: the same limits as the rest of the family. A continuation does not extend the invention — it claims a different cut of the same filing, within the same twenty-year term.</p>
+        <p><strong>What it means.</strong> The family is still growing in 2026. Six grants in, the ordering idea now has two US grants, two Japanese grants, one European and one Chinese.</p>
+        <p class="source-row">${extLink(sources.patentUsCont, 'US12614167B2')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-ep4002180b1">
+      <summary>${kicker('Family 2 · Europe · Granted 25 September 2024')}<h2>EP4002180B1 — execution, in Europe</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The first grant in the execution family, and one the desk had not listed before this update. It protects the method for executing instructions across two or more distributed ledgers: monitor the ledgers for transactions that carry an instruction, identify them, verify them, execute the ones that check out, and store the result in an electronic data record.</p>
+        <p><strong>Filing history.</strong> Application EP20209072.6, filed 20 November 2020 — the priority filing for Family 2. Intention to grant announced 25 June 2024; granted 25 September 2024. No opposition was filed within the time limit (26 June 2025). Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Assignee: Quant Network Ltd. Status: Active. Two European divisionals are pending: EP4428737A3 and EP4831858A2.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers monitoring several ledgers for transactions carrying an instruction, identifying them, verifying at least some, executing the ones that verify, and storing the result. What it does not cover: it does not cover ordering transactions — that is Family 1 — and it does not guarantee the instruction is lawful or the underlying deal is sound. It proves the instruction was carried out and verified, nothing about whether it should have been.</p>
+        <p><strong>What it means.</strong> Europe granted first in this family too, four years after filing and almost two years before the US grant. The execution family was in the public record long before most coverage of it — the grant dates from September 2024, not 2026.</p>
+        <p class="source-row">${extLink(sources.patentEpMulti, 'EP4002180B1')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-jp7798875b2">
+      <summary>${kicker('Family 2 · Japan · Granted 14 January 2026')}<h2>JP7798875B2 — execution, in Japan: the Fusion grant</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The Japanese grant of the execution method — the one Quant announced in February 2026 as protecting Fusion’s rollup technology and multi-network tokenisation. It covers updating a ledger by processing and executing instructions found across two or more different ledgers, and publishing verification of the update back onto at least one of the other ledgers.</p>
+        <p><strong>Filing history.</strong> Application JP2023525558A, filed 19 November 2021; published as JP2023549667A. Granted 14 January 2026. Quant announced it on 3 February 2026. Assignee: Quant Network Ltd. Status: Active. A Japanese divisional is pending: JP2026053642A (application JP2025282591A, filed 25 December 2025). The full grant number was not verified in the desk’s December research; it was verified in this update from the Google Patents record.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers monitoring several ledgers for transactions that carry an instruction, identifying them, verifying at least some, executing the ones that verify, and storing the result in an electronic data record. What it does not cover: the same limits as the US and European grants in the family — execution, not ordering; proof of carrying-out, not proof of lawfulness.</p>
+        <p><strong>What it means.</strong> This is the grant Quant itself points to when it talks about Fusion. The rollup claim — one execution environment across many networks — is the part of the portfolio Quant says makes Fusion viable for enterprise use. A grant does not prove the product works; it proves the method is new. The two are different, and the desk keeps them separate.</p>
+        <p class="source-row">${extLink(sources.patentJpMulti, 'JP7798875B2')} ${extLink(sources.patentJp, 'Quant’s announcement, 3 February 2026')}</p>
+      </div>
+    </details>
+    <details class="reveal chapter patent-family" id="grant-us12695634b2">
+      <summary>${kicker('Family 2 · United States · Granted 28 July 2026')}<h2>US12695634B2 — execution, in the United States</h2></summary>
+      <div class="reveal-body">
+        <p><strong>What it is.</strong> The US grant of the execution method. Same invention as the European and Japanese grants: instructions issued on any of two or more ledgers, verified, executed, and the result stored and verifiable.</p>
+        <p><strong>Filing history.</strong> Application US18/037,840, filed 19 November 2021; published as US20240007312A1 on 4 January 2024. Granted 28 July 2026. Adjusted expiry 6 October 2042. Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Assignee: Quant Network Ltd. Status: Active. A continuation, US19/716,269, was filed 23 June 2026 and published as US20260312835A1 — pending.</p>
+        <p><strong>What the claims cover.</strong> Claim 1 covers monitoring several ledgers for transactions that carry an instruction to be executed, identifying them, verifying at least some, executing the ones that verify, and storing the result in an electronic data record. What it does not cover: it does not cover ordering (Family 1) or the API-server pattern (JP7657255B2). And it does not cover any particular ledger: the method works with “any of two or more different distributed ledgers”, which is the point — the claims are ledger-agnostic by design.</p>
+        <p><strong>What it means.</strong> The newest grant on this page, and the one that completes the set in the United States. With it, the execution method is granted in Europe, Japan and the United States. The family record also shows an active member in China; no Chinese number was verified in the sources read, so none is claimed here.</p>
+        <p class="source-row">${extLink(sources.patentUsMulti, 'US12695634B2')}</p>
+      </div>
+    </details>
+    <p><strong>Still pending — not grants.</strong> EP4390821A3 (European divisional, Family 1), CN118967246A (Chinese divisional, Family 1), WO2019106006A1 (PCT publication, Family 1), WO2022106603A1 (PCT publication, Family 2), US19/716,269 published as US20260312835A1 (US continuation, Family 2), EP4428737A3 and EP4831858A2 (European divisionals, Family 2), JP2026053642A (Japanese divisional, Family 2). A publication or an application is not a grant. None of these is counted above.</p>
   </section>
   <section class="block">
     ${kicker('The papers')}
@@ -1107,7 +1206,7 @@ export function renderResearch(filter = '', region = 'ALL'): string {
     <p class="mono subtle">${papersNewestFirst().length} documents</p>
   </div>
   <div class="chip-row" id="research-regions">${chips}</div>
-  <p class="patent-callout-line">Patents have their own page — three families, seven verified grants, what each covers and what it is useful for: <a class="text-link" href="/patents">Patents →</a></p>
+  <p class="patent-callout-line">Patents have their own page — three families, nine verified grants, what each covers and what it is useful for: <a class="text-link" href="/patents">Patents →</a></p>
   <section class="block">
     ${kicker('Start here')}
     <div class="paper-grid">${featured.map(paperCard).join('')}</div>

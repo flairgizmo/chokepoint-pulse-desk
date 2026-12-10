@@ -438,7 +438,7 @@
   {
     "id": "patent-us",
     "title": "Blockchain communications and ordering (US11842335B2)",
-    "year": "2024",
+    "year": "2023",
     "venue": "USPTO",
     "kind": "patent",
     "hrefKey": "patentUs",
@@ -473,7 +473,7 @@
     "kind": "patent",
     "hrefKey": "patentJp",
     "authors": [],
-    "lede": "Quant’s note on Japanese acceptance covering updates across two or more ledgers — the Fusion rollup claim."
+    "lede": "Quant's note on Japanese acceptance covering updates across two or more ledgers — the Fusion rollup claim. The grant itself is JP7798875B2, granted 14 January 2026."
   },
   {
     "id": "patent-us-multi",
@@ -488,7 +488,37 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "US grant in the execution family; the Fusion rollup claim, with a Japanese grant reported in January 2026."
+    "lede": "US grant in the execution family; the Fusion rollup claim. The Japanese grant in the same family is JP7798875B2, granted 14 January 2026."
+  },
+  {
+    "id": "patent-ep-multi",
+    "title": "Secure multi distributed ledger system (EP4002180B1)",
+    "year": "2024",
+    "venue": "Google Patents",
+    "kind": "primary",
+    "hrefKey": "patentEpMulti",
+    "authors": [
+      "Gilbert Verdian",
+      "Luke Riley",
+      "Martin Hargreaves",
+      "Peter Marirosans"
+    ],
+    "lede": "European grant in the execution family — the first grant in the family, September 2024. Same inventors as the US grant."
+  },
+  {
+    "id": "patent-jp-multi",
+    "title": "Secure multi-distributed ledger system (JP7798875B2)",
+    "year": "2026",
+    "venue": "JPO",
+    "kind": "primary",
+    "hrefKey": "patentJpMulti",
+    "authors": [
+      "Gilbert Verdian",
+      "Luke Riley",
+      "Martin Hargreaves",
+      "Peter Marirosans"
+    ],
+    "lede": "Japanese grant in the execution family, granted 14 January 2026 — the Fusion rollup protection Quant announced in February 2026."
   },
   {
     "id": "verdian-cv",
