@@ -809,6 +809,13 @@ function verdianRail(): string {
       thumb: '/visuals/thumbs/verdian-12.jpg',
     },
     {
+      title: 'DLT standards and interoperability — ISO WG7 TC307 interview',
+      href: 'https://www.youtube.com/watch?v=SAmh4UxJ3lM',
+      who: 'LNET · 16 Oct 2025',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-25.jpg',
+    },
+    {
       title: 'Quant Flow – interview with Gilbert',
       href: 'https://vimeo.com/1086747791',
       who: 'Quant · 22 May 2025',
@@ -828,6 +835,13 @@ function verdianRail(): string {
       who: 'Oracle for Startups · Feb 2022',
       kind: 'Interview',
       thumb: '/visuals/thumbs/verdian-21.jpg',
+    },
+    {
+      title: 'The Truth About Enterprise Blockchain & Interoperability',
+      href: 'https://www.youtube.com/watch?v=-0NdMdVTh_0',
+      who: 'LCX Insights · 19 May 2021',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-24.jpg',
     },
     {
       title: 'Enabling Enterprise Adoption: Pushing Crypto into the Mainstream',
@@ -856,20 +870,6 @@ function verdianRail(): string {
       who: 'BlockchainBrad · 21 Oct 2018',
       kind: 'Interview',
       thumb: '/visuals/thumbs/verdian-18.jpg',
-    },
-    {
-      title: 'The First Blockchain OS to Support Multi-Chain Apps',
-      href: 'https://www.youtube.com/watch?v=X5sNBxbFa1U',
-      who: 'BlockchainBrad · 24 Apr 2018',
-      kind: 'Interview',
-      thumb: '/visuals/thumbs/verdian-16.jpg',
-    },
-    {
-      title: 'INTEGRAL: Redesigning Humanity — Overledger Conversation with Gilbert Verdian',
-      href: 'https://www.youtube.com/watch?v=i1B3h6Hh8WA',
-      who: 'Integral · 5 Mar 2018',
-      kind: 'Interview',
-      thumb: '/visuals/thumbs/verdian-17.jpg',
     },
   ];
   return `<section class="film-rail">
