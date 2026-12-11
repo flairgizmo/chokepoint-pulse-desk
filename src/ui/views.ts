@@ -554,7 +554,7 @@ function eraStrip(): string {
         <div class="era-copy">
         <p class="kicker">History</p>
         <h3>2015–2023</h3>
-        <p>Verdian proposes ISO/TC 307. The 2018 whitepaper files Overledger as a gateway operating system. Unsold QNT is burned. LACChain is announced with IDB Lab in 2021. Rosalind, a BIS Innovation Hub London and Bank of England API experiment, concludes in 2023.</p>
+        <p>Verdian proposes ISO/TC 307. The 2018 whitepaper files Overledger as a gateway operating system. Unsold QNT is burned. IDB Lab launches LACChain in 2018; Quant joins it in 2021. Rosalind, a BIS Innovation Hub London and Bank of England API experiment, concludes in 2023.</p>
         <a class="text-link" href="/news">The wire →</a>
         </div>
       </li>
