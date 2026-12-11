@@ -64,13 +64,22 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
-    id: 'quant-unified-assets',
-    date: '2026-11-18',
-    source: 'Quant Network',
-    title: 'Unified Assets: Issue once, reach every network',
-    body: 'Quant\'s Fusion Rollup maps separate versions of the same tokenised fund — like BlackRock\'s BUIDL, now on around nine networks — into a single balance that can be withdrawn to any connected network. Issue once on Fusion, and the asset reaches every network it is configured for.',
-    href: 'quantUnifiedAssets',
-    lane: 'Official',
+    id: 'stablecoin-executives-2027-outlook',
+    date: '2026-12-10',
+    source: 'ETH Navigator',
+    title: 'Executives point to stablecoins for longer hours, treasuries and AI-agent payments',
+    body: 'Industry executives named three forces that could drive stablecoin adoption in 2027: longer Wall Street trading hours, corporate cash management and payments by AI agents. Circle\'s Irfan Ganchi said 99.6% of payments on the x402 standard were settled in USDC as of 25 October, while B2C2 put stablecoin payments at 482 billion dollars in the first nine months of 2026, up 45% on a year earlier.',
+    href: 'stablecoinExecutives2027',
+    lane: 'Landscape',
+  },
+  {
+    id: 'grayscale-2027-outlook',
+    date: '2026-12-10',
+    source: 'Tether Zone',
+    title: 'Grayscale 2027 outlook: tokenised securities turn, AI agents pay in stablecoins',
+    body: 'Grayscale\'s 2027 Digital Asset Outlook, published on 10 December, calls 2027 a turning point for tokenised securities, with 24/7 trading and near-instant settlement, and expects AI agents to become heavy users of on-chain finance, paying for small services in stablecoins. It estimates tokenised assets could grow to 50 to 100 times their current size within five years.',
+    href: 'grayscale2027Outlook',
+    lane: 'Landscape',
   },
   {
     id: 'stripe-stablecoin-payouts-51',
@@ -115,15 +124,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'NYSE to build 24/7 platform for tokenised securities trading and settlement',
     body: 'The New York Stock Exchange announced on 9 December it is developing a platform for 24/7 trading and on-chain settlement of US-listed stocks and ETFs, with multi-chain settlement, stablecoin funding and fractional shares, pending regulatory approval. ICE is also working with BNY and Citi to bring tokenised deposits to its clearinghouses for margin and collateral outside banking hours.',
     href: 'nyseTokenisedPlatformIce',
-    lane: 'Landscape',
-  },
-  {
-    id: 'cboe-ondo-tokenised-stocks',
-    date: '2026-12-09',
-    source: 'Bitcoinist',
-    title: 'Cboe and Ondo to explore tokenised stocks and a US trading venue',
-    body: 'Cboe Global Markets and Ondo Finance signed a memorandum of understanding on 9 December to explore tokenised stocks and ETFs, including international distribution and a possible US trading venue. No products, fees or launch date were announced.',
-    href: 'cboeOndoBitcoinist',
     lane: 'Landscape',
   },
   {

@@ -25,6 +25,7 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
 | tasca-risk | https://www.frontiersin.org/journals/blockchain/articles/10.3389/fbloc.2020.00039/full | https://www.frontiersin.org/api/ipx/w=1200&f=png&v=5/https://www.frontiersin.org/files/Articles/541026/fbloc-03-00039-HTML/image_m/fbloc-03-00039-g001.jpg (og:image) | tasca-risk.jpg (529×546, 41,249 B) |
 | rosalind-concluded | https://www.bis.org/about/bisih/topics/cbdc/rosalind.htm | https://www.bis.org/themes/custom/bis/src/assets/images/meta-default.jpg (og:image) | rosalind-concluded.jpg (720×376, 46,324 B) |
 | bitcoin-post-quantum | https://www.tradingview.com/news/the_block:aa9f5062a094b:0-bitcoin-developers-detail-post-quantum-upgrade-as-industry-giants-pledge-support-for-security-efforts/ (The Block story, 7 Dec 2026) | article og:image via the news autopilot run, 2026-12-08 | bitcoin-post-quantum.jpg (720×405, 16,522 B) |
+| grayscale-2027-outlook | https://tetherzone.com/2026/12/10/grayscales-2027-outlook-sees-a-role-for-stablecoins-in-ai-payments-and-faster-growth-for-tokenized-securities/ (Tether Zone, 10 Dec 2026, reporting Grayscale's 2027 Digital Asset Outlook) | article og:image via the news autopilot run, 2026-12-11 | grayscale-2027-outlook.jpg (720×444, 39,219 B) |
 | http-402 | https://quant.network/news/how-quant-is-connecting-agentic-ai-payments-to-the-banking-system/ | og:image recovered from the Wayback Machine snapshot 20261115164742: https://quant.network/assets/uploads/2026/07/Fusion-x402-Payments-1.png | http-402.jpg (720×527, 27,875 B) |
 | mcp-flows | https://quant.network/perspectives/flow-applications-build-once-deploy-everywhere/ | og:image recovered from the Wayback Machine snapshot 20261115164743: https://quant.network/assets/uploads/2026/05/connected-blockchains_image.png | mcp-flows.jpg (720×507, 28,240 B) |
 | three-layer | https://quant.network/perspectives/the-three-layer-digital-money-architecture/ | og:image recovered from the Wayback Machine snapshot 20261115164743: https://quant.network/assets/uploads/2026/04/ThreeLayerDigital_hero.png | three-layer.jpg (720×507, 28,249 B) |
@@ -78,6 +79,13 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
   node, no people, no text, no logos (Kling promo image, free,
   2026-12-10). Replace with the real article image if Quant ever adds one.
   Article: https://quant.network/perspectives/unified-assets-issue-once-reach-every-network
+- **stablecoin-executives-2027-outlook** — the ETH Navigator article page
+  has no og:image or twitter:image (add-news-item.mjs thumbnail fetch
+  FAILED, 2026-12-11). Stand-in: AI-generated gold line-art bank building,
+  clock and robot hand offering a glowing coin to a payment terminal, no
+  people, no text, no logos (media generation, 2026-12-11). Replace with
+  the real article image if the publisher ever adds one.
+  Article: https://ethnavigator.com/2026/12/10/executives-see-a-role-for-stablecoins-in-longer-trading-hours-corporate-treasuries-and-ai-payments/
 - **mondelli-thesis** — page fetched (HTTP 200) but contains no real image: no
   og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. There is
   no article image to recover. Stand-in: AI-generated library desk with a

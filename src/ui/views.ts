@@ -425,6 +425,8 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'grayscale-2027-outlook',
+  'stablecoin-executives-2027-outlook',
   'quant-unified-assets',
   'stripe-stablecoin-payouts-51',
   'boj-tokenised-deposits',
