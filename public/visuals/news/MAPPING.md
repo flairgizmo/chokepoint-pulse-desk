@@ -86,6 +86,20 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
   people, no text, no logos (media generation, 2026-12-11). Replace with
   the real article image if the publisher ever adds one.
   Article: https://ethnavigator.com/2026/12/10/executives-see-a-role-for-stablecoins-in-longer-trading-hours-corporate-treasuries-and-ai-payments/
+- **nasdaq-latitude-ats** — the CoinDesk article page has no og:image or
+  twitter:image (add-news-item.mjs thumbnail fetch FAILED, 2026-12-11).
+  Stand-in: AI-generated gold line-art exchange hall with clock and rising
+  candlesticks, no people, no text, no logos (media generation,
+  2026-12-11). Replace with the real article image if the publisher ever
+  adds one.
+  Article: https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board
+- **nyse-clear-street-avalanche** — the CoinDesk article page has no
+  og:image or twitter:image (add-news-item.mjs thumbnail fetch FAILED,
+  2026-12-11). Stand-in: AI-generated gold line-art hands exchanging a
+  certificate and a coin across a balance scale under a mountain peak, no
+  people faces, no text, no logos (media generation, 2026-12-11). Replace
+  with the real article image if the publisher ever adds one.
+  Article: https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq
 - **mondelli-thesis** — page fetched (HTTP 200) but contains no real image: no
   og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. There is
   no article image to recover. Stand-in: AI-generated library desk with a

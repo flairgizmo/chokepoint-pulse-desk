@@ -64,6 +64,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'nyse-clear-street-avalanche',
+    date: '2026-12-10',
+    source: 'CoinDesk',
+    title: 'NYSE picks Clear Street to clear tokenised stock trades on Avalanche',
+    body: 'Clear Street will serve as clearing broker for NYSE Digital ATS, the NYSE-affiliated tokenised equities venue operated by Archipelago Trading Services, pending regulatory approval. Its settlement ledger, built on Avalanche technology, will move tokenised shares and stablecoins between buyers and sellers in a single atomic delivery-versus-payment transaction, supporting round-the-clock trading.',
+    href: 'nyseClearStreetAvalanche',
+    lane: 'Landscape',
+  },
+  {
+    id: 'nasdaq-latitude-ats',
+    date: '2026-12-10',
+    source: 'CoinDesk',
+    title: 'Nasdaq plans Latitude venue for tokenised stocks in Q2 2027',
+    body: 'Nasdaq plans to launch Latitude ATS, a venue for issuer-sponsored tokenised US stocks, in the second quarter of 2027, pending regulatory approval. BNY and Payward, the parent of Kraken, are expected to be the initial settlement counterparties after completing a proof of concept on the Canton Network that simulated cash movements, on-chain asset transfers and reconciliation.',
+    href: 'nasdaqLatitudeAts',
+    lane: 'Landscape',
+  },
+  {
     id: 'stablecoin-executives-2027-outlook',
     date: '2026-12-10',
     source: 'ETH Navigator',
@@ -107,24 +125,6 @@ export const THIS_MONTH: MonthNote[] = [
     body: 'The FDIC board approved its final GENIUS Act rule on 10 December, setting the framework for FDIC-supervised institutions to issue payment stablecoins through subsidiaries, effective 18 January 2027. The rule confirms tokenised deposits that meet the statutory definition of "deposit" are treated like other deposits, while deposits held as stablecoin reserves are not insured to stablecoin holders on a pass-through basis.',
     href: 'fdicGeniusFinalRules',
     lane: 'Official',
-  },
-  {
-    id: 'sec-selway-tokenisation-priorities',
-    date: '2026-12-09',
-    source: 'The Block',
-    title: 'SEC trading chief sets out five tokenisation priorities',
-    body: 'Jamie Selway, director of the SEC\'s Division of Trading and Markets, said on 9 December the division will develop recommendations for a framework separating self-custodial wallet functions from brokerage activity, first of five tokenisation priorities for the next two years. The others cover Regulation ATS and the exchange definition, secondary trading under proposed Regulation Crypto Assets, rule changes for registrants, and keeping core technology outside the regulatory perimeter.',
-    href: 'secSelwayPriorities',
-    lane: 'Official',
-  },
-  {
-    id: 'nyse-tokenised-securities-platform',
-    date: '2026-12-09',
-    source: 'ICE',
-    title: 'NYSE to build 24/7 platform for tokenised securities trading and settlement',
-    body: 'The New York Stock Exchange announced on 9 December it is developing a platform for 24/7 trading and on-chain settlement of US-listed stocks and ETFs, with multi-chain settlement, stablecoin funding and fractional shares, pending regulatory approval. ICE is also working with BNY and Citi to bring tokenised deposits to its clearinghouses for margin and collateral outside banking hours.',
-    href: 'nyseTokenisedPlatformIce',
-    lane: 'Landscape',
   },
   {
     id: 'trusted-node',
@@ -200,6 +200,15 @@ export const CALENDAR: CalendarEvent[] = [
     body: 'Economic Secretary’s 8 September 2026 speech at UK Finance: DIGIT gilt in Q1 2027, wholesale digital markets.',
     href: 'hmtUkfSpeech',
     hrefLabel: 'HMT speech',
+  },
+  {
+    id: 'nasdaq-latitude-q2-2027',
+    when: '2027-Q2',
+    where: 'Nasdaq (US)',
+    title: 'Latitude ATS — Nasdaq tokenised-stock venue targeted Q2 2027',
+    body: 'Nasdaq announced on 10 December 2026 it plans to launch Latitude ATS, a venue for issuer-sponsored tokenised US stocks with same-day settlement, in the second quarter of 2027, subject to regulatory approval. BNY and Payward, the parent of Kraken, are expected to be the initial settlement counterparties after a proof of concept on the Canton Network.',
+    href: 'nasdaqLatitudeAts',
+    hrefLabel: 'CoinDesk',
   },
   {
     id: 'tch-onchain-h1-2027',
