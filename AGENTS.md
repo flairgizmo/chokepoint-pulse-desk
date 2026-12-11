@@ -11,7 +11,7 @@ This is a vanilla Vite + TypeScript SPA (no React, no TanStack, no Cesium, no au
 ## Facts this desk refuses to blur
 
 - Overledger is a **gateway OS**, not a blockchain. Whitepaper 2018 (Verdian / Tasca / Paterson / Mondelli), UCL Discovery.
-- **GBTD is not a CBDC.** Live tokenised sterling deposits. Liabilities of Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander. Quant is technology partner (Overledger + PayScript). Selected 26 September 2025.
+- **GBTD is not a CBDC.** Live tokenised sterling deposits. Liabilities of Barclays, HSBC, Lloyds, Monzo, NatWest, Nationwide, Santander. Quant is technology partner (Overledger + PayScript). Selected 26 September 2025 with six banks; Monzo joined as the seventh in January 2026, and the first live customer transactions ran across the seven on 24 September 2026.
 - SATP is **IETF**, not a Quant SKU. Two-phase commit sits **inside stage 3**.
 - QNT ERC-20 `0x4a220E6096B25EADb88358cb44068A3248254675` — **utility, not equity**. Keep both post-burn supply figures (Quant post vs Bitstamp MiCA). Live circulating from CoinGecko only.
 - Rosalind 2023 concluded. Synchronisation Lab Feb 2026 is simulated RT2 — not a digital pound.

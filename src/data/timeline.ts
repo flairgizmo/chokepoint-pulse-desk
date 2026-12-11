@@ -257,6 +257,19 @@ export const GBTD_BANKS = [
   'Santander',
 ] as const;
 
+/** The GBTD cohort as it stands now: the six banks UK Finance named on
+ * 26 September 2025, plus Monzo, which joined as the seventh in January 2026.
+ * The first live customer transactions ran across the seven on 24 September 2026. */
+export const GBTD_BANKS_LIVE = [
+  'Barclays',
+  'HSBC',
+  'Lloyds Bank',
+  'Monzo',
+  'NatWest',
+  'Nationwide',
+  'Santander',
+] as const;
+
 export const OFFICIAL_VOICES = [
   {
     handle: '@quantnetwork',

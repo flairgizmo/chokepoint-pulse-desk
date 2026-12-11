@@ -23,7 +23,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'verdianPeople',
     photo: '/people/verdian.jpg',
-    bio: 'Left the CISO chair at Vocalink — Mastercard’s UK payments infrastructure — to build a gateway OS instead of another chain. Two decades securing government and bank rails; the person who put blockchain on the ISO agenda. CISO of the Year in 2017. Left that chair in May 2018. ISO/TC 307 is that refusal written as a standard. Quant is that refusal written as a company. First came across the Bitcoin white paper in 2009 while at HM Treasury. The company was incorporated as Remitt Ltd in September 2015 and renamed Quant Network in June 2017; Quant’s own bio dates the founding to 2018, the token and product launch year.',
+    bio: 'Left the CISO chair at Vocalink — Mastercard’s UK payments infrastructure — to build a gateway OS instead of another chain. Two decades securing government and bank rails; the person who put blockchain on the ISO agenda. CISO of the Year in 2017. Left that chair in 2018. ISO/TC 307 is that refusal written as a standard. Quant is that refusal written as a company. First came across the Bitcoin white paper in 2009 while at HM Treasury. The company was incorporated as Remitt Ltd in September 2015 and renamed Quant Network in June 2017; Quant’s own bio dates the founding to 2018, the token and product launch year.',
   },
   {
     id: 'hargreaves',
@@ -34,7 +34,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'hargreavesPeople',
     photo: '/people/hargreaves.jpg',
-    bio: 'CPO for financial services. Thirteen years of Vocalink / Mastercard product, two payments patents, and a named author of IETF SATP — the gateway protocol, not a Quant SKU. SATP is a two-phase commit because payments people already know what atomic settlement has to feel like.',
+    bio: 'CPO for financial services. Thirteen years of Vocalink / Mastercard product, named inventor on Quant’s Family 2 multi-ledger patents, and a named author of IETF SATP — the gateway protocol, not a Quant SKU. SATP is a two-phase commit because payments people already know what atomic settlement has to feel like.',
   },
   {
     id: 'russ',

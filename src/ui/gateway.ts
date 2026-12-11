@@ -12,7 +12,7 @@ const LAYERS: Array<{ id: LayerId; name: string; note: string; color: string }> 
   {
     id: 1,
     name: 'Commercial deposits',
-    note: 'Layer 2 — GBTD. Six UK banks. The banks owe the holder. Overledger runs the rails.',
+    note: 'Layer 2 — GBTD. Seven UK banks. The banks owe the holder. Overledger runs the rails.',
     color: '#1550FF',
   },
   {

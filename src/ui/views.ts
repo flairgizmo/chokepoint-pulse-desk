@@ -24,7 +24,7 @@ import { GROUP_LABEL, PEOPLE, type Person, type PersonGroup } from '../data/peop
 import { GLOSSARY } from '../data/glossary';
 import { featuredNote, notesForEra, notesFromDesk, noteById, type NoteEra, type NotePost } from '../data/notes';
 import { episodesInOrder, episodeById, episodeByN } from '../data/podcast';
-import { CALENDAR, GBTD_BANKS, MONEY_LAYERS, OFFICIAL_VOICES, SATP_STAGES, THIS_MONTH, TIMELINE } from '../data/timeline';
+import { CALENDAR, GBTD_BANKS, GBTD_BANKS_LIVE, MONEY_LAYERS, OFFICIAL_VOICES, SATP_STAGES, THIS_MONTH, TIMELINE } from '../data/timeline';
 import type { MarketPrint } from '../modules/markets';
 import { esc, extLink, fmtMoney, fmtPct, fmtQty } from './html';
 import { markFor } from '../data/marks';
@@ -590,7 +590,7 @@ function featuredStory(): string {
       <div class="featured-aside">
         <p class="kicker">Why this desk exists</p>
         <h2 class="display">A correspondent’s map of Quant.</h2>
-        <p>The Internet of Value is already a banking story: six UK banks programming sterling deposits on Overledger. Read it as a magazine would — latest first, names and titles on every quote.</p>
+        <p>The Internet of Value is already a banking story: seven UK banks programming sterling deposits on Overledger. Read it as a magazine would — latest first, names and titles on every quote.</p>
         <div class="cta-row">
           ${pill('/news', 'Open the news', 'Official wire')}
           ${pill('/podcast', 'Start the series', 'From the beginning', 'ghost')}
@@ -657,7 +657,7 @@ function notesReel(): string {
 }
 
 export function renderHome(): string {
-  const banks = GBTD_BANKS.map((b) => wordmarkLi(b, '/programmes#gbtd')).join('');
+  const banks = GBTD_BANKS_LIVE.map((b) => wordmarkLi(b, '/programmes#gbtd')).join('');
   const beats = [...TIMELINE].reverse().map(
     (t) => `<li class="beat"><span class="year">${esc(t.year)}</span><div><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p></div></li>`,
   ).join('');
@@ -685,7 +685,7 @@ export function renderHome(): string {
       <div class="hero-split">
         <h1 class="display">The future of Quant is already in the banks. <span class="display-mute">The history is why it works.</span></h1>
         <div>
-          <p class="lede">Six UK banks are already moving live tokenised sterling on Quant's Overledger — the network that joins the ledgers banks already run on. QNT Desk follows the record: the programmes, the patents and the people behind it, and explains what it means, in plain language.</p>
+          <p class="lede">Seven UK banks are already moving live tokenised sterling on Quant's Overledger — the network that joins the ledgers banks already run on. QNT Desk follows the record: the programmes, the patents and the people behind it, and explains what it means, in plain language.</p>
           <div class="cta-row">
             ${pill('/news', 'Open the news', 'Official wire')}
             ${pill('/podcast', 'Start the series', 'From the beginning')}
@@ -835,13 +835,13 @@ export function renderTechnology(): string {
 export function renderProgrammes(): string {
   const extra = `
     <div class="cohort-marks">
-      ${kicker('The six commercial banks named by UK Finance')}
-      <ul class="wordmarks">${GBTD_BANKS.map((b) => wordmarkLi(b, '/programmes#gbtd')).join('')}</ul>
+      ${kicker('The seven commercial banks in the GBTD cohort')}
+      <ul class="wordmarks">${GBTD_BANKS_LIVE.map((b) => wordmarkLi(b, '/programmes#gbtd')).join('')}</ul>
     </div>
     <details class="reveal chapter" id="gbtd" open>
       <summary>${kicker('GBTD — London')}<h2>Live tokenised sterling deposits</h2></summary>
       <div class="reveal-body">
-      <p>On 26 September 2025 UK Finance selected Quant to provide the technology for live tokenised sterling deposits with ${GBTD_BANKS.join(', ')}. EY and Linklaters support. Overledger and PayScript are named as the foundation. The six banks issue the deposits — commercial-bank sterling, building on the 2024 RLN phase.</p>
+      <p>On 26 September 2025 UK Finance selected Quant to provide the technology for live tokenised sterling deposits with ${GBTD_BANKS.join(', ')}. EY and Linklaters support. Overledger and PayScript are named as the foundation. Monzo joined as the seventh bank in January 2026, and the seven banks issue the deposits — commercial-bank sterling, building on the 2024 RLN phase.</p>
       <p class="source-row">${extLink(sources.gbtdUkFinance, 'UK Finance')} ${extLink(sources.gbtdQuant, 'Quant')} ${extLink(sources.gbtdUseCases, 'Three use cases')} ${extLink(sources.linklatersGbtd, 'Linklaters')}</p>
       </div>
     </details>
@@ -896,7 +896,7 @@ export function renderCbdc(): string {
   ${quoteRail('cbdc')}
   <ol class="liability-cards">
     <li data-kind="cbdc"><span class="n">01</span><div><h3>CBDC</h3><p><b>Who owes it.</b> A central bank.</p><p><b>Example.</b> A digital pound, if issued, would sit here.</p><p><b>On this desk.</b> The Bank of England Synchronisation Lab is adjacent experimentation on wholesale rails.</p></div></li>
-    <li data-kind="deposit"><span class="n">02</span><div><h3>Tokenised deposit</h3><p><b>Who owes it.</b> A commercial bank.</p><p><b>Example.</b> GBTD tokens between ${GBTD_BANKS.join(', ')}.</p><p><b>On this desk.</b> The live UK Finance pilot. Quant is the named technology partner (Overledger + PayScript), not the issuer.</p></div></li>
+    <li data-kind="deposit"><span class="n">02</span><div><h3>Tokenised deposit</h3><p><b>Who owes it.</b> A commercial bank.</p><p><b>Example.</b> GBTD tokens between ${GBTD_BANKS_LIVE.join(', ')}.</p><p><b>On this desk.</b> The live UK Finance pilot. Quant is the named technology partner (Overledger + PayScript), not the issuer.</p></div></li>
     <li data-kind="stable"><span class="n">03</span><div><h3>Stablecoin / crypto</h3><p><b>Who owes it.</b> Usually a private issuer or protocol.</p><p><b>Example.</b> x402 agent payments can use tokens; Quant’s thesis is to settle them in bank money.</p><p><b>On this desk.</b> Layer 3 in Verdian’s architecture. Do not read a map pin as a coin listing.</p></div></li>
   </ol>
   <div class="chapter-stack">${chaptersFor('cbdc').map(chapterCard).join('')}</div>
@@ -1313,29 +1313,6 @@ export function renderGlossary(filter = ''): string {
     ${groups}`;
 }
 
-export function venueBarsHtml(print?: MarketPrint): string {
-  const tickers = print?.tickers ?? [];
-  if (!tickers.length) return '<p class="empty-note">Venue volumes will appear when CoinGecko lists them.</p>';
-  const maxVol = Math.max(...tickers.map((t) => t.volume), 1);
-  return tickers
-    .map(
-      (t) => `<li class="bar"><span>${esc(t.name)}</span><i style="--w:${(t.volume / maxVol) * 100}%"></i><em>${fmtMoney(t.volume, 0)}</em></li>`,
-    )
-    .join('');
-}
-
-function supplyRing(pct: number): string {
-  const r = 46;
-  const c = 2 * Math.PI * r;
-  const dash = ((Number.isFinite(pct) ? pct : 0) / 100) * c;
-  return `<svg class="supply-ring" viewBox="0 0 120 120" role="img" aria-label="Circulating share of total supply">
-    <circle cx="60" cy="60" r="${r}" fill="none" stroke="#dce8ff" stroke-width="12"/>
-    <circle class="supply-ring-arc" cx="60" cy="60" r="${r}" fill="none" stroke="#2F5BFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 60 60)"/>
-    <text x="60" y="56" text-anchor="middle" fill="#04101f" font-size="18" font-family="IBM Plex Sans, sans-serif" font-weight="700">${pct ? `${pct.toFixed(1)}%` : '—'}</text>
-    <text x="60" y="74" text-anchor="middle" fill="#3d4f6f" font-size="8">circulating</text>
-  </svg>`;
-}
-
 export function renderMarkets(print?: MarketPrint): string {
   const p = print;
   const chip = p ? `<span class="chip ${p.status.toLowerCase()}" data-mk-status>${esc(p.status)}</span>` : `<span class="chip degraded" data-mk-status>loading</span>`;
@@ -1345,14 +1322,14 @@ export function renderMarkets(print?: MarketPrint): string {
   const total = p?.totalSupply ?? null;
   const outside = circ != null && total != null ? Math.max(0, total - circ) : null;
   const pct = circ && total ? Math.min(100, (circ / total) * 100) : 0;
-  const bars = venueBarsHtml(p);
   return `${pageHero(
     'QNT',
     'QNT — the token of',
-    'Overledger licences settle in QNT. That is why it trades. Live quotes from Coinbase, Kraken or Binance; market cap, supply and venues from CoinGecko. The Ethereum contract is below — check it yourself before you send anything.',
+    'Overledger licences settle in QNT. That is why it trades. The tape below is the live print, and the cards explain what each number means — and what it does not.',
     'a network of networks.',
   )}
   ${quoteRail('markets')}
+  <p class="hero-jump"><a class="text-link" href="#network-of-networks">What “a network of networks” means ↓</a></p>
   <section class="tape" data-mk data-proof="ticker">
     <div class="tape-head">${chip}<span class="mono subtle" data-mk-meta>Updated ${esc(p?.updated ?? '—')} · ${esc(p?.venue ?? '')}</span></div>
     <div class="stats">
@@ -1366,6 +1343,41 @@ export function renderMarkets(print?: MarketPrint): string {
     <p class="mono contract">Contract ${extLink(sources.qntEtherscan, QNT_CONTRACT)}</p>
     ${p?.error ? `<p class="note" data-mk-error>${esc(p.error)}</p>` : '<p class="note" data-mk-error hidden></p>'}
     <div data-mk-spark>${sparklineSvg(p?.sparkline ?? [])}</div>
+  </section>
+  <section class="chapter read-tape" id="read-the-tape">
+    ${kicker('How to read this page')}
+    <h2>What each number means.</h2>
+    <ul class="float-grid">
+      <li><span class="kicker">Price</span><strong>Last trade</strong><span>The last trade at the venue named in the tape header — the first of Coinbase, Kraken or Binance to answer, with CoinGecko as the fallback.</span></li>
+      <li><span class="kicker">Volume 24h</span><strong>Money moved</strong><span>All QNT traded across venues in the last day, in dollars. A busy day is not a verdict on the token.</span></li>
+      <li><span class="kicker">Market cap</span><strong>Price × circulating</strong><span>The price multiplied by the tokens in public hands. It moves with the price, so it is not a measure of Quant the company.</span></li>
+      <li><span class="kicker">24h high / low</span><strong>The day’s range</strong><span>The highest and lowest trades of the last day at the price venue. The wider the range, the rougher the day.</span></li>
+      <li><span class="kicker">Circulating</span><strong>In public hands</strong><span>The tokens out in the world, per CoinGecko’s live print. The rest is the gap to total supply, below.</span></li>
+      <li><span class="kicker">Total supply</span><strong>After the burn</strong><span>The outstanding figure after the 2018 burn. Quant’s post records 14,612,493.080826178; Bitstamp’s MiCA filing cites 14,881,364. Both sit on the record — see the Scarcity card.</span></li>
+    </ul>
+    <p>ATH and ATL are the highest and lowest prices CoinGecko has ever recorded for QNT. They are history, not a target: nothing on this page says the price returns to either.</p>
+  </section>
+  <section class="chapter non" id="network-of-networks">
+    ${kicker('The idea behind the price')}
+    <h2>A network of networks.</h2>
+    <p>The token only makes sense if the idea does. Before the internet, networks were walled gardens — CompuServe, AOL, each closed to the others. The internet connected the networks. Verdian’s claim is that money needs the same move: not one more ledger, but a way for ledgers to talk.</p>
+    <blockquote class="quote-card">
+      <p>“The Overledger Network is the Network of Networks which allows for enterprises to safely host their own gateways to access all blockchains while complying to security and regulatory requirements and having access to new markets through the hyper-connected network.”</p>
+      <footer><strong>Gilbert Verdian</strong> — FF News, October 2019</footer>
+    </blockquote>
+    <p>His history lesson, in the same interview: “It was only when close proprietary internet networks and walled gardens from the likes of Compuserve and AOL were opened, resulted in the internet of today which created the Google's and Amazons of the world. Society operates in open networks to communicate, transact and trade, this should be the same for blockchain.”</p>
+    <p>The engineering version is in the 2018 whitepaper: four layers — transaction, messaging, filtering and ordering, and application — so an application can be written once and use several ledgers, the way TCP/IP sits over physical networks. Verdian’s plainer image, from a March 2018 London seminar, is a travel adapter: it does not make electricity, it lets you plug in wherever you land. In a 2024 interview he puts the business case first: “The need for inter-operability is really business-driven. It's market access.”</p>
+    <h3>What it enables</h3>
+    <ul class="float-grid">
+      <li><span class="kicker">Write once</span><strong>Multi-chain apps</strong><span>One application, several ledgers — no rebuild for each chain.</span></li>
+      <li><span class="kicker">No lock-in</span><strong>Tokenisation</strong><span>A token created on one chain can move to another, without being trapped where it started.</span></li>
+      <li><span class="kicker">Public money</span><strong>CBDCs</strong><span>Central-bank money distributed through private-sector APIs, demonstrated in Project Rosalind.</span></li>
+      <li><span class="kicker">Bank money</span><strong>Tokenised deposits</strong><span>Programmable commercial-bank money — live in GBTD, being built for The Clearing House.</span></li>
+      <li><span class="kicker">Settlement</span><strong>Synchronised</strong><span>Atomic multi-party settlement, tested in the Bank of England Synchronisation Lab.</span></li>
+      <li><span class="kicker">Machines</span><strong>Machine payments</strong><span>AI agents paying in regulated bank money, through the x402 work and the agentic treasury demo with Capgemini.</span></li>
+    </ul>
+    <p>One distinction matters: TCP/IP is an open public standard. Overledger is commercial software — a gateway operating system run by Quant Network Ltd. The analogy is about the shape of the solution, not the ownership of it.</p>
+    <p><a class="text-link" href="/vision">Read the full essay →</a> <a class="text-link" href="/podcast">Hear it in Episode 28 of the podcast →</a></p>
   </section>
   <section class="chapter token-board">
     ${kicker('How much is out there')}
@@ -1407,11 +1419,23 @@ export function renderMarkets(print?: MarketPrint): string {
     </div>
     <p class="source-row">${extLink(sources.qntEtherscan, 'Etherscan')} ${extLink(sources.qntBurnTweet, 'Burn tweet')} ${extLink(sources.micaBitstamp, 'Bitstamp MiCA')} ${extLink(sources.treasuryPdf.startsWith('http') ? sources.treasuryPdf : sources.overledger, 'Treasury note')}</p>
   </section>
-  <section class="chapter">
-    ${kicker('Where the volume is')}
-    <h2>Each cell is a CoinGecko venue, scaled to the busiest one.</h2>
-    <ul class="bars" data-mk-bars>${bars}</ul>
+  <section class="chapter plain-note">
+    ${kicker('Read this first')}
+    <h2>Education, not advice.</h2>
+    <p>Nothing on this page is financial advice, a price prediction, or a suggestion to buy QNT. The price moves for many reasons — the wider market, the news, how much of Quant’s business settles in the token — and this desk does not forecast it. What the page shows is the plumbing: why the token exists, how much of it is out there, and what locks it up. If you send anything anywhere, check the contract address on Etherscan first, and never send funds to an address that appeared in a DM.</p>
   </section>`;
+}
+
+function supplyRing(pct: number): string {
+  const r = 46;
+  const c = 2 * Math.PI * r;
+  const dash = ((Number.isFinite(pct) ? pct : 0) / 100) * c;
+  return `<svg class="supply-ring" viewBox="0 0 120 120" role="img" aria-label="Circulating share of total supply">
+    <circle cx="60" cy="60" r="${r}" fill="none" stroke="#dce8ff" stroke-width="12"/>
+    <circle class="supply-ring-arc" cx="60" cy="60" r="${r}" fill="none" stroke="#2F5BFF" stroke-width="12" stroke-linecap="round" stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" transform="rotate(-90 60 60)"/>
+    <text x="60" y="56" text-anchor="middle" fill="#04101f" font-size="18" font-family="IBM Plex Sans, sans-serif" font-weight="700">${pct ? `${pct.toFixed(1)}%` : '—'}</text>
+    <text x="60" y="74" text-anchor="middle" fill="#3d4f6f" font-size="8">circulating</text>
+  </svg>`;
 }
 
 export function renderNews(): string {

@@ -3082,3 +3082,20 @@ a.film-card:focus-visible,
     padding: 1.1rem 1.15rem;
   }
 }
+
+/* ---- Markets page: tape as a card, explainer and token-board lift ---- */
+.hero-jump { width: min(var(--max), calc(100% - 2.5rem)); margin-inline: auto; margin-bottom: 1.5rem; }
+.tape { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--card-pad); box-shadow: var(--shadow); }
+.tape .stats > div { background: var(--elevated); border: 1px solid var(--line); border-left: none; border-radius: 16px; padding: 0.9rem 1rem; }
+.read-tape .float-grid li, .non .float-grid li { display: flex; flex-direction: column; gap: 0.35rem; }
+.read-tape .float-grid li strong, .non .float-grid li strong { font-size: 1.05rem; }
+.non .quote-card { margin: 1.25rem 0; }
+.non .quote-card p { font-size: 1.15rem; }
+.non h3 { margin: 1.5rem 0 0.75rem; }
+.plain-note p { max-width: 70ch; }
+.tokencard { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.tokencard:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+@media (max-width: 640px) {
+  .token-visual { grid-template-columns: 1fr; justify-items: center; }
+  .tape .stats { grid-template-columns: 1fr 1fr; }
+}

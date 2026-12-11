@@ -7,7 +7,6 @@ import { esc, fmtCompact, fmtMoney, fmtPct, fmtQty } from './html';
 import {
   DISCLAIMER,
   sparklineSvg,
-  venueBarsHtml,
   renderCbdc,
   renderDonate,
   renderGlossary,
@@ -517,8 +516,6 @@ export class QntDesk {
     if (bar) bar.style.width = `${pct}%`;
     const spark = this.root.querySelector('[data-mk-spark]');
     if (spark) spark.innerHTML = sparklineSvg(p.sparkline ?? []);
-    const bars = this.root.querySelector('[data-mk-bars]');
-    if (bars) bars.innerHTML = venueBarsHtml(p);
     const ring = this.root.querySelector('.token-visual');
     if (ring && circ && total) {
       const arc = ring.querySelector('.supply-ring-arc');
