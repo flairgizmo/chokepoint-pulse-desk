@@ -22,7 +22,7 @@ describe('QntDesk encyclopedia contract', () => {
 
   it('retains sourced chapters, papers, people, glossary and DYK', () => {
     expect(chapters.length).toBeGreaterThanOrEqual(40);
-    expect(papers.length).toBe(98);
+    expect(papers.length).toBe(114);
     expect(PEOPLE.length).toBeGreaterThanOrEqual(18);
     expect(GLOSSARY.length).toBeGreaterThanOrEqual(60);
     expect(didYouKnow.length).toBeGreaterThanOrEqual(40);
@@ -64,7 +64,7 @@ describe('QntDesk encyclopedia contract', () => {
 
   it('lists the library newest first', () => {
     const list = papersNewestFirst();
-    expect(list).toHaveLength(98);
+    expect(list).toHaveLength(114);
     expect(paperYearKey(list[0])).toBeGreaterThanOrEqual(paperYearKey(list[list.length - 1]));
   });
 
@@ -83,8 +83,8 @@ describe('QntDesk encyclopedia contract', () => {
     const notes = notesFromDesk();
     expect(notes.length).toBeGreaterThanOrEqual(40);
     expect(noteById('not-cbdc')?.body.toLowerCase()).toContain('commercial');
-    expect(featuredNote().id).toBe('stablecoin-executives-2027-outlook');
-    expect(notesFromDesk()[0].id).toBe('stablecoin-executives-2027-outlook');
+    expect(featuredNote().id).toBe('neal-banks-more-important');
+    expect(notesFromDesk()[0].id).toBe('neal-banks-more-important');
     const dated = notesFromDesk().filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n.dateLabel));
     const dates = dated.map((n) => n.dateLabel);
     expect(dates).toEqual([...dates].sort((a, b) => b.localeCompare(a)));

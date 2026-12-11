@@ -2471,11 +2471,16 @@ button.chip {
 .film-card img,
 .film-bed {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-sm);
   margin-bottom: 0.75rem;
   background: #dce8ff;
+}
+
+.film-card.is-vertical img {
+  aspect-ratio: 9 / 16;
 }
 
 .era-bed {

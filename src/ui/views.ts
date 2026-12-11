@@ -428,6 +428,7 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'neal-banks-more-important',
   'nasdaq-latitude-ats',
   'nyse-clear-street-avalanche',
   'grayscale-2027-outlook',
@@ -784,6 +785,116 @@ export function renderChapterPage(
   return `${pageHero(k, title, lede, mute, bed)}${quoteRail(page)}${extra}<div class="chapter-stack">${body}</div>${dykBlock()}`;
 }
 
+function verdianRail(): string {
+  const appearances: Array<{ title: string; href: string; who: string; kind: string; thumb: string }> = [
+    {
+      title: 'Murex’s Marc Natale, Quant CEO Discuss Scaling Digital Asset Adoption at Sibos',
+      href: 'https://www.murex.com/en/insights/video/murex-marc-natale-quant-ceo-discuss-scaling-digital-asset-adoption-sibos',
+      who: 'Finextra TV (via Murex) · Nov 2026',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-14.jpg',
+    },
+    {
+      title: 'How Tokenized Deposits Will Transform Banking and Payments',
+      href: 'https://www.youtube.com/watch?v=0dGtzWtWhbc',
+      who: 'The Clearing House · Payments Nerds · 23 Oct 2026',
+      kind: 'Podcast',
+      thumb: '/visuals/thumbs/verdian-11.jpg',
+    },
+    {
+      title: 'Why regions are racing to tokenise deposits',
+      href: 'https://player.vimeo.com/video/1234005880?dnt=1&app_id=122963',
+      who: 'Sibos 2026 panel · 1 Oct 2026',
+      kind: 'Panel',
+      thumb: '/visuals/thumbs/verdian-12.jpg',
+    },
+    {
+      title: 'Quant Flow – interview with Gilbert',
+      href: 'https://vimeo.com/1086747791',
+      who: 'Quant · 22 May 2025',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-23.jpg',
+    },
+    {
+      title: 'Quant’s Gilbert Verdian on Interoperability and the Benefits of Digital Assets',
+      href: 'https://www.youtube.com/watch?v=yU0UlN4lvgA',
+      who: 'FF News · Sibos 2022 · 9 Nov 2022',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-22.jpg',
+    },
+    {
+      title: 'Startup builds bridges across blockchains',
+      href: 'https://www.youtube.com/watch?v=kdioMKiP0Zk',
+      who: 'Oracle for Startups · Feb 2022',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-21.jpg',
+    },
+    {
+      title: 'Enabling Enterprise Adoption: Pushing Crypto into the Mainstream',
+      href: 'https://app.realvision.com/video/enabling-enterprise-adoption-pushing-crypto-into-the-mainstream---w1lv',
+      who: 'Real Vision · 26 Oct 2020',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-20.jpg',
+    },
+    {
+      title: 'Money20/20 Europe 2019: Gilbert Verdian, Quant Network',
+      href: 'https://vimeo.com/345437089',
+      who: 'FF News · 2 Jul 2019',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-19.jpg',
+    },
+    {
+      title: 'Quant Network Exclusive | CEO Gilbert Verdian | BlockchainBrad',
+      href: 'https://www.youtube.com/watch?v=mfHYp4qK4nE',
+      who: 'BlockchainBrad · 9 Feb 2019',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-2.jpg',
+    },
+    {
+      title: 'Quant Network Update | BlockchainBrad | Crypto CEO Interview',
+      href: 'https://www.youtube.com/watch?v=HKwStvLOuQE',
+      who: 'BlockchainBrad · 21 Oct 2018',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-18.jpg',
+    },
+    {
+      title: 'The First Blockchain OS to Support Multi-Chain Apps',
+      href: 'https://www.youtube.com/watch?v=X5sNBxbFa1U',
+      who: 'BlockchainBrad · 24 Apr 2018',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-16.jpg',
+    },
+    {
+      title: 'INTEGRAL: Redesigning Humanity — Overledger Conversation with Gilbert Verdian',
+      href: 'https://www.youtube.com/watch?v=i1B3h6Hh8WA',
+      who: 'Integral · 5 Mar 2018',
+      kind: 'Interview',
+      thumb: '/visuals/thumbs/verdian-17.jpg',
+    },
+  ];
+  return `<section class="film-rail">
+    ${kicker('Verdian on camera')}
+    <div class="section-head">
+      <h2 class="display">The founder, on the record.</h2>
+      <p class="lede-sm">Every interview, talk and panel with Gilbert Verdian this desk has verified — newest first. Click through and you leave for the source.</p>
+    </div>
+    <ul class="film-grid">${appearances
+      .map(
+        (a) => `<li>
+          <a class="film-card has-thumb" href="${esc(a.href)}" target="_blank" rel="noopener noreferrer">
+            <img src="${esc(a.thumb)}" alt="" width="480" height="270" loading="lazy" decoding="async" />
+            <div>
+              <p class="kicker">${esc(a.kind)}</p>
+              <strong>${esc(a.title)}</strong>
+              <span>${esc(a.who)}</span>
+            </div>
+          </a>
+        </li>`,
+      )
+      .join('')}</ul>
+  </section>`;
+}
+
 export function renderVision(): string {
   const all = chaptersFor('vision');
   const featuredIds = new Set(['philosophy', 'future', 'era']);
@@ -818,7 +929,7 @@ export function renderVision(): string {
     'The Internet of Value is a connectivity problem. Overledger sits above ledgers and core systems the way TCP/IP sat above physical networks — a gateway operating system. The history is in the 2018 whitepaper. The present is live sterling deposits. The future is being written in the standards rooms and the banks.',
     'the gateway OS.',
     'future',
-  )}${quoteRail('vision')}${extra}<div class="chapter-stack">${rest.map((c) => chapterCard(c)).join('')}</div>${dykBlock()}`;
+  )}${quoteRail('vision')}${extra}${verdianRail()}<div class="chapter-stack">${rest.map((c) => chapterCard(c)).join('')}</div>${dykBlock()}`;
 }
 
 export function renderTechnology(): string {

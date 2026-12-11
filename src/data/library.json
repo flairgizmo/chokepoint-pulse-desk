@@ -1460,5 +1460,285 @@
     "regions": [
       "US"
     ]
+  },
+  {
+    "id": "hamilton-phase1",
+    "title": "A High Performance Payment Processing System Designed for Central Bank Digital Currencies",
+    "year": "2022",
+    "venue": "MIT Digital Currency Initiative / Federal Reserve Bank of Boston (Project Hamilton, Phase 1)",
+    "kind": "primary",
+    "hrefKey": "hamilton-phase1",
+    "authors": [
+      "James Lovejoy",
+      "Cory Fields",
+      "Madars Virza",
+      "Tyler Frederick",
+      "David Urness",
+      "Kevin Karwaski",
+      "Anders Brownworth",
+      "Neha Narula"
+    ],
+    "lede": "MIT and the Boston Fed's Phase 1 CBDC transaction processor: two architectures reaching 170,000 and 1.7 million transactions per second. It does not name Quant; it is the US central-bank counterpart to the BIS/BoE CBDC work elsewhere in the library.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "parsec",
+    "title": "PArSEC: Executing Smart Contracts in Parallel",
+    "year": "2023",
+    "venue": "MIT Digital Currency Initiative / Federal Reserve Bank of Boston (Project Hamilton)",
+    "kind": "primary",
+    "hrefKey": "parsec",
+    "authors": [
+      "James Lovejoy",
+      "Anders Brownworth",
+      "Madars Virza",
+      "Neha Narula"
+    ],
+    "lede": "The Hamilton follow-on: a parallel smart-contract platform for a CBDC that runs unmodified Ethereum contracts (118,000 ERC-20 transactions per second on 128 hosts). It does not name Quant; it is the programmability companion to the Phase 1 processor.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "opencbdc",
+    "title": "OpenCBDC-tx: open-source transaction processor for a hypothetical general-purpose CBDC",
+    "year": "2022",
+    "venue": "MIT Digital Currency Initiative (GitHub)",
+    "kind": "primary",
+    "hrefKey": "opencbdc",
+    "authors": [
+      "MIT Digital Currency Initiative"
+    ],
+    "lede": "The open-source code behind Project Hamilton — the atomizer and two-phase-commit processors and the PArSEC smart-contract layer, released under the MIT licence. It does not name Quant; it is the runnable artefact behind the two Hamilton papers above.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "cerf-kahn-1974",
+    "title": "A Protocol for Packet Network Intercommunication",
+    "year": "1974",
+    "venue": "IEEE Transactions on Communications, Vol. COM-22, No. 5",
+    "kind": "primary",
+    "hrefKey": "cerf-kahn-1974",
+    "authors": [
+      "Vinton G. Cerf",
+      "Robert E. Kahn"
+    ],
+    "lede": "The internet's founding paper: the gateway design that lets different packet networks interconnect — the direct ancestor of the 'network of networks' idea. An internet document, not a Quant publication; it does not name Quant.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "rfc-675",
+    "title": "Specification of Internet Transmission Control Program",
+    "year": "1974",
+    "venue": "RFC 675, Network Working Group",
+    "kind": "standards",
+    "hrefKey": "rfc-675",
+    "authors": [
+      "Vinton Cerf",
+      "Yogen Dalal",
+      "Carl Sunshine"
+    ],
+    "lede": "The first detailed TCP specification (December 1974), turning the Cerf–Kahn design into a buildable protocol. An internet standards document, not a Quant publication; it does not name Quant.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "berners-lee-1989",
+    "title": "Information Management: A Proposal",
+    "year": "1989",
+    "venue": "CERN",
+    "kind": "primary",
+    "hrefKey": "berners-lee-1989",
+    "authors": [
+      "Tim Berners-Lee"
+    ],
+    "lede": "The March 1989 proposal for a global hypertext system — the World Wide Web, the web of linked documents built on the internet. An internet founding document, not a Quant publication; it does not name Quant.",
+    "regions": [
+      "EU"
+    ]
+  },
+  {
+    "id": "baran-1964",
+    "title": "On Distributed Communications: I. Introduction to Distributed Communications Networks",
+    "year": "1964",
+    "venue": "RAND Corporation Memorandum RM-3420-PR",
+    "kind": "primary",
+    "hrefKey": "baran-1964",
+    "authors": [
+      "Paul Baran"
+    ],
+    "lede": "The 1964 RAND memorandum that introduced the distributed (mesh) network — centralised vs decentralised vs distributed — and showed a distributed network survives node and link destruction. An internet pre-history document, not a Quant publication; it does not name Quant.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "tasca-foreseeable-impact",
+    "title": "Blockchain Technologies: The Foreseeable Impact on Society and Industry",
+    "year": "2017",
+    "venue": "IEEE Computer, 50(9), pp. 18–28",
+    "kind": "primary",
+    "hrefKey": "tasca-foreseeable-impact",
+    "authors": [
+      "Tomaso Aste",
+      "Paolo Tasca",
+      "Tiziana Di Matteo"
+    ],
+    "lede": "Tasca's most-cited paper (500+ citations): blockchain's basic concepts traced from Bitcoin to industry and society, from the UCL Centre for Blockchain Technologies. It does not name Quant.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "tasca-digital-currency-architecture",
+    "title": "A Digital Currency Architecture for Privacy and Owner-Custodianship",
+    "year": "2021",
+    "venue": "Future Internet, 13, 130",
+    "kind": "primary",
+    "hrefKey": "tasca-digital-currency-architecture",
+    "authors": [
+      "Geoffrey Goodell",
+      "Hazem Danny Al-Nakib",
+      "Paolo Tasca"
+    ],
+    "lede": "A government-backed, privately operated digital currency design that keeps cash's privacy and owner-custodianship via non-custodial wallets and blind signatures — directly relevant to the library's CBDC strand. It does not name Quant.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "tasca-tree-of-blockchain",
+    "title": "Unveiling the Importance and Evolution of Design Components Through the 'Tree of Blockchain'",
+    "year": "2021",
+    "venue": "Frontiers in Blockchain, 3",
+    "kind": "primary",
+    "hrefKey": "tasca-tree-of-blockchain",
+    "authors": [
+      "Florian Spychiger",
+      "Paolo Tasca",
+      "Claudio J. Tessone"
+    ],
+    "lede": "Applies the Tasca–Tessone taxonomy (already in the library) to 107 blockchains over 2009–2019, showing Bitcoin, Ethereum and XRP as the dominant design clusters. It does not name Quant.",
+    "regions": [
+      "UK",
+      "EU"
+    ]
+  },
+  {
+    "id": "tasca-supply-chains",
+    "title": "An Analysis of Blockchain Adoption in Supply Chains Between 2010 and 2020",
+    "year": "2021",
+    "venue": "Frontiers in Blockchain, 4",
+    "kind": "primary",
+    "hrefKey": "tasca-supply-chains",
+    "authors": [
+      "Nikhil Vadgama",
+      "Paolo Tasca"
+    ],
+    "lede": "A decade's evidence on where blockchain was actually adopted in supply chains — and where it was tried and abandoned. It does not name Quant.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "tasca-energy-footprint",
+    "title": "The Energy Footprint of Blockchain Consensus Mechanisms Beyond Proof-of-Work",
+    "year": "2021",
+    "venue": "2021 IEEE 21st International Conference on Software Quality, Reliability and Security Companion (QRS-C), pp. 1135–1144",
+    "kind": "primary",
+    "hrefKey": "tasca-energy-footprint",
+    "authors": [
+      "Moritz Platt",
+      "Johannes Sedlmeir",
+      "Daniel Platt",
+      "Jiahua Xu",
+      "Paolo Tasca",
+      "Nikhil Vadgama",
+      "Juan Ignacio Ibañez"
+    ],
+    "lede": "Models the energy per transaction of proof-of-stake systems (Algorand, Ethereum 2.0, Hedera, Polkadot) against proof-of-work: Bitcoin's energy use exceeds all of them by orders of magnitude. It does not name Quant.",
+    "regions": [
+      "UK",
+      "EU"
+    ]
+  },
+  {
+    "id": "tasca-digital-assets-book",
+    "title": "Digital Assets: Pricing, Allocation and Regulation",
+    "year": "2025",
+    "venue": "Cambridge University Press",
+    "kind": "book",
+    "hrefKey": "tasca-digital-assets-book",
+    "authors": [
+      "Reena Aggarwal",
+      "Paolo Tasca",
+      "Nikhil Vadgama",
+      "Jiahua Xu"
+    ],
+    "lede": "Tasca's 2025 Cambridge volume (co-edited with Aggarwal, Vadgama and Xu) — the first comprehensive review of digital-asset valuation, pricing and regulation, including a chapter on triple-entry accounting and ledger terminology. Tasca's author bio names Quant Network as a venture he founded, but the book is a general digital-assets volume, not a book about Quant.",
+    "regions": [
+      "UK",
+      "US"
+    ]
+  },
+  {
+    "id": "verdian-satp-bridges",
+    "title": "Implementing Secure Bridges: Learnings from the Secure Asset Transfer Protocol",
+    "year": "2023",
+    "venue": "2023 IEEE International Conference on Blockchain and Cryptocurrency (ICBC)",
+    "kind": "primary",
+    "hrefKey": "verdian-satp-bridges",
+    "authors": [
+      "Kjell-Erik Marstein",
+      "Alexandru Chiriac",
+      "Luke Riley",
+      "Thomas Hardjono",
+      "Gilbert Verdian"
+    ],
+    "lede": "Verdian's own IEEE paper (with Marstein, Chiriac, Riley and Hardjono): a reference framework for implementing SATP, and why standardised bridges are needed after over a billion dollars was stolen from proprietary bridges in 2022 alone. Quant's own research page calls it 'our recent paper'.",
+    "regions": [
+      "UK",
+      "EU"
+    ]
+  },
+  {
+    "id": "rosalind-report",
+    "title": "Project Rosalind: Building API Prototypes for Retail CBDC Ecosystem Innovation",
+    "year": "2023",
+    "venue": "Bank for International Settlements / Bank of England (BIS Innovation Hub London Centre)",
+    "kind": "primary",
+    "hrefKey": "rosalind-report",
+    "authors": [
+      "Bank for International Settlements",
+      "Bank of England"
+    ],
+    "lede": "The BIS/Bank of England final report on Project Rosalind (June 2023): a 33-endpoint API layer in six categories, tested in 30+ use cases, for a two-tier retail CBDC. This is the report PDF, distinct from the BIS project page already in the library. The report text I verified does not itself name Quant — the vendor link is established by Quant's and UST's own announcements, including the UST item below.",
+    "regions": [
+      "UK",
+      "INTL"
+    ]
+  },
+  {
+    "id": "ust-rosalind",
+    "title": "UST Delivers API Prototypes for CBDC Experimentation with BIS and BoE",
+    "year": "2023",
+    "venue": "UST (press release, 27 June 2023)",
+    "kind": "note",
+    "hrefKey": "ust-rosalind",
+    "authors": [
+      "UST"
+    ],
+    "lede": "UST's own announcement of its Project Rosalind role: it built the frontend API layer (33 endpoints, six categories) and names Quant explicitly as its partner providing 'the underlying infrastructure and blockchain platform'. This is the UST-side record the library was missing.",
+    "regions": [
+      "UK",
+      "INTL"
+    ]
   }
 ]

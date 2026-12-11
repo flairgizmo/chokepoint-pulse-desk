@@ -64,6 +64,15 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'neal-banks-more-important',
+    date: '2026-12-11',
+    source: 'American Banker',
+    title: 'Moving money on-chain is making banks more important, not less',
+    body: 'Fnality Group CEO Michelle Neal argues on-chain money makes banks more vital, not less: a September benchmark of 126 banks by WR Advisory found 31% already have digital asset capabilities live in production and 32% more have built but not yet launched them.',
+    href: 'nealBanksOnchain',
+    lane: 'Landscape',
+  },
+  {
     id: 'nyse-clear-street-avalanche',
     date: '2026-12-10',
     source: 'CoinDesk',
@@ -106,15 +115,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Stripe expands stablecoin payouts from 9 to 51 currencies',
     body: 'Stripe expanded its stablecoin-funded bank payouts from nine to 51 currencies on 9 December, letting eligible US businesses pay from USDC or Open USD balances in Stripe Treasury straight into recipients\' local bank accounts. Recipients receive local currency with no crypto wallet needed; the service remains in private preview for invited US businesses.',
     href: 'stripeStablecoinPayouts51',
-    lane: 'Landscape',
-  },
-  {
-    id: 'boj-tokenised-deposits',
-    date: '2026-12-09',
-    source: 'Crypto News',
-    title: 'Bank of Japan begins testing tokenised central-bank deposits',
-    body: 'The Bank of Japan has begun technical trials testing whether commercial banks\' current-account balances at the central bank can be tokenised for instant blockchain transfers, Nikkei reported on 9 December. The trials cover domestic interbank payments, cross-border transfers and settlement of tokenised Japanese government bond trades, while 41 Japanese banks separately plan practical trials of tokenised customer deposits from January 2027.',
-    href: 'bojTokenisedDeposits',
     lane: 'Landscape',
   },
   {
