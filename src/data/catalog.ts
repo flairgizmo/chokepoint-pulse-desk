@@ -23,6 +23,8 @@ export interface Paper {
   hrefKey: string;
   authors: string[];
   lede: string;
+  /** Explicit region tags (venue / publisher / author institution). When absent, paperRegions falls back to the venue heuristic. */
+  regions?: PaperRegion[];
 }
 
 export interface DidYouKnow {
@@ -99,6 +101,7 @@ export function papersNewestFirst(list = papers): Paper[] {
 }
 
 export function paperRegions(p: Paper): PaperRegion[] {
+  if (p.regions?.length) return [...p.regions];
   const hay = `${p.venue} ${p.kind} ${p.authors.join(' ')} ${p.title}`.toLowerCase();
   const out = new Set<PaperRegion>();
   if (p.kind === 'patent' || /patent|uspto|jpo/.test(hay)) out.add('Patents');
@@ -108,6 +111,29 @@ export function paperRegions(p: Paper): PaperRegion[] {
   if (/polito|politecnico|t[eé]cnico|lisboa|inatba|frontiers|springer|ecb|geneva/.test(hay)) out.add('EU');
   if (!out.size) out.add('INTL');
   return [...out];
+}
+
+export type PaperSort = 'newest' | 'oldest' | 'title';
+
+/** Sort a paper list: newest first (year desc, title asc), oldest first, or title A–Z. */
+export function papersSorted(list: Paper[], sort: PaperSort = 'newest'): Paper[] {
+  if (sort === 'title') return [...list].sort((a, b) => a.title.localeCompare(b.title));
+  if (sort === 'oldest') {
+    return [...list].sort((a, b) => paperYearKey(a) - paperYearKey(b) || a.title.localeCompare(b.title));
+  }
+  return papersNewestFirst(list);
+}
+
+/** Papers matching a search string and a region chip. Search covers title, venue, authors, lede and year. */
+export function filterPapers(q: string, region: PaperRegion | 'ALL'): Paper[] {
+  const query = q.trim().toLowerCase();
+  return papers.filter((p) => {
+    if (region !== 'ALL' && !paperRegions(p).includes(region)) return false;
+    if (!query) return true;
+    return `${p.title} ${p.venue} ${p.authors.join(' ')} ${p.lede} ${p.year}`
+      .toLowerCase()
+      .includes(query);
+  });
 }
 
 export const CHAPTER_WHEN: Record<string, string> = {

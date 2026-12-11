@@ -1589,6 +1589,20 @@ main {
   font: inherit;
 }
 
+.filter-bar select {
+  min-height: 2.7rem;
+  padding: 0 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.filter-bar #lib-count {
+  white-space: nowrap;
+}
+
 .chip-row {
   display: flex;
   flex-wrap: wrap;

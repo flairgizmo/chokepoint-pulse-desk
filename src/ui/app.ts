@@ -22,10 +22,13 @@ import {
   renderProgrammes,
   renderRead,
   renderResearch,
+  renderResearchGrid,
+  researchCountLabel,
   renderStandards,
   renderTechnology,
   renderVision,
 } from './views';
+import type { PaperRegion, PaperSort } from '../data/catalog';
 
 interface Route {
   name: string;
@@ -325,14 +328,25 @@ export class QntDesk {
     if (route.name === 'markets') this.hydrateMarkets();
     if (route.name === 'home') this.hydrateHomeLive();
     if (route.name === 'research' || route.name === 'library') {
+      // Live filter: update only the grid, the count and the featured block.
+      // Re-rendering the whole <main> here used to destroy the search input
+      // after the first keystroke (focus lost, typing went nowhere).
       const input = this.root.querySelector<HTMLInputElement>('#lib-search');
+      const select = this.root.querySelector<HTMLSelectElement>('#lib-sort');
       const apply = () => {
-        const main = this.root.querySelector('main');
         const on = this.root.querySelector<HTMLButtonElement>('#research-regions .chip.is-on');
-        if (main) main.innerHTML = renderResearch(input?.value ?? '', on?.dataset.region ?? 'ALL');
-        this.wire(route);
+        const region = (on?.dataset.region ?? 'ALL') as PaperRegion | 'ALL';
+        const q = input?.value ?? '';
+        const sort = (select?.value ?? 'newest') as PaperSort;
+        const grid = this.root.querySelector('#research-grid');
+        if (grid) grid.innerHTML = renderResearchGrid(q, region, sort);
+        const count = this.root.querySelector('#lib-count');
+        if (count) count.textContent = researchCountLabel(q, region);
+        const featured = this.root.querySelector<HTMLElement>('#research-featured');
+        if (featured) featured.hidden = q.trim() !== '' || region !== 'ALL' || sort !== 'newest';
       };
       input?.addEventListener('input', apply);
+      select?.addEventListener('change', apply);
       this.root.querySelectorAll<HTMLButtonElement>('#research-regions [data-region]').forEach((btn) => {
         btn.addEventListener('click', () => {
           this.root.querySelectorAll('#research-regions .chip').forEach((c) => c.classList.remove('is-on'));

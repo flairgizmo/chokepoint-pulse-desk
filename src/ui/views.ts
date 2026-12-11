@@ -3,10 +3,12 @@ import {
   chaptersNewestFirst,
   didYouKnow,
   featuredPapers,
+  filterPapers,
   paperById,
-  paperRegions,
-  papersNewestFirst,
+  papers,
+  papersSorted,
   type PaperRegion,
+  type PaperSort,
   quotesFor,
   quotesForPerson,
   sourceUrl,
@@ -1206,42 +1208,50 @@ function personCard(p: Person): string {
   </article>`;
 }
 
-export function renderResearch(filter = '', region = 'ALL'): string {
-  const q = filter.trim().toLowerCase();
-  const featured = featuredPapers();
-  const list = papersNewestFirst()
-    .filter((p) => {
-      if (region !== 'ALL' && !paperRegions(p).includes(region as PaperRegion)) {
-        return false;
-      }
-      if (!q) return true;
-      return `${p.title} ${p.venue} ${p.authors.join(' ')} ${p.lede} ${p.year}`.toLowerCase().includes(q);
-    })
-    .map(paperCard)
-    .join('');
+export function renderResearch(filter = '', region: PaperRegion | 'ALL' = 'ALL', sort: PaperSort = 'newest'): string {
+  const filtered = filter.trim() !== '' || region !== 'ALL' || sort !== 'newest';
   const chips = ['ALL', 'UK', 'US', 'EU', 'Standards', 'Patents', 'INTL']
     .map((r) => `<button type="button" class="chip${r === region ? ' is-on' : ''}" data-region="${esc(r)}">${esc(r)}</button>`)
     .join('');
   return `${pageHero(
     'Library',
     'Read the papers,',
-    'Forty-eight papers from the rooms that built this story. Filter by region or standard. Each card opens the publisher — UCL, IETF, ACM, Quant, the patent offices.',
+    `${papers.length} papers from the rooms that built this story. Filter by region or standard. Each card opens the publisher — UCL, IETF, ACM, Quant, the patent offices.`,
     'then the press release.',
     'london',
   )}
   ${quoteRail('research')}
   <div class="toolbar filter-bar">
     <input type="search" id="lib-search" placeholder="Search titles, authors, venues" value="${esc(filter)}" />
-    <p class="mono subtle">${papersNewestFirst().length} documents</p>
+    <label class="mono subtle" for="lib-sort">Sort</label>
+    <select id="lib-sort">
+      <option value="newest"${sort === 'newest' ? ' selected' : ''}>Newest first</option>
+      <option value="oldest"${sort === 'oldest' ? ' selected' : ''}>Oldest first</option>
+      <option value="title"${sort === 'title' ? ' selected' : ''}>Title A–Z</option>
+    </select>
+    <p class="mono subtle" id="lib-count">${researchCountLabel(filter, region)}</p>
   </div>
   <div class="chip-row" id="research-regions">${chips}</div>
   <p class="patent-callout-line">Patents have their own page — three families, nine verified grants, what each covers and what it is useful for: <a class="text-link" href="/patents">Patents →</a></p>
-  <section class="block">
+  <section class="block" id="research-featured"${filtered ? ' hidden' : ''}>
     ${kicker('Start here')}
-    <div class="paper-grid">${featured.map(paperCard).join('')}</div>
+    <div class="paper-grid">${featuredPapers().map(paperCard).join('')}</div>
   </section>
-  <div class="paper-grid" id="research-grid">${list || '<p>Nothing matches.</p>'}</div>
+  <div class="paper-grid" id="research-grid">${renderResearchGrid(filter, region, sort)}</div>
   ${dykBlock()}`;
+}
+
+/** Grid cards for a search + region + sort state. Used by renderResearch and by the live filter in app.ts. */
+export function renderResearchGrid(filter = '', region: PaperRegion | 'ALL' = 'ALL', sort: PaperSort = 'newest'): string {
+  const list = papersSorted(filterPapers(filter, region), sort)
+    .map(paperCard)
+    .join('');
+  return list || '<p>Nothing matches.</p>';
+}
+
+/** "N of M documents" label for the current search + region state. */
+export function researchCountLabel(filter = '', region: PaperRegion | 'ALL' = 'ALL'): string {
+  return `${filterPapers(filter, region).length} of ${papers.length} documents`;
 }
 
 function paperCard(p: Paper): string {

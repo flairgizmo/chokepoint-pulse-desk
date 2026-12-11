@@ -9,7 +9,11 @@
     "authors": [
       "Gaetano Mondelli"
     ],
-    "lede": "Master’s thesis in Computer Engineering (rel. Elio Piccolo), placed at UCL’s Centre for Blockchain Technologies — the same centre Tasca directed. Full text is secretated on PoliTo WebThesis; bibliographic record only."
+    "lede": "Master’s thesis in Computer Engineering (rel. Elio Piccolo), placed at UCL’s Centre for Blockchain Technologies — the same centre Tasca directed. Full text is secretated on PoliTo WebThesis; bibliographic record only.",
+    "regions": [
+      "EU",
+      "UK"
+    ]
   },
   {
     "id": "overledger-2018",
@@ -24,7 +28,10 @@
       "Colin Paterson",
       "Gaetano Mondelli"
     ],
-    "lede": "The original gateway-OS argument: applications should not be trapped on a single ledger. Historical document, not a product spec."
+    "lede": "The original gateway-OS argument: applications should not be trapped on a single ledger. Historical document, not a product spec.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "treasury",
@@ -34,7 +41,10 @@
     "kind": "primary",
     "hrefKey": "treasuryPdf",
     "authors": [],
-    "lede": "Treasury and network-design note from the whitepaper era. Not evidence of a live token economy."
+    "lede": "Treasury and network-design note from the whitepaper era. Not evidence of a live token economy.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "tasca-banking",
@@ -49,7 +59,10 @@
       "Loriana Pelizzon",
       "Nicolas Perony"
     ],
-    "lede": "What happens when money leaves the branch. Pre-Overledger academic context."
+    "lede": "What happens when money leaves the branch. Pre-Overledger academic context.",
+    "regions": [
+      "INTL"
+    ]
   },
   {
     "id": "tasca-iov",
@@ -61,7 +74,10 @@
     "authors": [
       "Paolo Tasca"
     ],
-    "lede": "Opinion essay: a value layer on the internet is coming; governance risk is the price of admission."
+    "lede": "Opinion essay: a value layer on the internet is coming; governance risk is the price of admission.",
+    "regions": [
+      "EU"
+    ]
   },
   {
     "id": "tasca-enabling",
@@ -74,7 +90,10 @@
       "Paolo Tasca (ed.)",
       "Horst Treiblmaier (ed.)"
     ],
-    "lede": "How blockchain connects global businesses. The philosophical library behind ‘network of networks’."
+    "lede": "How blockchain connects global businesses. The philosophical library behind ‘network of networks’.",
+    "regions": [
+      "INTL"
+    ]
   },
   {
     "id": "dlt-options",
@@ -86,7 +105,10 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "WEF-shaped categories compared on resilience, decentralisation and UX. Riley’s conclusion: API gateway, and Overledger as the instance Quant ships."
+    "lede": "WEF-shaped categories compared on resilience, decentralisation and UX. Riley’s conclusion: API gateway, and Overledger as the instance Quant ships.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "belchior-survey",
@@ -101,7 +123,11 @@
       "Sérgio Guerreiro",
       "Miguel Correia"
     ],
-    "lede": "The canonical literature review (284 papers + grey literature). Public connectors, blockchain engines, hybrid connectors. Context for SATP and Cacti, not a Quant SKU."
+    "lede": "The canonical literature review (284 papers + grey literature). Public connectors, blockchain engines, hybrid connectors. Context for SATP and Cacti, not a Quant SKU.",
+    "regions": [
+      "US",
+      "EU"
+    ]
   },
   {
     "id": "hermes",
@@ -116,7 +142,10 @@
       "Miguel Correia",
       "Thomas Hardjono"
     ],
-    "lede": "Academic middleware paper. Cousin to Cacti and SATP, not a Quant SKU."
+    "lede": "Academic middleware paper. Cousin to Cacti and SATP, not a Quant SKU.",
+    "regions": [
+      "EU"
+    ]
   },
   {
     "id": "acm-3564532",
@@ -132,7 +161,10 @@
       "André Vasconcelos",
       "Miguel Correia"
     ],
-    "lede": "The academic paper behind Overledger’s taxonomy. Modes (data transfer, asset transfer, asset exchange) × infrastructure (nodes, proxies, gateways). Quant’s product claim sits in the gateway cell."
+    "lede": "The academic paper behind Overledger’s taxonomy. Modes (data transfer, asset transfer, asset exchange) × infrastructure (nodes, proxies, gateways). Quant’s product claim sits in the gateway cell.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "brief-history",
@@ -145,7 +177,10 @@
       "Rafael Belchior",
       "Thomas Hardjono"
     ],
-    "lede": "Why interoperability is needed and what a decade of attempts actually produced. Academic corridor (Lisbon–Boston), not a product brochure."
+    "lede": "Why interoperability is needed and what a decade of attempts actually produced. Academic corridor (Lisbon–Boston), not a product brochure.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "sok-interop",
@@ -162,7 +197,10 @@
       "Luyao Zhang",
       "Thomas Hardjono"
     ],
-    "lede": "Systematisation of knowledge on what actually breaks when two ledgers talk. The security case for a standard gateway protocol rather than a zoo of bridges."
+    "lede": "Systematisation of knowledge on what actually breaks when two ledgers talk. The security case for a standard gateway protocol rather than a zoo of bridges.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "hardjono-design",
@@ -176,7 +214,10 @@
       "Alexander Lipton",
       "Alex Pentland"
     ],
-    "lede": "MIT Connection Science: interoperability as a design philosophy, not a bridge. Same year as the Overledger whitepaper; same problem, different room."
+    "lede": "MIT Connection Science: interoperability as a design philosophy, not a bridge. Same year as the Overledger whitepaper; same problem, different room.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "riley-shareholder",
@@ -192,7 +233,10 @@
       "Toktam Mahmoodi",
       "Peter McBurney"
     ],
-    "lede": "AAMAS paper from the KCL voting-and-governance lab. How a permissioned ledger can record shareholder rights — adjacency to programmable assets, not a Quant product."
+    "lede": "AAMAS paper from the KCL voting-and-governance lab. How a permissioned ledger can record shareholder rights — adjacency to programmable assets, not a Quant product.",
+    "regions": [
+      "EU"
+    ]
   },
   {
     "id": "hardjono-tems",
@@ -206,7 +250,10 @@
       "Alexander Lipton",
       "Alex Pentland"
     ],
-    "lede": "IEEE TEMS special issue. The architecture paper SATP’s gateway model sits next to. MIT, not Quant."
+    "lede": "IEEE TEMS special issue. The architecture paper SATP’s gateway model sits next to. MIT, not Quant.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "hardjono-gateways",
@@ -218,7 +265,10 @@
     "authors": [
       "Thomas Hardjono"
     ],
-    "lede": "Why a gateway is not a bridge. The vocabulary SATP later standardises."
+    "lede": "Why a gateway is not a bridge. The vocabulary SATP later standardises.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "riley-voting",
@@ -233,7 +283,10 @@
       "Peter McBurney",
       "Luke Riley"
     ],
-    "lede": "Riley’s King’s College years: what a ledger can and cannot do for elections. Pre-Quant academic work, not an Overledger feature."
+    "lede": "Riley’s King’s College years: what a ledger can and cannot do for elections. Pre-Quant academic work, not an Overledger feature.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "riley-hyperledger",
@@ -245,7 +298,10 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "Riley’s 2021 public walkthrough of the same taxonomy as the Quant research note, hosted by Hyperledger."
+    "lede": "Riley’s 2021 public walkthrough of the same taxonomy as the Quant research note, hosted by Hyperledger.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "ai-agents-delegation",
@@ -264,7 +320,10 @@
       "Alan Chan",
       "Alex Pentland"
     ],
-    "lede": "Extends OAuth 2.0 and OpenID Connect with agent-specific credentials. The ethics constraint next to Flow/MCP and x402. MIT, not a Quant product."
+    "lede": "Extends OAuth 2.0 and OpenID Connect with agent-specific credentials. The ethics constraint next to Flow/MCP and x402. MIT, not a Quant product.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "iso-tc307",
@@ -274,7 +333,10 @@
     "kind": "standards",
     "hrefKey": "isoTc307",
     "authors": [],
-    "lede": "The committee Verdian proposed in 2015. Landscape for every interoperability conversation on this map."
+    "lede": "The committee Verdian proposed in 2015. Landscape for every interoperability conversation on this map.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "cacti-whitepaper",
@@ -284,7 +346,10 @@
     "kind": "standards",
     "hrefKey": "cactiWhitepaper",
     "authors": [],
-    "lede": "LF Decentralized Trust’s enterprise interoperability project. Belchior maintains it. Open-source neighbour of Overledger, not a Quant SKU."
+    "lede": "LF Decentralized Trust’s enterprise interoperability project. Belchior maintains it. Open-source neighbour of Overledger, not a Quant SKU.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "odap",
@@ -297,7 +362,10 @@
       "Martin Hargreaves",
       "Thomas Hardjono"
     ],
-    "lede": "The 2020 precursor that became SATP. Same gateway-to-gateway shape; different name."
+    "lede": "The 2020 precursor that became SATP. Same gateway-to-gateway shape; different name.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-use-cases",
@@ -309,7 +377,10 @@
     "authors": [
       "Venkatraman Ramakrishna"
     ],
-    "lede": "Why anyone would run SATP: the use-case draft from IBM Research."
+    "lede": "Why anyone would run SATP: the use-case draft from IBM Research.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-core",
@@ -325,7 +396,10 @@
       "Venkatraman Ramakrishna",
       "Alexandru Chiriac"
     ],
-    "lede": "Standards-track draft. Gateway-to-gateway asset transfer. Not a Quant SKU."
+    "lede": "Standards-track draft. Gateway-to-gateway asset transfer. Not a Quant SKU.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-arch",
@@ -340,7 +414,10 @@
       "Ned Smith",
       "Venkatraman Ramakrishna"
     ],
-    "lede": "Architecture companion to SATP core."
+    "lede": "Architecture companion to SATP core.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-recovery",
@@ -352,7 +429,10 @@
     "authors": [
       "Rafael Belchior"
     ],
-    "lede": "How a SATP gateway resumes a transfer after a crash. Individual draft, not a Quant product."
+    "lede": "How a SATP gateway resumes a transfer after a crash. Individual draft, not a Quant product.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-views",
@@ -365,7 +445,10 @@
       "Venkatraman Ramakrishna",
       "Vinayaka Pandit"
     ],
-    "lede": "IBM Research SATP adjacency: how two networks share a view of state. Complements core transfer."
+    "lede": "IBM Research SATP adjacency: how two networks share a view of state. Complements core transfer.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-impl",
@@ -375,7 +458,10 @@
     "kind": "standards",
     "hrefKey": "satpImplGuide",
     "authors": [],
-    "lede": "How a SATP gateway actually locks, burns, mints and commits on the networks it represents. Methodology for implementers, not a Quant SKU."
+    "lede": "How a SATP gateway actually locks, burns, mints and commits on the networks it represents. Methodology for implementers, not a Quant SKU.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-exchange",
@@ -387,7 +473,10 @@
     "authors": [
       "Kjell-Erik Marstein"
     ],
-    "lede": "Lock-and-assign instead of burn-and-mint: SATP’s cousin for exchange rather than transfer."
+    "lede": "Lock-and-assign instead of burn-and-mint: SATP’s cousin for exchange rather than transfer.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "satp-adapt",
@@ -401,7 +490,11 @@
       "Paulina Davita",
       "Luke Riley"
     ],
-    "lede": "UCL master’s work supervised by Riley: how SATP’s transfer machine can be adapted for exchange, not only transfer. Academic adjacency, not a product spec."
+    "lede": "UCL master’s work supervised by Riley: how SATP’s transfer machine can be adapted for exchange, not only transfer. Academic adjacency, not a product spec.",
+    "regions": [
+      "Standards",
+      "US"
+    ]
   },
   {
     "id": "iso-23516",
@@ -411,7 +504,10 @@
     "kind": "standards",
     "hrefKey": "iso23516",
     "authors": [],
-    "lede": "Framework for interoperability between DLT systems and entities outside them. Verdian convened WG7; the standard is ISO’s, not a product."
+    "lede": "Framework for interoperability between DLT systems and entities outside them. Verdian convened WG7; the standard is ISO’s, not a product.",
+    "regions": [
+      "Standards"
+    ]
   },
   {
     "id": "hargreaves-vocalink",
@@ -423,7 +519,11 @@
     "authors": [
       "Martin Hargreaves"
     ],
-    "lede": "Two Vocalink-era filings Quant’s people page cites: data-processing / merchant-mandate review, and international ACH with addressing. Payments rails before DLT."
+    "lede": "Two Vocalink-era filings Quant’s people page cites: data-processing / merchant-mandate review, and international ACH with addressing. Payments rails before DLT.",
+    "regions": [
+      "Patents",
+      "US"
+    ]
   },
   {
     "id": "patent-app",
@@ -433,7 +533,11 @@
     "kind": "patent",
     "hrefKey": "patentApp",
     "authors": [],
-    "lede": "Application that became US11842335B2. Useful for the claim set as originally published."
+    "lede": "Application that became US11842335B2. Useful for the claim set as originally published.",
+    "regions": [
+      "Patents",
+      "US"
+    ]
   },
   {
     "id": "patent-us",
@@ -448,7 +552,11 @@
       "Gaetano Mondelli",
       "Paolo Tasca"
     ],
-    "lede": "Granted method for chronologically ordering transactions from different blockchains. Assigned to Quant Network Ltd."
+    "lede": "Granted method for chronologically ordering transactions from different blockchains. Assigned to Quant Network Ltd.",
+    "regions": [
+      "Patents",
+      "US"
+    ]
   },
   {
     "id": "patent-ep",
@@ -463,7 +571,11 @@
       "Gaetano Mondelli",
       "Paolo Tasca"
     ],
-    "lede": "European grant in the ordering family; the inventors are the four authors of the 2018 Overledger whitepaper."
+    "lede": "European grant in the ordering family; the inventors are the four authors of the 2018 Overledger whitepaper.",
+    "regions": [
+      "Patents",
+      "EU"
+    ]
   },
   {
     "id": "patent-jp",
@@ -473,7 +585,11 @@
     "kind": "patent",
     "hrefKey": "patentJp",
     "authors": [],
-    "lede": "Quant's note on Japanese acceptance covering updates across two or more ledgers — the Fusion rollup claim. The grant itself is JP7798875B2, granted 14 January 2026."
+    "lede": "Quant's note on Japanese acceptance covering updates across two or more ledgers — the Fusion rollup claim. The grant itself is JP7798875B2, granted 14 January 2026.",
+    "regions": [
+      "Patents",
+      "INTL"
+    ]
   },
   {
     "id": "patent-us-multi",
@@ -488,7 +604,11 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "US grant in the execution family; the Fusion rollup claim. The Japanese grant in the same family is JP7798875B2, granted 14 January 2026."
+    "lede": "US grant in the execution family; the Fusion rollup claim. The Japanese grant in the same family is JP7798875B2, granted 14 January 2026.",
+    "regions": [
+      "Patents",
+      "US"
+    ]
   },
   {
     "id": "patent-ep-multi",
@@ -503,7 +623,11 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "European grant in the execution family — the first grant in the family, September 2024. Same inventors as the US grant."
+    "lede": "European grant in the execution family — the first grant in the family, September 2024. Same inventors as the US grant.",
+    "regions": [
+      "Patents",
+      "EU"
+    ]
   },
   {
     "id": "patent-jp-multi",
@@ -518,7 +642,11 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "Japanese grant in the execution family, granted 14 January 2026 — the Fusion rollup protection Quant announced in February 2026."
+    "lede": "Japanese grant in the execution family, granted 14 January 2026 — the Fusion rollup protection Quant announced in February 2026.",
+    "regions": [
+      "Patents",
+      "INTL"
+    ]
   },
   {
     "id": "verdian-cv",
@@ -528,7 +656,10 @@
     "kind": "note",
     "hrefKey": "verdianBioPdf",
     "authors": [],
-    "lede": "Public-source pack used to keep the People chapter honest."
+    "lede": "Public-source pack used to keep the People chapter honest.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "verdian-ffnews",
@@ -540,7 +671,10 @@
     "authors": [
       "Gilbert Verdian"
     ],
-    "lede": "The 'network of networks' interview: open networks, the operating-system claim, and why interoperability is market access."
+    "lede": "The 'network of networks' interview: open networks, the operating-system claim, and why interoperability is market access.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "synchro",
@@ -550,7 +684,10 @@
     "kind": "note",
     "hrefKey": "synchroPdf",
     "authors": [],
-    "lede": "RTGS / research thread. Distinct from the 2026 Synchronisation Lab note."
+    "lede": "RTGS / research thread. Distinct from the 2026 Synchronisation Lab note.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "rosalind-quant",
@@ -560,7 +697,10 @@
     "kind": "note",
     "hrefKey": "rosalindQuant",
     "authors": [],
-    "lede": "Concluded experiment. Quant says it was on the vendor team with UST. BIS is explicit: not BoE policy, not a launch."
+    "lede": "Concluded experiment. Quant says it was on the vendor team with UST. BIS is explicit: not BoE policy, not a launch.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "rosalind-bis",
@@ -570,7 +710,10 @@
     "kind": "note",
     "hrefKey": "rosalindBis",
     "authors": [],
-    "lede": "Primary official-sector page. Retail-CBDC API experiment run with the Bank of England. Treat as concluded lab work."
+    "lede": "Primary official-sector page. Retail-CBDC API experiment run with the Bank of England. Treat as concluded lab work.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "bis-agora",
@@ -582,7 +725,10 @@
     "authors": [
       "BIS"
     ],
-    "lede": "Seven central banks and around forty firms testing a unified ledger; prototype succeeded May 2026, Bank of Canada joining as the eighth central bank."
+    "lede": "Seven central banks and around forty firms testing a unified ledger; prototype succeeded May 2026, Bank of Canada joining as the eighth central bank.",
+    "regions": [
+      "INTL"
+    ]
   },
   {
     "id": "deloitte-token",
@@ -592,7 +738,10 @@
     "kind": "survey",
     "hrefKey": "deloittePdf",
     "authors": [],
-    "lede": "Landscape survey on tokenised deposits and wholesale payments."
+    "lede": "Landscape survey on tokenised deposits and wholesale payments.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "gbtd-quant",
@@ -602,7 +751,10 @@
     "kind": "note",
     "hrefKey": "gbtdQuant",
     "authors": [],
-    "lede": "26 September 2025. UK Finance and six banks select Quant to provide GBTD infrastructure. Overledger + PayScript. Not a CBDC."
+    "lede": "26 September 2025. UK Finance and six banks select Quant to provide GBTD infrastructure. Overledger + PayScript. Not a CBDC.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "gbtd-ukf",
@@ -612,7 +764,10 @@
     "kind": "note",
     "hrefKey": "gbtdUkFinance",
     "authors": [],
-    "lede": "Primary official-sector announcement. Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander; Quant, EY, Linklaters supporting."
+    "lede": "Primary official-sector announcement. Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander; Quant, EY, Linklaters supporting.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "oracle-blog",
@@ -622,7 +777,10 @@
     "kind": "note",
     "hrefKey": "oracleBlog",
     "authors": [],
-    "lede": "Oracle names Quant Overledger as the orchestration layer for cross-ledger unified-ledger workflows. Hyperledger Fabric underneath."
+    "lede": "Oracle names Quant Overledger as the orchestration layer for cross-ledger unified-ledger workflows. Hyperledger Fabric underneath.",
+    "regions": [
+      "US"
+    ]
   },
   {
     "id": "quantnet",
@@ -634,7 +792,10 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Unified orchestration layer connecting tokenised money rails, tokenised asset platforms and traditional systems; DvP, PvP, atomic settlement and rollback."
+    "lede": "Unified orchestration layer connecting tokenised money rails, tokenised asset platforms and traditional systems; DvP, PvP, atomic settlement and rollback.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "ecb-pioneer",
@@ -646,7 +807,11 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Innovation-platform testing role for programmable payments and conditional payments; participation is not a production decision."
+    "lede": "Innovation-platform testing role for programmable payments and conditional payments; participation is not a production decision.",
+    "regions": [
+      "EU",
+      "UK"
+    ]
   },
   {
     "id": "dentsu-quant",
@@ -658,7 +823,11 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Strategic partnership for tokenised deposits, institutional stablecoins and programmable settlement in Japan; Dentsu Soken's StreamR is BOJ-NET compatible."
+    "lede": "Strategic partnership for tokenised deposits, institutional stablecoins and programmable settlement in Japan; Dentsu Soken's StreamR is BOJ-NET compatible.",
+    "regions": [
+      "UK",
+      "INTL"
+    ]
   },
   {
     "id": "boe-lab",
@@ -668,7 +837,10 @@
     "kind": "note",
     "hrefKey": "boeLab",
     "authors": [],
-    "lede": "Industry experimentation in a simulated RT2 environment. Quant’s own note says this is not BoE endorsement, policy or a live deployment."
+    "lede": "Industry experimentation in a simulated RT2 environment. Quant’s own note says this is not BoE endorsement, policy or a live deployment.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "murex",
@@ -678,7 +850,11 @@
     "kind": "note",
     "hrefKey": "murexNews",
     "authors": [],
-    "lede": "25 March 2026. Overledger lets MX.3 talk to multiple ledgers for tokenised deposits and digital bonds."
+    "lede": "25 March 2026. Overledger lets MX.3 talk to multiple ledgers for tokenised deposits and digital bonds.",
+    "regions": [
+      "EU",
+      "UK"
+    ]
   },
   {
     "id": "three-layer",
@@ -690,7 +866,10 @@
     "authors": [
       "Gilbert Verdian"
     ],
-    "lede": "Wholesale CBDC, tokenised deposits, public-chain stablecoins — plus a horizontal interoperability layer. Quant’s published map of the future of money, not a central-bank paper."
+    "lede": "Wholesale CBDC, tokenised deposits, public-chain stablecoins — plus a horizontal interoperability layer. Quant’s published map of the future of money, not a central-bank paper.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "flow-apps",
@@ -702,7 +881,10 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "Overledger workflows that the same human UI, HTTP client or MCP-compatible agent can call."
+    "lede": "Overledger workflows that the same human UI, HTTP client or MCP-compatible agent can call.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "fusion-mainnet",
@@ -714,7 +896,10 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Multi-ledger rollup live on mainnet, connected to 74 networks; architecture protected by three patent families with grants in the US, Europe and Japan."
+    "lede": "Multi-ledger rollup live on mainnet, connected to 74 networks; architecture protected by three patent families with grants in the US, Europe and Japan.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "x402",
@@ -724,7 +909,10 @@
     "kind": "note",
     "hrefKey": "x402Quant",
     "authors": [],
-    "lede": "Quant joins the Linux Foundation x402 Foundation. Fusion Layer 2.5 claimed x402-ready. Agents settling in tokenised bank money is the thesis, not a live CBDC."
+    "lede": "Quant joins the Linux Foundation x402 Foundation. Fusion Layer 2.5 claimed x402-ready. Agents settling in tokenised bank money is the thesis, not a live CBDC.",
+    "regions": [
+      "UK"
+    ]
   },
   {
     "id": "capgemini-quant",
@@ -737,7 +925,11 @@
       "Quant Network",
       "Capgemini"
     ],
-    "lede": "Joint paper: Quant's orchestration plus Capgemini's integration and delivery, embedding tokenised deposits across a bank's existing estate."
+    "lede": "Joint paper: Quant's orchestration plus Capgemini's integration and delivery, embedding tokenised deposits across a bank's existing estate.",
+    "regions": [
+      "EU",
+      "UK"
+    ]
   },
   {
     "id": "tch-quant",
@@ -749,7 +941,11 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "The Clearing House selects Quant for the interoperability, orchestration and transaction-management layer of its tokenised-deposit network; available to participating institutions in H1 2027."
+    "lede": "The Clearing House selects Quant for the interoperability, orchestration and transaction-management layer of its tokenised-deposit network; available to participating institutions in H1 2027.",
+    "regions": [
+      "US",
+      "UK"
+    ]
   },
   {
     "id": "dtcc-tokenization",
@@ -761,6 +957,324 @@
     "authors": [
       "DTCC"
     ],
-    "lede": "DTC-held securities minted as tokens; 20 participants and 34 securities at launch, on Canton and DTCC's private Besu network, Stellar to follow."
+    "lede": "DTC-held securities minted as tokens; 20 participants and 34 securities at launch, on Canton and DTCC's private Besu network, Stellar to follow.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "oracle-quant",
+    "title": "Quant partners with Oracle to drive digital assets innovation",
+    "year": "2025",
+    "venue": "Quant",
+    "kind": "primary",
+    "hrefKey": "oracleQuant",
+    "authors": [],
+    "lede": "Quant collaborates with Oracle on the Oracle Blockchain Platform Digital Assets Edition, bringing Overledger's multi-chain connectivity and patented orchestration layer to Oracle's bank-grade tokenisation platform. The aim is cross-ledger operations and unified-ledger architecture for Oracle's financial customers, preserving the singleness of money.",
+    "regions": [
+      "UK",
+      "US"
+    ]
+  },
+  {
+    "id": "oracle-obp-da",
+    "title": "Oracle Blockchain Platform Digital Assets Edition",
+    "year": "2025",
+    "venue": "Oracle blogs",
+    "kind": "note",
+    "hrefKey": "oracleBlog",
+    "authors": [],
+    "lede": "Oracle's Digital Assets Edition of its Blockchain Platform, built on Hyperledger Fabric, packages tokenisation frameworks, smart contracts and APIs for banks. Oracle's blog names Overledger as the orchestration layer for XA/2PC cross-ledger workflows.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "murex-google-cloud",
+    "title": "Murex and Google Cloud announce strategic partnership to accelerate innovation in capital markets",
+    "year": "2026",
+    "venue": "PR Newswire · Google Cloud",
+    "kind": "primary",
+    "hrefKey": "murexGoogleCloud",
+    "authors": [],
+    "lede": "Murex certified its MX.3 capital-markets platform for deployment on Google Cloud, giving banks another cloud route for trading, treasury, risk and post-trade. Murex is Quant's tokenised-deposits partner in MX.3; this announcement is Murex's own cloud move, not a Quant deployment.",
+    "regions": [
+      "EU",
+      "US"
+    ]
+  },
+  {
+    "id": "cme-gcul-pilot",
+    "title": "CME Group will introduce tokenization technology using Google Cloud's new Universal Ledger",
+    "year": "2025",
+    "venue": "CME Group",
+    "kind": "primary",
+    "hrefKey": "cmeGculPilot",
+    "authors": [],
+    "lede": "CME Group and Google Cloud are piloting wholesale payments and asset tokenisation on the Google Cloud Universal Ledger, a permissioned ledger for traditional finance. CME completed the first phase of integration and testing, with market-participant testing to follow and new services planned for 2026.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "bmo-cme-gcul",
+    "title": "BMO introduces tokenized cash and deposit platform with CME Group and Google Cloud",
+    "year": "2026",
+    "venue": "BMO",
+    "kind": "primary",
+    "hrefKey": "bmoCmeGcul",
+    "authors": [],
+    "lede": "BMO is the first bank to offer CME Group's tokenised cash solution on Google Cloud Universal Ledger, letting institutional clients convert dollars into tokenised cash and deposits 24/7. Tokenised deposits follow for B2B payments, treasury movements and programmable cash, pending regulatory approval.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "ukf-rln-report",
+    "title": "R3 and Quant support the publication of UK Finance's UK Regulated Liability Network experimentation phase report",
+    "year": "2024",
+    "venue": "R3",
+    "kind": "primary",
+    "hrefKey": "rlnReportR3",
+    "authors": [],
+    "lede": "UK Finance's Regulated Liability Network experimentation phase, run with eleven member firms, concluded that a shared-ledger platform for tokenised commercial bank money is viable and that UK law is flexible enough to support it. R3 and Quant were the technology partners; Quant delivered the orchestration and API layer on Overledger.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "dtcc-broadridge-vote",
+    "title": "DTCC and Broadridge to enable on-chain asset servicing and governance",
+    "year": "2026",
+    "venue": "DTCC",
+    "kind": "primary",
+    "hrefKey": "dtccBroadridge",
+    "authors": [],
+    "lede": "DTCC and Broadridge are putting proxy voting and shareholder communications on-chain, letting investors vote and receive materials through distributed-ledger records. It is the market plumbing going on-chain: the same DTCC that clears US securities is now servicing assets on a ledger.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "broadridge-tokenised-shares",
+    "title": "Broadridge tokenizes its own stock as it builds out blockchain business",
+    "year": "2026",
+    "venue": "CoinDesk",
+    "kind": "primary",
+    "hrefKey": "broadridgeTokenisedShares",
+    "authors": [],
+    "lede": "Broadridge tokenised its own shares, issuing them as digital tokens while building out its blockchain business. A Wall Street heavyweight eating its own cooking: the firm that services shareholder communications is now a tokenised issuer itself.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "quant-unified-assets",
+    "title": "Unified Assets: Issue once, reach every network",
+    "year": "2026",
+    "venue": "Quant",
+    "kind": "primary",
+    "hrefKey": "quantUnifiedAssets",
+    "authors": [],
+    "lede": "Quant's Unified Assets lets an asset be issued once and reach every network, with one balance across chains on Fusion. BlackRock's BUIDL and Franklin Templeton's Benji are the named examples; the paper sets out the issue-once model in Quant's own words.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "x402-foundation",
+    "title": "Linux Foundation is launching the x402 Foundation and welcoming the contribution of the x402 protocol",
+    "year": "2026",
+    "venue": "Linux Foundation",
+    "kind": "note",
+    "hrefKey": "x402LfPress",
+    "authors": [],
+    "lede": "The Linux Foundation launched the x402 Foundation to steward the x402 payment protocol, which revives HTTP 402 so machines can pay machines. Quant is a general member; its July 2026 note connects x402 agent payments to tokenised bank money through Fusion.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "mica-regulation",
+    "title": "Regulation (EU) 2023/1114 on markets in crypto-assets (MiCA)",
+    "year": "2023",
+    "venue": "EUR-Lex · European Parliament",
+    "kind": "standards",
+    "hrefKey": "micaRegulation",
+    "authors": [],
+    "lede": "Regulation (EU) 2023/1114 — MiCA — is the EU's harmonised framework for markets in crypto-assets: authorisation for service providers, white papers for issuers, and specific rules for asset-referenced and e-money tokens. It is the rulebook every EU stablecoin and tokenised-asset project now works inside.",
+    "regions": [
+      "EU"
+    ]
+  },
+  {
+    "id": "genius-act",
+    "title": "GENIUS Act (Public Law 119–27) — Guiding and Establishing National Innovation for U.S. Stablecoins",
+    "year": "2025",
+    "venue": "Congress.gov · Library of Congress",
+    "kind": "standards",
+    "hrefKey": "geniusAct",
+    "authors": [],
+    "lede": "The GENIUS Act, signed 18 July 2025, is the US federal framework for payment stablecoins: only permitted issuers may issue them, reserves must back them one-to-one, and issuers must disclose redemption policies and publish monthly reserve details.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "fdic-genius-final",
+    "title": "FDIC Board approves final rule implementing GENIUS Act",
+    "year": "2026",
+    "venue": "FDIC",
+    "kind": "standards",
+    "hrefKey": "fdicGeniusFinalRules",
+    "authors": [],
+    "lede": "The FDIC's final rule implementing the GENIUS Act sets the regime for bank-issued payment stablecoins: reserve requirements, redemption standards and supervisory expectations. It is the rulebook US banks issue stablecoins under.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "fca-boe-roadmap",
+    "title": "FCA and Bank of England set out path to transform UK wholesale markets through tokenisation",
+    "year": "2026",
+    "venue": "Bank of England",
+    "kind": "standards",
+    "hrefKey": "fcaBoeRoadmap",
+    "authors": [],
+    "lede": "The FCA and the Bank of England set out an 18-initiative roadmap to transform UK wholesale markets through tokenisation, including settlement in central bank money by 2028. It is the clearest official statement yet of where UK market infrastructure is heading.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "boe-dss",
+    "title": "Digital Securities Sandbox — Gate 1: who is eligible and how to apply",
+    "year": "2024",
+    "venue": "Bank of England",
+    "kind": "standards",
+    "hrefKey": "boeDss",
+    "authors": [],
+    "lede": "The Bank of England and FCA Digital Securities Sandbox, open for applications since September 2024, lets firms issue, trade and settle tokenised securities under modified UK law. It is the testing ground where tokenised-market rules are written before they become permanent.",
+    "regions": [
+      "UK"
+    ]
+  },
+  {
+    "id": "ecb-rulebook-091",
+    "title": "Digital euro scheme rulebook v0.91",
+    "year": "2026",
+    "venue": "ECB",
+    "kind": "standards",
+    "hrefKey": "ecbRulebook091",
+    "authors": [],
+    "lede": "The ECB's draft digital euro scheme rulebook v0.91 (July 2026) sets the single set of rules, standards and procedures for digital euro payments across the euro area. Quant is a pioneer partner in the digital euro project, which the rulebook governs.",
+    "regions": [
+      "EU"
+    ]
+  },
+  {
+    "id": "bis-finternet",
+    "title": "Finternet: the financial system for the future",
+    "year": "2024",
+    "venue": "BIS",
+    "kind": "primary",
+    "hrefKey": "bisFinternet",
+    "authors": [
+      "Agustín Carstens",
+      "Nandan Nilekani"
+    ],
+    "lede": "Carstens and Nilekani's BIS working paper lays out the Finternet: multiple financial ecosystems interconnected like the internet, built on tokenisation and unified ledgers. It is the central bankers' own blueprint for the system Quant's gateway is built to connect.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "fsb-tokenisation",
+    "title": "The Financial Stability Implications of Tokenisation",
+    "year": "2024",
+    "venue": "FSB",
+    "kind": "survey",
+    "hrefKey": "fsbTokenisation",
+    "authors": [],
+    "lede": "The FSB's October 2024 report to the G20 finds tokenisation too small to threaten financial stability — for now — and names five vulnerabilities to watch: liquidity and maturity mismatch, leverage, asset price and quality, interconnectedness and operational fragility.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "herlihy-atomic-swaps",
+    "title": "Atomic Cross-Chain Swaps",
+    "year": "2018",
+    "venue": "arXiv · PODC 2018",
+    "kind": "primary",
+    "hrefKey": "herlihyAtomicSwaps",
+    "authors": [
+      "Maurice Herlihy"
+    ],
+    "lede": "Herlihy's PODC 2018 paper gives the theory of atomic cross-chain swaps: parties exchange assets across chains with hashed timelock contracts, so either every swap happens or none does. It proves atomic swaps are possible exactly when the swap graph is strongly connected.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "fabric-eurosys",
+    "title": "Hyperledger Fabric: A Distributed Operating System for Permissioned Blockchains",
+    "year": "2018",
+    "venue": "arXiv · EuroSys 2018",
+    "kind": "primary",
+    "hrefKey": "fabricEurosys",
+    "authors": [
+      "Elli Androulaki et al."
+    ],
+    "lede": "The EuroSys 2018 paper describes Hyperledger Fabric, the permissioned ledger that runs much of enterprise DLT — including Oracle's Blockchain Platform. Modular consensus, general-purpose smart contracts, and no native cryptocurrency: the design Overledger connects to.",
+    "regions": [
+      "EU",
+      "US"
+    ]
+  },
+  {
+    "id": "tasca-tessone-taxonomy",
+    "title": "A Taxonomy of Blockchain Technologies: Principles of Identification and Classification",
+    "year": "2019",
+    "venue": "Ledger · arXiv",
+    "kind": "primary",
+    "hrefKey": "tascaTessoneTaxonomy",
+    "authors": [
+      "Paolo Tasca",
+      "Claudio J. Tessone"
+    ],
+    "lede": "Tasca and Tessone's 2019 taxonomy breaks blockchains into their building blocks and classifies each one, giving the field a shared vocabulary for comparing architectures. It is the paper the desk's own research leans on when it sorts one ledger design from another.",
+    "regions": [
+      "UK",
+      "EU"
+    ]
+  },
+  {
+    "id": "corda-whitepaper",
+    "title": "Corda: A Distributed Ledger",
+    "year": "2016",
+    "venue": "R3",
+    "kind": "primary",
+    "hrefKey": "cordaWhitepaper",
+    "authors": [
+      "Mike Hearn"
+    ],
+    "lede": "Hearn's 2016 technical whitepaper defines Corda: a distributed ledger for financial agreements that shares transactions only with the parties who need them, with notaries preventing double-spending. Corda is the ledger R3 brought to the UK RLN — and one of the ledgers Overledger connects.",
+    "regions": [
+      "US"
+    ]
+  },
+  {
+    "id": "iso-20022",
+    "title": "ISO 20022 — Universal financial industry message scheme",
+    "year": "2004",
+    "venue": "ISO 20022",
+    "kind": "standards",
+    "hrefKey": "iso20022Home",
+    "authors": [],
+    "lede": "ISO 20022 is the international standard for the messages financial institutions exchange — payments, statements, securities and FX confirmations — first published in 2004 and maintained by SWIFT as registration authority. Every tokenised payment still has to speak this language to settle.",
+    "regions": [
+      "Standards"
+    ]
   }
 ]
