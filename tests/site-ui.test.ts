@@ -109,7 +109,7 @@ describe('Learning order', () => {
   });
 
   it('keeps the library in learning order with the patents together', () => {
-    expect(papers).toHaveLength(84);
+    expect(papers).toHaveLength(98);
     const ids = papers.map((p) => p.id);
     expect(ids[0]).toBe('mondelli-thesis-2017');
     expect(ids[1]).toBe('overledger-2018');

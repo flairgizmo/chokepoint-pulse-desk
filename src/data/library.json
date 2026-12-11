@@ -656,7 +656,7 @@
     "kind": "note",
     "hrefKey": "verdianBioPdf",
     "authors": [],
-    "lede": "Public-source pack used to keep the People chapter honest.",
+    "lede": "Quant's own biography pack: 20+ years in cybersecurity as CISO, CIO and CTO; government work at Downing Street, HM Treasury, the Cabinet Office, the Ministry of Justice and NSW Health; CISO at eHealth NSW 2014–2016 and CIO at NSW Ambulance; CISO at Vocalink 2016–2018; established the ISO/TC 307 initiative in 2015 and convenes its Interoperability working group WG7; sits on Federal Reserve committees.",
     "regions": [
       "UK"
     ]
@@ -1275,6 +1275,190 @@
     "lede": "ISO 20022 is the international standard for the messages financial institutions exchange — payments, statements, securities and FX confirmations — first published in 2004 and maintained by SWIFT as registration authority. Every tokenised payment still has to speak this language to settle.",
     "regions": [
       "Standards"
+    ]
+  },
+  {
+    "id": "sia-quant-test",
+    "title": "Quant Network and SIA successfully test blockchain interoperability",
+    "year": "2020",
+    "venue": "SIA",
+    "kind": "primary",
+    "hrefKey": "siaQuantTest",
+    "authors": [],
+    "lede": "SIA and Quant integrated Overledger into SIAchain — 580 European network nodes on SIAnet — and bridged permissioned instances across SIAchain, R3 Corda and a private Ethereum network. Partnership announced 5 June 2019; the test was declared successful in June 2020. Quant's own work.",
+    "regions": [
+      "EU",
+      "UK"
+    ]
+  },
+  {
+    "id": "inatba-founding",
+    "title": "Quant Network is a founding member of INATBA",
+    "year": "2019",
+    "venue": "Quant",
+    "kind": "primary",
+    "hrefKey": "inatbaFounding",
+    "authors": [],
+    "lede": "Quant was a founding member of INATBA at the EU launch: incorporation 6 March 2019 in Brussels, 105 founding members, and Gilbert Verdian an official signatory. The association develops interoperability guidelines and standards with regulators. Quant's own work.",
+    "regions": [
+      "EU",
+      "UK"
+    ]
+  },
+  {
+    "id": "bis-nexus",
+    "title": "Project Nexus — enabling instant cross-border payments",
+    "year": "2022–",
+    "venue": "BIS Innovation Hub",
+    "kind": "primary",
+    "hrefKey": "bisNexus",
+    "authors": [],
+    "lede": "Nexus connects domestic instant payment systems so cross-border payments land within 60 seconds in most cases. Blueprint published July 2024; the central banks of India, Indonesia, Malaysia, the Philippines, Singapore and Thailand incorporated Nexus Global Payments in 2025 and the BIS handed the project over. BIS work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "bis-nexus-blueprint",
+    "title": "Project Nexus: enabling instant cross-border payments (blueprint)",
+    "year": "2024",
+    "venue": "BIS",
+    "kind": "primary",
+    "hrefKey": "bisNexusBlueprint",
+    "authors": [],
+    "lede": "The July 2024 blueprint for multilateral linking of instant payment systems: Nexus Gateways that coordinate compliance, FX and message translation, plus the overarching Nexus Scheme and rulebook. BIS work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "bis-mbridge",
+    "title": "Project mBridge — connecting economies through CBDC",
+    "year": "2021–",
+    "venue": "BIS Innovation Hub",
+    "kind": "primary",
+    "hrefKey": "bisMbridge",
+    "authors": [],
+    "lede": "A multi-CBDC platform shared by central banks on the mBridge Ledger, built for instant cross-border payments and settlement. Reached minimum viable product in mid-2024; the BIS handed it to the partners in October 2024. BIS work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "bis-mbridge-report",
+    "title": "Project mBridge: Connecting economies through CBDC",
+    "year": "2022",
+    "venue": "BIS",
+    "kind": "primary",
+    "hrefKey": "bisMbridgeReport",
+    "authors": [],
+    "lede": "The 2022 pilot in real value: 20 commercial banks across four jurisdictions, over 160 payment and FX transactions worth more than $22 million on the mBridge platform. BIS work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "bis-cbdc-lessons",
+    "title": "Using CBDCs across borders: lessons from practical experiments",
+    "year": "2022",
+    "venue": "BIS",
+    "kind": "survey",
+    "hrefKey": "bisCbdcLessons",
+    "authors": [],
+    "lede": "Compares the four cross-border CBDC experiments — Inthanon-LionRock2, Jura, Dunbar and mBridge — and finds common multi-CBDC platforms operationally feasible, faster, cheaper and more transparent. BIS work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "bis-aer-2023",
+    "title": "Blueprint for the future monetary system: improving the old, enabling the new",
+    "year": "2023",
+    "venue": "BIS Annual Economic Report",
+    "kind": "primary",
+    "hrefKey": "bisAer2023",
+    "authors": [],
+    "lede": "The unified-ledger blueprint: central bank money, tokenised deposits and tokenised assets on one programmable platform, with atomic settlement and smart-contract conditionality. The vision Project Agorá was built to test. BIS work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "bis-agora-prototype",
+    "title": "Project Agorá shows how tokenisation can improve wholesale cross-border payments",
+    "year": "2026",
+    "venue": "BIS",
+    "kind": "primary",
+    "hrefKey": "bisAgoraPrototype",
+    "authors": [],
+    "lede": "The prototype demonstrated atomic settlement of wholesale cross-border transactions in tokenised central bank reserves and tokenised commercial bank deposits, with finality across currencies. Real-value testing to follow; Bank of Canada has also joined the project. BIS work; updates the 2024 Agorá launch item already in the library.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "ebsi",
+    "title": "European Blockchain Services Infrastructure (EBSI)",
+    "year": "2018–",
+    "venue": "European Commission",
+    "kind": "standards",
+    "hrefKey": "ebsi",
+    "authors": [],
+    "lede": "The EU's pan-European public-sector blockchain infrastructure, built through the European Blockchain Partnership: verifiable credentials, notarisation and diplomas on a peer-to-peer node network. Governance is evolving with the EUROPEUM-EDIC, a new legal entity preparing EBSI for production. EU work, not Quant's.",
+    "regions": [
+      "EU"
+    ]
+  },
+  {
+    "id": "lacchain-launch",
+    "title": "Global alliance to promote the use of blockchain in Latin America and the Caribbean",
+    "year": "2018",
+    "venue": "IDB",
+    "kind": "primary",
+    "hrefKey": "lacchainLaunch",
+    "authors": [],
+    "lede": "IDB Lab launched the LAC-Chain alliance at FOROMIC 2018 to build a permissioned public blockchain for Latin America and the Caribbean — an inclusive blockchain ecosystem for the region. IDB work, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "lacchain-besu",
+    "title": "LACChain introduces permissioned public blockchain ecosystem built on Hyperledger Besu",
+    "year": "2022",
+    "venue": "Hyperledger Foundation",
+    "kind": "primary",
+    "hrefKey": "lacchainBesu",
+    "authors": [],
+    "lede": "The case study: a permissioned public network on Hyperledger Besu — 191 nodes deployed as of August 2022, more than 60 projects, 15 countries. Related ecosystem, not Quant's.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "capgemini-wpr-2027",
+    "title": "World Payments Report 2027",
+    "year": "2026",
+    "venue": "Capgemini Research Institute",
+    "kind": "survey",
+    "hrefKey": "capgeminiWpr2027",
+    "authors": [],
+    "lede": "Capgemini's World Payments Report 2027 (September 2026): 1,100+ large corporates surveyed; stablecoins, tokenised deposits and CBDCs projected at ~4% of global payments volume by 2030; banks risk $230bn in revenue and $4tn sits trapped in settlement accounts. Tokenised deposits are banks' top near-term priority; only 21% are scaling one. Capgemini's own work — Capgemini is Quant's joint-paper partner, the report itself is not a Quant publication.",
+    "regions": [
+      "INTL"
+    ]
+  },
+  {
+    "id": "fed-sptf",
+    "title": "Building a safer payment system (Secure Payments Task Force)",
+    "year": "2015",
+    "venue": "Federal Reserve",
+    "kind": "primary",
+    "hrefKey": "fedSptf",
+    "authors": [],
+    "lede": "The Federal Reserve's 2015 plan for improving the US payment system created two task forces — faster payments and secure payments — to advise the Fed on payment security. Verdian sits on Federal Reserve committees, per his ITU biography. The Task Force is the Fed's work, not Quant's.",
+    "regions": [
+      "US"
     ]
   }
 ]

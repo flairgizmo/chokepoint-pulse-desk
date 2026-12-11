@@ -5,6 +5,7 @@ import {
   featuredPapers,
   filterPapers,
   paperById,
+  paperRegions,
   papers,
   papersSorted,
   type PaperRegion,
@@ -1259,11 +1260,15 @@ function paperCard(p: Paper): string {
     ? sources[p.hrefKey]
     : `/read/${p.id}`;
   const external = href.startsWith('http');
+  const regions = paperRegions(p);
   return `<article class="paper">
-    <span class="year-num">${esc(p.year)}</span>
-    <p class="kicker">${esc(p.kind)}</p>
+    <div class="paper-top">
+      <span class="paper-kind">${esc(p.kind)}</span>
+      <span class="year-num">${esc(p.year)}</span>
+    </div>
     <h2>${esc(p.title)}</h2>
     <p class="meta">${esc(p.venue)}${p.authors.length ? ` · ${esc(p.authors.join(', '))}` : ''}</p>
+    <p class="paper-regions">${regions.map((r) => `<span class="region-tag">${esc(r)}</span>`).join('')}</p>
     <details class="paper-more">
       <summary>Abstract</summary>
       <p>${esc(p.lede)}</p>

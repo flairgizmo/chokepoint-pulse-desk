@@ -22,7 +22,7 @@ describe('QntDesk encyclopedia contract', () => {
 
   it('retains sourced chapters, papers, people, glossary and DYK', () => {
     expect(chapters.length).toBeGreaterThanOrEqual(40);
-    expect(papers.length).toBe(84);
+    expect(papers.length).toBe(98);
     expect(PEOPLE.length).toBeGreaterThanOrEqual(18);
     expect(GLOSSARY.length).toBeGreaterThanOrEqual(60);
     expect(didYouKnow.length).toBeGreaterThanOrEqual(40);
@@ -64,7 +64,7 @@ describe('QntDesk encyclopedia contract', () => {
 
   it('lists the library newest first', () => {
     const list = papersNewestFirst();
-    expect(list).toHaveLength(84);
+    expect(list).toHaveLength(98);
     expect(paperYearKey(list[0])).toBeGreaterThanOrEqual(paperYearKey(list[list.length - 1]));
   });
 
