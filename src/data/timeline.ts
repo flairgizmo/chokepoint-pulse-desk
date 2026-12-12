@@ -54,36 +54,18 @@ export interface MonthNote {
   title: string;
   body: string;
   href: string;
-  lane: 'Official' | 'Landscape' | 'Event';
+  lane: 'Official' | 'Market' | 'Event';
 }
 
 export const THIS_MONTH: MonthNote[] = [
   {
-    id: 'seoul-deposit-token-pilot',
-    date: '2026-12-07',
-    source: 'PayTribune',
-    title: 'Seoul to settle gift-certificate payments in deposit tokens in Bank of Korea pilot',
-    body: 'Seoul signed an agreement with the Bank of Korea on 7 December to link its Seoul Pay+ service with deposit tokens as part of phase two of the Bank of Korea\'s Project Hangang. A pilot with selected merchants runs from June to December 2027 and aims to pay merchants the day after a transaction, against two days for domestic payments and four for overseas payments today.',
-    href: 'seoulDepositTokenPilot',
-    lane: 'Landscape',
-  },
-  {
-    id: 'uk-stablecoins-emoney-exit',
-    date: '2026-12-10',
-    source: 'Trade Finance Global',
-    title: 'UK stablecoins leave e-money rules from 10 December',
-    body: 'From 10 December, stablecoins in the UK are no longer treated as e-money under the Electronic Money Regulations 2011 and will instead fall under the FCA\'s cryptoasset framework. The full UK cryptoasset regime, including stablecoin issuance rules, starts on 25 October 2027, and backing assets are carved out of fund rules where holders receive no yield and can redeem at par.',
-    href: 'ukStablecoinsEmoneyExit',
-    lane: 'Landscape',
-  },
-  {
-    id: 'eu-digital-euro-deal',
-    date: '2026-12-10',
-    source: 'Cointelegraph',
-    title: 'EU agrees digital euro rules: holding limits, fees and merchant acceptance',
-    body: 'The Council of the EU and the European Parliament reached a provisional agreement on 10 December on the legal framework for the digital euro. The ECB will set holding limits within a ceiling set by the Council, and businesses will have 18 months from launch to start accepting it in person; the deal still needs formal approval from both institutions.',
-    href: 'euDigitalEuroDeal',
-    lane: 'Landscape',
+    id: 'citi-stablecoin-deposits-base',
+    date: '2026-12-12',
+    source: 'OnchainBeat',
+    title: 'Citi has launched stablecoin deposits on Base, says Base head Jesse Pollak',
+    body: 'Base head Jesse Pollak said on X on 12 December that Citi has launched stablecoin deposits on Base, Coinbase\'s Ethereum layer-2 network. Pollak\'s post is so far the only source for the launch itself: neither Citi nor Coinbase has published a launch notice, and the setup builds on the September partnership in which Citi\'s Virtual Account Wallet powers Coinbase Virtual Accounts.',
+    href: 'citiBaseDeposits',
+    lane: 'Market',
   },
   {
     id: 'sec-adviser-blockchain-records',
@@ -101,16 +83,25 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Moving money on-chain is making banks more important, not less',
     body: 'Fnality Group CEO Michelle Neal argues on-chain money makes banks more vital, not less: a September benchmark of 126 banks by WR Advisory found 31% already have digital asset capabilities live in production and 32% more have built but not yet launched them.',
     href: 'nealBanksOnchain',
-    lane: 'Landscape',
+    lane: 'Market',
   },
   {
-    id: 'nyse-clear-street-avalanche',
+    id: 'uk-stablecoins-emoney-exit',
     date: '2026-12-10',
-    source: 'CoinDesk',
-    title: 'NYSE picks Clear Street to clear tokenised stock trades on Avalanche',
-    body: 'Clear Street will serve as clearing broker for NYSE Digital ATS, the NYSE-affiliated tokenised equities venue operated by Archipelago Trading Services, pending regulatory approval. Its settlement ledger, built on Avalanche technology, will move tokenised shares and stablecoins between buyers and sellers in a single atomic delivery-versus-payment transaction, supporting round-the-clock trading.',
-    href: 'nyseClearStreetAvalanche',
-    lane: 'Landscape',
+    source: 'Trade Finance Global',
+    title: 'UK stablecoins leave e-money rules from 10 December',
+    body: 'From 10 December, stablecoins in the UK are no longer treated as e-money under the Electronic Money Regulations 2011 and will instead fall under the FCA\'s cryptoasset framework. The full UK cryptoasset regime, including stablecoin issuance rules, starts on 25 October 2027, and backing assets are carved out of fund rules where holders receive no yield and can redeem at par.',
+    href: 'ukStablecoinsEmoneyExit',
+    lane: 'Market',
+  },
+  {
+    id: 'eu-digital-euro-deal',
+    date: '2026-12-10',
+    source: 'Cointelegraph',
+    title: 'EU agrees digital euro rules: holding limits, fees and merchant acceptance',
+    body: 'The Council of the EU and the European Parliament reached a provisional agreement on 10 December on the legal framework for the digital euro. The ECB will set holding limits within a ceiling set by the Council, and businesses will have 18 months from launch to start accepting it in person; the deal still needs formal approval from both institutions.',
+    href: 'euDigitalEuroDeal',
+    lane: 'Market',
   },
   {
     id: 'nasdaq-latitude-ats',
@@ -119,7 +110,16 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Nasdaq plans Latitude venue for tokenised stocks in Q2 2027',
     body: 'Nasdaq plans to launch Latitude ATS, a venue for issuer-sponsored tokenised US stocks, in the second quarter of 2027, pending regulatory approval. BNY and Payward, the parent of Kraken, are expected to be the initial settlement counterparties after completing a proof of concept on the Canton Network that simulated cash movements, on-chain asset transfers and reconciliation.',
     href: 'nasdaqLatitudeAts',
-    lane: 'Landscape',
+    lane: 'Market',
+  },
+  {
+    id: 'amina-tokenised-mmfs',
+    date: '2026-12-10',
+    source: 'AMINA Bank',
+    title: 'AMINA Bank opens tokenised money market funds from BlackRock, Franklin Templeton, UBS and WisdomTree',
+    body: 'AMINA Bank, a FINMA-regulated Swiss bank, opened a tokenised securities platform to eligible clients, starting with tokenised money market funds from BlackRock, Franklin Templeton, UBS and WisdomTree. Clients can hold the fund tokens beside digital assets, pledge them to borrow, or move them to whitelisted wallets as collateral.',
+    href: 'aminaMmfs',
+    lane: 'Market',
   },
   {
     id: 'trusted-node',
@@ -137,7 +137,7 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'UK Finance sets out roadmap to accelerate digital market adoption',
     body: 'UK Finance × Oliver Wyman, 8 September 2026. The report names the Great British Tokenised Deposit as UK innovation — the live pilot Quant is already in.',
     href: 'ukfDigitalMarketsPress',
-    lane: 'Landscape',
+    lane: 'Market',
   },
   {
     id: 'hmt-digit',
@@ -146,7 +146,7 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Economic Secretary to the Treasury speech at UK Finance',
     body: 'HMT speech at the report launch, 8 September 2026. DIGIT gilt in Q1 2027, wholesale digital markets. Landscape around the same week as the UK Finance note.',
     href: 'hmtUkfSpeech',
-    lane: 'Landscape',
+    lane: 'Market',
   },
   {
     id: 'ukf-report',
@@ -155,7 +155,7 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Building Digital Markets of the Future',
     body: 'Report dated 7 September 2026, published 8 September. Securities tokenisation roadmap. GBTD is cited as evidence the UK can lead while preserving stability.',
     href: 'ukfDigitalMarkets',
-    lane: 'Landscape',
+    lane: 'Market',
   },
   {
     id: 'sibos-miami-note',

@@ -3,7 +3,7 @@
     "id": "not-cbdc",
     "category": "CBDC",
     "q": "Did you know tokenised sterling deposits are not a digital pound?",
-    "a": "A CBDC is a liability of the central bank. GBTD tokens are liabilities of Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander. Quant was selected to provide the programmable-money infrastructure — Overledger and PayScript — not to issue the money. The future-of-money move is making commercial-bank money programmable without pretending it is central-bank money.",
+    "a": "A CBDC is a liability of the central bank. GBTD tokens are liabilities of Barclays, HSBC, Lloyds, Monzo, NatWest, Nationwide and Santander. Quant was selected to provide the programmable-money infrastructure — Overledger and PayScript — not to issue the money. The future-of-money move is making commercial-bank money programmable without pretending it is central-bank money.",
     "cta": "",
     "to": "/cbdc"
   },
@@ -366,5 +366,37 @@
     "a": "At the UK Finance Digital Innovation Summit (30 June 2026), Quant’s write-up describes a parent account minting tokenised deposits into a subsidiary when the balance falls below a threshold — milliseconds, no phone call. Quant’s demo of programmable M1, not a Bank of England product.",
     "cta": "",
     "to": "/cbdc#treasury"
+  },
+  {
+    "id": "digital-euro-rules",
+    "category": "CBDC",
+    "q": "Did you know the digital euro now has agreed rules on holding limits?",
+    "a": "On 10 December 2026 the EU Council and Parliament agreed the rules for a digital euro: holding limits, fees and merchant acceptance. It would be a retail CBDC, a direct liability of the European Central Bank, not a commercial-bank deposit. A pilot is planned for the second half of 2027. The digital euro and GBTD answer the same question from opposite sides: one is central-bank money for the public, the other is commercial-bank money made programmable.",
+    "cta": "",
+    "to": "/cbdc"
+  },
+  {
+    "id": "seoul-deposit-tokens",
+    "category": "CBDC",
+    "q": "Did you know Seoul will settle gift-certificate payments in deposit tokens?",
+    "a": "From June 2027 the Bank of Korea will pilot settling gift-certificate payments in deposit tokens in Seoul. Gift certificates are local money people already use; settling them in deposit tokens shows tokenised deposits moving from wholesale pilots into everyday payments. The tokens are still bank liabilities — the form changes, the promise does not.",
+    "cta": "",
+    "to": "/cbdc"
+  },
+  {
+    "id": "uk-stablecoins-emoney",
+    "category": "CBDC",
+    "q": "Did you know UK stablecoins are no longer covered by e-money rules?",
+    "a": "From 10 December 2026 stablecoins leave e-money regulation in the UK. They move under the new cryptoasset and stablecoin regime instead. A stablecoin is a private liability, not a bank deposit and not a CBDC — three different promises, and the rulebook now says so.",
+    "cta": "",
+    "to": "/cbdc"
+  },
+  {
+    "id": "wholesale-retail-cbdc",
+    "category": "CBDC",
+    "q": "Did you know a wholesale CBDC and a retail CBDC are different objects?",
+    "a": "A wholesale CBDC is for banks settling between themselves — the Bank of England's Synchronisation Lab works on that side, in simulation on RTGS. A retail CBDC is for the public — a digital pound, which the Bank of England and HM Treasury have not decided to issue; it is still in the design phase, and any launch would need primary legislation first. GBTD is neither: it is commercial-bank money, made programmable.",
+    "cta": "",
+    "to": "/cbdc"
   }
 ]

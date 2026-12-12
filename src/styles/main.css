@@ -919,13 +919,31 @@ main {
   padding: 0;
 }
 
-.layers li,
-.acid li {
+.layers li {
   display: grid;
   grid-template-columns: 2.4rem 1fr;
   gap: 0.8rem;
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
+}
+
+/* The ACID list's first column holds a whole word (Atomicity, Consistency,
+ * Isolation, Durability), not a two-character number, so it needs a wide
+ * column. The old shared 2.4rem column let the word overflow and cover
+ * the text beside it. On narrow screens the word stacks above the text. */
+.acid li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.8rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 560px) {
+  .acid li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }
 
 .n {
@@ -1168,6 +1186,14 @@ main {
 
 .toolbar input {
   flex: 1;
+}
+
+/* The Search button must never shrink below its own label. A flex item
+ * with overflow: hidden has an automatic minimum size of zero, so the
+ * toolbar used to squeeze the pill until "Search" read "Searc". */
+.toolbar .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .gallery {
@@ -1742,7 +1768,9 @@ main {
   border-radius: 0 0 20px 20px;
 }
 
-.stack-rungs li[data-rung='gate'] {
+/* A stack rung is highlighted only while it is open — the highlight
+ * follows the click, never a rung by name. */
+.stack-rungs li:has(> details[open]) {
   background: var(--accent);
   color: #fff;
   border-color: var(--accent);
@@ -1758,7 +1786,7 @@ main {
   color: var(--muted);
 }
 
-.stack-rungs li[data-rung='gate'] span {
+.stack-rungs li:has(> details[open]) span {
   color: rgba(255, 255, 255, 0.82);
 }
 

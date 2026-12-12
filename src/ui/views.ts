@@ -50,7 +50,7 @@ export function pageHero(k: string, title: string, lede: string, mute = '', bed?
     ${kicker(k)}
     <div class="hero-split">
       <h1 class="display">${displayTitle(title, mute)}</h1>
-      <p class="lede">${esc(lede)}</p>
+      ${lede ? `<p class="lede">${esc(lede)}</p>` : ''}
     </div>
   </header>`;
 }
@@ -358,7 +358,7 @@ function stackVisual(): string {
     <ol class="stack-rungs">${rungs
       .map(
         ([id, title, short, full]) =>
-          `<li><details class="stack-rung" data-rung="${esc(id)}"${id === 'gate' ? ' open' : ''}>
+          `<li><details class="stack-rung" data-rung="${esc(id)}">
             <summary><strong>${esc(title)}</strong><span>${esc(short)}</span></summary>
             <div class="stack-more"><p>${esc(full)}</p></div>
           </details></li>`,
@@ -400,6 +400,8 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'citi-stablecoin-deposits-base',
+  'amina-tokenised-mmfs',
   'uk-stablecoins-emoney-exit',
   'seoul-deposit-token-pilot',
   'eu-digital-euro-deal',
@@ -488,8 +490,23 @@ export function sparklineSvg(values: number[]): string {
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" role="img" aria-label="Seven-day CoinGecko sparkline"><polygon fill="${fill}" points="${pts} ${w},${h} 0,${h}"/><polyline fill="none" stroke="${stroke}" stroke-width="3" points="${pts}"/></svg>`;
 }
 
-function dykBlock(): string {
-  const items = didYouKnow.slice(0, 4);
+/** Did-you-know: every page shows its own questions, never the same four
+ * everywhere. Pass the page's category to draw from it; otherwise the block
+ * rotates through the full list from a hash of the page key, so two pages
+ * never open on the same set. */
+function dykBlock(key = 'general', count = 4): string {
+  const pool = didYouKnow.filter((d) => d.category === key);
+  const source = pool.length >= count ? pool : didYouKnow;
+  let start = 0;
+  if (pool.length < count) {
+    let h = 0;
+    for (const ch of key) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    start = h % source.length;
+  }
+  const items = Array.from(
+    { length: Math.min(count, source.length) },
+    (_, i) => source[(start + i) % source.length],
+  );
   const list = items
     .map(
       (d) => `<li class="dyk-card">
@@ -735,7 +752,7 @@ export function renderHome(): string {
     <section class="triptych hex">
       <article class="panel"><span class="panel-n">01</span>${kicker('Thesis')}<h2 class="display">A gateway OS</h2><p>Multi-DLT and multi-legacy connectivity without forcing a new settlement chain. Tasca called it a risky necessity. Verdian built a company on that sentence.</p><a class="text-link" href="/vision">Vision →</a></article>
       <article class="panel"><span class="panel-n">02</span>${kicker('SATP')}<h2 class="display">How assets move between networks</h2><p>Secure Asset Transfer Protocol is IETF work Quant helps write. Stage three is burn-and-mint under two-phase commit — the asset in one place when the transfer ends.</p><a class="text-link" href="/standards">Standards →</a></article>
-      <article class="panel"><span class="panel-n">03</span>${kicker('GBTD')}<h2 class="display">Live sterling, programmed</h2><p>UK Finance selected Quant as technology partner for tokenised deposits with six banks. The banks owe the holder. Overledger runs the rails.</p><a class="text-link" href="/cbdc">The distinction →</a></article>
+      <article class="panel"><span class="panel-n">03</span>${kicker('GBTD')}<h2 class="display">Live sterling, programmed</h2><p>UK Finance selected Quant as technology partner for tokenised deposits with seven banks. The banks owe the holder. Overledger runs the rails.</p><a class="text-link" href="/cbdc">The distinction →</a></article>
       <article class="panel"><span class="panel-n">04</span>${kicker('Tokenomics')}<h2 class="display">Why QNT exists</h2><p>An ERC-20, burned down in 2018. Overledger licences settle in it. Live price and circulating come from CoinGecko. Utility token, not equity.</p><a class="text-link" href="/markets#tokenomics">Markets →</a></article>
       <article class="panel"><span class="panel-n">05</span>${kicker('Stack')}<h2 class="display">Overledger, Fusion, PayScript</h2><p>Gateway OS, multi-ledger rollup, programming layer. Oracle and Murex sit on top of that sentence, not beside a new chain.</p><a class="text-link" href="/technology">The stack →</a></article>
       <article class="panel"><span class="panel-n">06</span>${kicker('Programmes')}<h2 class="display">The rooms Quant is already in</h2><p>LACChain in 2021. Rosalind in 2023. GBTD in 2025. Dentsu Soken, Murex, the Bank of England lab in 2026. A chronology of rooms, each one named.</p><a class="text-link" href="/programmes">Programmes →</a></article>
@@ -747,10 +764,10 @@ export function renderHome(): string {
         <h2 class="display">Three families. Nine grants. <span class="display-mute">The plumbing, named.</span></h2>
         <a class="text-link" href="/patents">Patents →</a>
       </div>
-      <p class="lede-sm">The ordering patent (US11842335B2, EP3493141B1, JP7273053B2 and three more grants), the multi-ledger execution patent (US12695634B2), and the API-server family — what each covers, what it is useful for, and the less-recognised ones.</p>
+      <p class="lede-sm">The ordering patent (US11842335B2, EP3493141B1, JP7273053B2 and three more grants), the multi-ledger execution patent (US12695634B2), and the API-server family — what each covers and what it is useful for.</p>
     </section>
 
-  ${dykBlock()}
+  ${dykBlock('home')}
 
   <section class="support-strip" id="donate">
     <p class="donate-line"><strong>Donate to QNT Desk</strong> — donations are optional and keep the research going. <a class="text-link" href="/donate">See the addresses →</a></p>
@@ -768,7 +785,7 @@ export function renderChapterPage(
 ): string {
   const body = chaptersFor(page).map(chapterCard).join('');
   const bed: VisualId = page === 'vision' ? 'future' : page === 'technology' ? 'gateway' : page === 'cbdc' ? 'sterling' : 'london';
-  return `${pageHero(k, title, lede, mute, bed)}${quoteRail(page)}${extra}<div class="chapter-stack">${body}</div>${dykBlock()}`;
+  return `${pageHero(k, title, lede, mute, bed)}${quoteRail(page)}${extra}<div class="chapter-stack">${body}</div>${dykBlock(page)}`;
 }
 
 function verdianRail(): string {
@@ -915,7 +932,7 @@ export function renderVision(): string {
     'The Internet of Value is a connectivity problem. Overledger sits above ledgers and core systems the way TCP/IP sat above physical networks — a gateway operating system. The history is in the 2018 whitepaper. The present is live sterling deposits. The future is being written in the standards rooms and the banks.',
     'the gateway OS.',
     'future',
-  )}${quoteRail('vision')}${extra}${verdianRail()}<div class="chapter-stack">${rest.map((c) => chapterCard(c)).join('')}</div>${dykBlock()}`;
+  )}${quoteRail('vision')}${extra}${verdianRail()}<div class="chapter-stack">${rest.map((c) => chapterCard(c)).join('')}</div>${dykBlock('Vision')}`;
 }
 
 export function renderTechnology(): string {
@@ -979,7 +996,7 @@ export function renderProgrammes(): string {
     <div class="chapter-stack" id="prog-grid">${extra}${indexCard}${chapterList}</div>
     ${renderThisMonth()}
     ${renderCalendar()}
-    ${dykBlock()}`;
+    ${dykBlock('Programmes')}`;
 }
 
 export function renderCbdc(): string {
@@ -997,7 +1014,7 @@ export function renderCbdc(): string {
     <li data-kind="stable"><span class="n">03</span><div><h3>Stablecoin / crypto</h3><p><b>Who owes it.</b> Usually a private issuer or protocol.</p><p><b>Example.</b> x402 agent payments can use tokens; Quant’s thesis is to settle them in bank money.</p><p><b>On QNT Desk.</b> Layer 3 in Verdian’s architecture. Do not read a map pin as a coin listing.</p></div></li>
   </ol>
   <div class="chapter-stack">${chaptersFor('cbdc').map(chapterCard).join('')}</div>
-  ${dykBlock()}`;
+  ${dykBlock('CBDC', 6)}`;
 }
 
 export function renderStandards(): string {
@@ -1055,7 +1072,7 @@ export function renderStandards(): string {
     <p><a class="text-link" href="/research">Read the documents in the library →</a></p>
   </section>
   <div class="chapter-stack">${chaptersFor('standards').map(chapterCard).join('')}</div>
-  ${dykBlock()}`;
+  ${dykBlock('Standards')}`;
 }
 
 // Patents page: nine verified grants, each explained in depth below
@@ -1255,7 +1272,7 @@ export function renderPatents(): string {
     <div class="paper-grid">${patentPapers}</div>
     <p><a class="text-link" href="/research">Library, Patents filter →</a> <a class="text-link" href="/standards#patents">The patents chapter on Standards →</a></p>
   </section>
-  ${dykBlock()}`;
+  ${dykBlock('Technology')}`;
 }
 
 export function renderPeople(): string {
@@ -1271,7 +1288,7 @@ export function renderPeople(): string {
     'The names who actually worked',
     'Official portraits where Quant published them. Each face opens that person’s story — Quant’s people page, or their own site. Initials only when no official picture exists. Quotations sit under the person who said them.',
     'on Overledger.',
-  )}${peopleRail()}${quoteRail('people')}${blocks}${dykBlock()}`;
+  )}${peopleRail()}${quoteRail('people')}${blocks}${dykBlock('People')}`;
 }
 
 function peopleRail(): string {
@@ -1358,7 +1375,7 @@ export function renderResearch(filter = '', region: PaperRegion | 'ALL' = 'ALL',
     ${kicker('Start here')}
     <div class="paper-grid">${featuredPapers().map(paperCard).join('')}</div>
   </section>
-  ${dykBlock()}`;
+  ${dykBlock('Research')}`;
 }
 
 /** Grid cards for a search + region + sort state. Used by renderResearch and by the live filter in app.ts. */
@@ -1554,7 +1571,7 @@ export function renderNews(): string {
   return `${pageHero(
     'Wire',
     'Quant, as the story',
-    'Sourced filings and this month’s record — each card opens the source. No live river, no invented headlines.',
+    '',
     'unfolds.',
   )}
   ${sourcedNews()}
@@ -1609,7 +1626,7 @@ function renderThisMonth(compact = false): string {
   return `<section class="calendar month-rail">
     ${kicker('The record')}
     <h2 class="display">Latest <span class="display-mute">on Quant</span></h2>
-    <p>December 2026: USDC becomes margin at ICE, DTCC and Broadridge put proxy voting onchain, Clearstream and Euroclear plan a joint network, Lloyds opens a tokenised-deposit wallet, and the FCA and Bank of England publish their tokenisation roadmap. September’s filings stay on the record below.</p>
+    <p>December 2026: Citi puts stablecoin deposits on Base, AMINA Bank opens tokenised money market funds from four of the world’s biggest managers, the EU agrees digital euro rules, UK stablecoins leave e-money regulation, and USDC becomes margin at ICE on 21 December. September’s filings stay on the record below.</p>
     <ul class="month-cards">${items}</ul>
   </section>`;
 }
@@ -1621,7 +1638,6 @@ function renderVoices(): string {
   return `<section class="voices">
     ${kicker('Voices')}
     <h2 class="display">Hear it from the people <span class="display-mute">building it</span></h2>
-    <p class="lede">The accounts Quant points to: the company, Overledger developers, and founder Gilbert Verdian. Each card opens the original profile.</p>
     <div class="voice-grid">${voices}</div>
   </section>`;
 }

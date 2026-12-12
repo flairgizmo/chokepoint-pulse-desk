@@ -10,12 +10,12 @@
  *     --title "NYSE owner ICE turns to Circle's USDC for futures collateral" \
  *     --body "One or two plain sentences, verified against the article." \
  *     --url https://www.coindesk.com/... --href-key iceUsdcCoindesk \
- *     --lane Landscape
+ *     --lane Market
  *
  * What it does:
  *  1. Adds the URL to src/data/sources.json under --href-key (skips if present).
- *  2. Prepends the item to THIS_MONTH in src/data/timeline.ts (newest first).
- *     Refuses duplicates by id.
+ *  2. Inserts the item into THIS_MONTH in src/data/timeline.ts in date order
+ *     (newest first). Refuses duplicates by id.
  *  3. Fetches the article, extracts og:image / twitter:image, downloads it to
  *     public/visuals/news/<id>.jpg (max 720px wide) and adds <id> to the
  *     NEWS_THUMBS set in src/ui/views.ts so the card uses the real image.
@@ -50,7 +50,7 @@ const lane = arg('lane');
 
 if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`bad id: ${id}`);
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new Error(`bad date (need YYYY-MM-DD): ${date}`);
-if (!['Official', 'Landscape', 'Event'].includes(lane)) throw new Error(`bad lane: ${lane}`);
+if (!['Official', 'Market', 'Event'].includes(lane)) throw new Error(`bad lane: ${lane}`);
 if (!/^https?:\/\//.test(url)) throw new Error(`bad url: ${url}`);
 
 // 1. sources.json
@@ -62,7 +62,9 @@ if (sources[hrefKey] && sources[hrefKey] !== url) {
 sources[hrefKey] = url;
 writeFileSync(sourcesPath, `${JSON.stringify(sources, null, 2)}\n`);
 
-// 2. timeline.ts — prepend to THIS_MONTH
+// 2. timeline.ts — insert into THIS_MONTH in date order (newest first).
+// The list is kept sorted by date, so a new item goes before the first
+// existing item older than it (same-date items keep their order).
 const timelinePath = join(ROOT, 'src/data/timeline.ts');
 let timeline = readFileSync(timelinePath, 'utf8');
 if (timeline.includes(`id: '${id}'`)) throw new Error(`duplicate id in timeline: ${id}`);
@@ -80,7 +82,23 @@ const item = `  {
 const anchor = 'export const THIS_MONTH: MonthNote[] = [\n';
 const at = timeline.indexOf(anchor);
 if (at === -1) throw new Error('THIS_MONTH anchor not found in timeline.ts');
-timeline = timeline.slice(0, at + anchor.length) + item + timeline.slice(at + anchor.length);
+const bodyStart = at + anchor.length;
+const dateRe = /date: '(\d{4}-\d{2}-\d{2})'/g;
+let dm;
+let insertAt = -1;
+while ((dm = dateRe.exec(timeline)) !== null) {
+  if (dm.index < bodyStart) continue;
+  if (dm[1] < date) {
+    insertAt = timeline.lastIndexOf('  {', dm.index);
+    break;
+  }
+}
+if (insertAt === -1) {
+  const close = timeline.indexOf('\n];', bodyStart);
+  if (close === -1) throw new Error('THIS_MONTH closing bracket not found');
+  insertAt = close + 1;
+}
+timeline = timeline.slice(0, insertAt) + item + timeline.slice(insertAt);
 writeFileSync(timelinePath, timeline);
 
 // 3. Thumbnail from the actual article
