@@ -406,8 +406,44 @@ a.btn.cta-nav {
   font-family: var(--mono);
   font-size: 0.7rem;
   color: var(--muted);
-  overflow-x: auto;
+  overflow: hidden;
   white-space: nowrap;
+}
+
+/* The market print loops continuously: two identical tracks scroll left
+   and the animation restarts seamlessly at -50%. Paused for readers who
+   prefer reduced motion. */
+.market-ticker {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+}
+
+.market-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  animation: market-scroll 36s linear infinite;
+}
+
+.market-track .chip {
+  flex-shrink: 0;
+}
+
+@keyframes market-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .market-track {
+    animation: none;
+  }
 }
 
 .market-bar a {
@@ -803,6 +839,19 @@ main {
   margin: 0 auto 2rem;
   display: grid;
   gap: 1rem;
+}
+
+/* Long unbreakable strings (the QNT contract address) must wrap on small
+   screens instead of forcing their grid container wider than the viewport. */
+.letter > *,
+.tape > * {
+  min-width: 0;
+}
+
+.term,
+.tape-head,
+.tape-head a {
+  overflow-wrap: anywhere;
 }
 
 .paper-grid {
@@ -3091,7 +3140,12 @@ a.film-card:focus-visible,
 /* ---- Markets page: tape as a card, explainer and token-board lift ---- */
 .hero-jump { width: min(var(--max), calc(100% - 2.5rem)); margin-inline: auto; margin-bottom: 1.5rem; }
 .tape { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--card-pad); box-shadow: var(--shadow); }
-.tape .stats > div { background: var(--elevated); border: 1px solid var(--line); border-left: none; border-radius: 16px; padding: 0.9rem 1rem; }
+.tape .stats > div { background: var(--elevated); border: 1px solid var(--line); border-left: none; border-radius: 16px; padding: 0.9rem 1rem; min-width: 0; }
+.tape .stats .stat { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .tape .stats .stat { font-size: 1.55rem; }
+  .tape .stats { grid-template-columns: 1fr 1fr; }
+}
 .read-tape .float-grid li, .non .float-grid li { display: flex; flex-direction: column; gap: 0.35rem; }
 .read-tape .float-grid li strong, .non .float-grid li strong { font-size: 1.05rem; }
 .non .quote-card { margin: 1.25rem 0; }

@@ -142,34 +142,6 @@ function qntDeskFilms(): string {
       meta: 'Video 7 · 10:04 · USDC accepted as margin at ICE Futures U.S.',
       thumb: '/visuals/yt-video7.jpg',
     },
-    {
-      title: 'The UK Just Put Dates on Tokenisation',
-      href: 'https://www.youtube.com/shorts/oANgK3INWYI',
-      meta: 'Short · 0:58 · From Video 1',
-      thumb: '/visuals/yt-short-1a.jpg',
-      vertical: true,
-    },
-    {
-      title: 'Settlement in Central Bank Money — Synchronisation 2028',
-      href: 'https://www.youtube.com/shorts/T_9P3MMIO_U',
-      meta: 'Short · 0:41 · From Video 1',
-      thumb: '/visuals/yt-short-1b.jpg',
-      vertical: true,
-    },
-    {
-      title: 'Lloyds Just Put Tokenised Deposits in a Wallet',
-      href: 'https://www.youtube.com/shorts/vbm1UrDYudg',
-      meta: 'Short · 0:57 · From Video 2',
-      thumb: '/visuals/yt-short-2a.jpg',
-      vertical: true,
-    },
-    {
-      title: 'Lloyds’ Track Record: Tokenised Gilt, Then a $750,000 Visa Pilot',
-      href: 'https://www.youtube.com/shorts/FESo35NWbD8',
-      meta: 'Short · 0:33 · From Video 2',
-      thumb: '/visuals/yt-short-2b.jpg',
-      vertical: true,
-    },
   ];
   return `<section class="film-rail">
     ${kicker('QNT Desk on YouTube')}
@@ -1046,6 +1018,28 @@ export function renderStandards(): string {
       <li><strong>Durability</strong> Once committed, a gateway crash does not undo it.</li>
     </ul>
   </section>
+  <section class="chapter standards-rooms">
+    ${kicker('Who writes the standards')}
+    <h2>Four rooms, four jobs.</h2>
+    <ul class="float-grid">
+      <li><span class="kicker">IETF</span><strong>The protocol</strong><span>SATP is written at the Internet Engineering Task Force, the body that standardised TCP/IP. The working group was chartered in 2023. Claire Facer of Quant co-chairs it, and Hargreaves and Chiriac are core authors alongside Hardjono of MIT, Belchior and Ramakrishna of IBM. A standard here is a document anyone can implement, not a product.</span></li>
+      <li><span class="kicker">ISO</span><strong>The framework</strong><span>ISO/TC 307 is the committee on blockchain and distributed ledger technologies. Verdian proposed it in 2015 and convenes WG7, the interoperability group that wrote ISO/TS 23516:2026. ISO 22739 is the vocabulary companion. The framework says what interoperability means, so twelve vendors cannot each mean something different by it.</span></li>
+      <li><span class="kicker">Linux Foundation</span><strong>The open source</strong><span>Hyperledger Cacti is the Foundation’s interoperability project, maintained in part by Belchior, and the x402 Foundation now hosts the machine-payment protocol Quant joined as a general member. Open source is where the reference code lives; the standard is where the words are agreed.</span></li>
+      <li><span class="kicker">BSI · UK</span><strong>The national mirror</strong><span>BSI DLT/1 is the UK mirror committee to the ISO work, and Verdian chairs it, per his public bio. National mirrors are how a global standard becomes a national position: the same people, the same documents, the UK’s vote. INATBA is the industry association alongside them.</span></li>
+    </ul>
+  </section>
+  <section class="chapter standards-lineage">
+    ${kicker('How SATP got here')}
+    <h2>From a 2020 draft to a 2026 framework.</h2>
+    <ol class="lineage">
+      <li><strong>2020</strong><span>ODAP, the Open Digital Asset Protocol, is published as an individual IETF draft by Hargreaves and Hardjono. Same gateway-to-gateway shape, earlier name.</span></li>
+      <li><strong>2021–2022</strong><span>Belchior’s ACM survey maps the field and the taxonomy paper defines the gateway cell. SATP use cases are written. The research says what the protocol has to do before the protocol is written.</span></li>
+      <li><strong>2023</strong><span>The IETF charters the SATP working group. The core draft, the architecture draft and the recovery draft begin. Verdian’s team is in the room, not above it.</span></li>
+      <li><strong>2023</strong><span>“Implementing Secure Bridges”, the ICBC paper with Verdian, Riley, Hardjono and Chiriac, publishes the learnings from building SATP. The bridge paper is the field report, not the standard.</span></li>
+      <li><strong>2026</strong><span>ISO/TS 23516:2026 publishes the DLT interoperability framework. The standard and the framework now exist side by side: one says how to move the asset, the other says what moving it means.</span></li>
+    </ol>
+    <p><a class="text-link" href="/research">Read the documents in the library →</a></p>
+  </section>
   <div class="chapter-stack">${chaptersFor('standards').map(chapterCard).join('')}</div>
   ${dykBlock()}`;
 }
@@ -1401,13 +1395,13 @@ export function renderRead(id: string): string {
     </article>`;
 }
 
-export function renderGlossary(filter = ''): string {
+export function renderGlossaryGroups(filter = ''): string {
   const q = filter.trim().toLowerCase();
   const terms = GLOSSARY.filter((t) =>
     q ? `${t.term} ${t.body}`.toLowerCase().includes(q) : true,
   );
   const letters = [...new Set(terms.map((t) => t.letter))].sort();
-  const groups = letters
+  return letters
     .map((L) => {
       const items = terms
         .filter((t) => t.letter === L)
@@ -1416,12 +1410,20 @@ export function renderGlossary(filter = ''): string {
       return `<section class="letter"><h3>${esc(L)}</h3>${items}</section>`;
     })
     .join('');
+}
+
+export function renderGlossary(filter = ''): string {
+  const q = filter.trim().toLowerCase();
+  const count = GLOSSARY.filter((t) =>
+    q ? `${t.term} ${t.body}`.toLowerCase().includes(q) : true,
+  ).length;
   return `${pageHero('Language', 'The language of', 'Overledger, GBTD, SATP, QuantNet, a tokenised deposit, a CBDC — different objects, one story. Search the terms.', 'programmable money.', 'history')}
     <div class="toolbar">
       <input type="search" id="gloss-search" placeholder="Search the terms" value="${esc(filter)}" />
-      <p class="mono subtle">${terms.length} terms</p>
+      <button type="button" class="btn" id="gloss-go">Search</button>
+      <p class="mono subtle" id="gloss-count">${count} terms</p>
     </div>
-    ${groups}`;
+    <div id="gloss-groups">${renderGlossaryGroups(filter)}</div>`;
 }
 
 export function renderMarkets(print?: MarketPrint): string {
@@ -1436,11 +1438,10 @@ export function renderMarkets(print?: MarketPrint): string {
   return `${pageHero(
     'QNT',
     'QNT — the token of',
-    'Overledger licences settle in QNT. That is why it trades. The tape below is the live print, and the cards explain what each number means — and what it does not.',
+    'Overledger licences settle in QNT. That is why it trades. The tape below is the live print. The rest of this page is the token itself — and its scarcity.',
     'a network of networks.',
   )}
   ${quoteRail('markets')}
-  <p class="hero-jump"><a class="text-link" href="#network-of-networks">What “a network of networks” means ↓</a></p>
   <section class="tape" data-mk data-proof="ticker">
     <div class="tape-head">${chip}<span class="mono subtle" data-mk-meta>Updated ${esc(p?.updated ?? '—')} · ${esc(p?.venue ?? '')}</span></div>
     <div class="stats">
@@ -1454,41 +1455,6 @@ export function renderMarkets(print?: MarketPrint): string {
     <p class="mono contract">Contract ${extLink(sources.qntEtherscan, QNT_CONTRACT)}</p>
     ${p?.error ? `<p class="note" data-mk-error>${esc(p.error)}</p>` : '<p class="note" data-mk-error hidden></p>'}
     <div data-mk-spark>${sparklineSvg(p?.sparkline ?? [])}</div>
-  </section>
-  <section class="chapter read-tape" id="read-the-tape">
-    ${kicker('How to read this page')}
-    <h2>What each number means.</h2>
-    <ul class="float-grid">
-      <li><span class="kicker">Price</span><strong>Last trade</strong><span>The last trade at the venue named in the tape header — the first of Coinbase, Kraken or Binance to answer, with CoinGecko as the fallback.</span></li>
-      <li><span class="kicker">Volume 24h</span><strong>Money moved</strong><span>All QNT traded across venues in the last day, in dollars. A busy day is not a verdict on the token.</span></li>
-      <li><span class="kicker">Market cap</span><strong>Price × circulating</strong><span>The price multiplied by the tokens in public hands. It moves with the price, so it is not a measure of Quant the company.</span></li>
-      <li><span class="kicker">24h high / low</span><strong>The day’s range</strong><span>The highest and lowest trades of the last day at the price venue. The wider the range, the rougher the day.</span></li>
-      <li><span class="kicker">Circulating</span><strong>In public hands</strong><span>The tokens out in the world, per CoinGecko’s live print. The rest is the gap to total supply, below.</span></li>
-      <li><span class="kicker">Total supply</span><strong>After the burn</strong><span>The outstanding figure after the 2018 burn. Quant’s post records 14,612,493.080826178; Bitstamp’s MiCA filing cites 14,881,364. Both sit on the record — see the Scarcity card.</span></li>
-    </ul>
-    <p>ATH and ATL are the highest and lowest prices CoinGecko has ever recorded for QNT. They are history, not a target: nothing on this page says the price returns to either.</p>
-  </section>
-  <section class="chapter non" id="network-of-networks">
-    ${kicker('The idea behind the price')}
-    <h2>A network of networks.</h2>
-    <p>The token only makes sense if the idea does. Before the internet, networks were walled gardens — CompuServe, AOL, each closed to the others. The internet connected the networks. Verdian’s claim is that money needs the same move: not one more ledger, but a way for ledgers to talk.</p>
-    <blockquote class="quote-card">
-      <p>“The Overledger Network is the Network of Networks which allows for enterprises to safely host their own gateways to access all blockchains while complying to security and regulatory requirements and having access to new markets through the hyper-connected network.”</p>
-      <footer><strong>Gilbert Verdian</strong> — FF News, October 2019</footer>
-    </blockquote>
-    <p>His history lesson, in the same interview: “It was only when close proprietary internet networks and walled gardens from the likes of Compuserve and AOL were opened, resulted in the internet of today which created the Google's and Amazons of the world. Society operates in open networks to communicate, transact and trade, this should be the same for blockchain.”</p>
-    <p>The engineering version is in the 2018 whitepaper: four layers — transaction, messaging, filtering and ordering, and application — so an application can be written once and use several ledgers, the way TCP/IP sits over physical networks. Verdian’s plainer image, from a March 2018 London seminar, is a travel adapter: it does not make electricity, it lets you plug in wherever you land. In a 2024 interview he puts the business case first: “The need for inter-operability is really business-driven. It's market access.”</p>
-    <h3>What it enables</h3>
-    <ul class="float-grid">
-      <li><span class="kicker">Write once</span><strong>Multi-chain apps</strong><span>One application, several ledgers — no rebuild for each chain.</span></li>
-      <li><span class="kicker">No lock-in</span><strong>Tokenisation</strong><span>A token created on one chain can move to another, without being trapped where it started.</span></li>
-      <li><span class="kicker">Public money</span><strong>CBDCs</strong><span>Central-bank money distributed through private-sector APIs, demonstrated in Project Rosalind.</span></li>
-      <li><span class="kicker">Bank money</span><strong>Tokenised deposits</strong><span>Programmable commercial-bank money — live in GBTD, being built for The Clearing House.</span></li>
-      <li><span class="kicker">Settlement</span><strong>Synchronised</strong><span>Atomic multi-party settlement, tested in the Bank of England Synchronisation Lab.</span></li>
-      <li><span class="kicker">Machines</span><strong>Machine payments</strong><span>AI agents paying in regulated bank money, through the x402 work and the agentic treasury demo with Capgemini.</span></li>
-    </ul>
-    <p>One distinction matters: TCP/IP is an open public standard. Overledger is commercial software — a gateway operating system run by Quant Network Ltd. The analogy is about the shape of the solution, not the ownership of it.</p>
-    <p><a class="text-link" href="/vision">Read the full essay →</a> <a class="text-link" href="/podcast">Hear it in Episode 28 of the podcast →</a></p>
   </section>
   <section class="chapter token-board">
     ${kicker('How much is out there')}

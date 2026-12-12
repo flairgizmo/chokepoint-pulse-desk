@@ -45,7 +45,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'russPeople',
     photo: '/people/russ.jpg',
-    bio: 'Joined Quant in 2024. Sales, marketing and product development. Previously CRO at Tradeteq — private debt and trade finance, not a DLT native.',
+    bio: 'Joined Quant in 2024. Sales, marketing and product development — the commercial side of a company whose customers are banks and central banks, not retail users. Previously CRO at Tradeteq — private debt and trade finance, not a DLT native. Her job is the other half of the gateway story: the technology connects ledgers, the commercial team connects institutions.',
   },
   {
     id: 'ashton',
@@ -55,7 +55,8 @@ export const PEOPLE: Person[] = [
     initials: 'PA',
     current: true,
     href: 'ashtonPeople',
-    bio: 'Joined Quant in 2022. People, employer brand and talent. Nearly thirty years in international HR.',
+    photo: '/people/ashton.png',
+    bio: 'Joined Quant in 2022. People, employer brand and talent. Nearly thirty years in international HR — the hire behind the hiring, building the team that has to ship bank-grade infrastructure: engineers who understand ledgers and cores, product people who can talk to a central bank, and sales people who can wait out a bank procurement cycle.',
   },
   {
     id: 'riley',
@@ -76,7 +77,8 @@ export const PEOPLE: Person[] = [
     initials: 'TS',
     current: true,
     href: 'sentelidisPeople',
-    bio: 'Leads Quant’s engineering organisation. Public about-us title; joined 2020. Not a whitepaper-era author. His official story lives on Quant’s people page.',
+    photo: '/people/sentelidis.png',
+    bio: 'Leads Quant’s engineering organisation — the team that ships Overledger, Fusion and the bank-facing gateway products. Public about-us title; joined 2020. Not a whitepaper-era author: his work is the product as it exists now, not the 2018 argument for it. His official story lives on Quant’s people page.',
   },
   {
     id: 'facer',
@@ -97,7 +99,8 @@ export const PEOPLE: Person[] = [
     initials: 'AC',
     current: true,
     href: 'chiriacPeople',
-    bio: 'Overledger architect since 2018. Named SATP core author. Public bio lists connectors including Hyperledger Fabric, Corda, Polkadot and the XRP Ledger. Quant credits him with RLN delivery and vendor work on Project Rosalind — a concluded experiment, not a standing Basel mandate.',
+    photo: '/people/chiriac.png',
+    bio: 'Overledger architect since 2018. Named SATP core author. His public bio lists the connectors Overledger speaks to — Hyperledger Fabric, Corda, Polkadot and the XRP Ledger — which is the gateway idea in one line: the value is in the connections, not the chain. Quant credits him with RLN delivery and vendor work on Project Rosalind — a concluded experiment, not a standing Basel mandate.',
   },
   {
     id: 'rawel',
@@ -107,7 +110,8 @@ export const PEOPLE: Person[] = [
     initials: 'KR',
     current: true,
     href: 'rawelPeople',
-    bio: 'Joined 2023 from Finastra, Santander UK, Accenture, Citi and Google. Leads Quant’s sales organisation.',
+    photo: '/people/rawel.png',
+    bio: 'Joined 2023 from Finastra, Santander UK, Accenture, Citi and Google. Leads Quant’s sales organisation — selling regulated infrastructure to banks and payment companies, where a sale is a multi-year relationship and a procurement process, not a checkout. Her background is the point: she has sold into the same institutions Quant needs to connect.',
   },
   {
     id: 'alves',
@@ -117,7 +121,8 @@ export const PEOPLE: Person[] = [
     initials: 'JA',
     current: true,
     href: 'alvesPeople',
-    bio: 'Listed on Quant’s about page as Lead Sales Engineer — the technical counterpart to the sales organisation.',
+    photo: '/people/alves.png',
+    bio: 'Listed on Quant’s about page as Lead Sales Engineer — the technical counterpart to the sales organisation. The sales engineer is the person who shows a bank’s own engineers how the gateway plugs into their core systems and ledgers, and answers the question a brochure cannot: what breaks, what it costs to run, and what changes for the team that has to operate it.',
   },
   {
     id: 'baugh',
@@ -127,7 +132,7 @@ export const PEOPLE: Person[] = [
     initials: 'RB',
     current: true,
     photo: '/people/baugh.png',
-    bio: 'Writes Quant’s public communications, including the Oracle Blockchain Platform Digital Assets partnership.',
+    bio: 'Writes Quant’s public communications, including the Oracle Blockchain Platform Digital Assets partnership. Communications at a company like Quant is translation work: the engineering is a gateway operating system and a two-phase commit, and the audience is a bank board, a regulator and a developer — three different languages for the same product.',
   },
   {
     id: 'lovesey',
@@ -190,7 +195,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'dietrichPeople',
     photo: '/people/dietrich.jpg',
-    bio: 'Joined the Quant board in April 2019 from Rockefeller Capital Management. US expansion and institutional adjacency — not an operating executive.',
+    bio: 'Joined the Quant board in April 2019 from Rockefeller Capital Management. US expansion and institutional adjacency — the board’s American connection, from a firm that manages money for families and institutions rather than building the plumbing itself. Not an operating executive.',
   },
   {
     id: 'smit',
@@ -201,7 +206,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'smitPeople',
     photo: '/people/smit.jpg',
-    bio: 'Vice Chairman of Comcast Corporation. Former President and CEO of Comcast Cable. Quant board director. Documented director — not an operating owner of the technology thesis.',
+    bio: 'Vice Chairman of Comcast Corporation. Former President and CEO of Comcast Cable — a man who ran infrastructure at national scale, which is the board’s other kind of experience: not payments, but operating a network millions of people depend on. Quant board director. Documented director — not an operating owner of the technology thesis.',
   },
   {
     id: 'yates',
@@ -212,7 +217,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'yatesPeople',
     photo: '/people/yates.jpg',
-    bio: 'Former CEO and Chairman of Vocalink. Joined the Quant board in October 2024. Payments-infrastructure lineage.',
+    bio: 'Former CEO and Chairman of Vocalink — the UK’s payments infrastructure, the same rails Verdian used to run as CISO. Joined the Quant board in October 2024. Payments-infrastructure lineage: the board member who has actually operated the system Quant’s gateway sits on top of.',
   },
 ];
 

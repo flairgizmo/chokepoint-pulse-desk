@@ -1,4 +1,5 @@
 import { QNT_CONTRACT } from '../data/catalog';
+import { GLOSSARY } from '../data/glossary';
 import { fetchMarkets, staleCache, type MarketPrint } from '../modules/markets';
 import { mountMiniPlayer, resumeMiniPlayerIfPlaying } from './miniplayer';
 import { wirePlayer } from './player';
@@ -10,6 +11,7 @@ import {
   renderCbdc,
   renderDonate,
   renderGlossary,
+  renderGlossaryGroups,
   renderHome,
   renderMarkets,
   renderEpisode,
@@ -260,11 +262,22 @@ export class QntDesk {
         </header>
         <div class="market-bar">
           <a href="/markets">Markets</a>
-          <span data-bar-print>${esc(price)} ${chg != null ? fmtPct(chg) : ''} 24h</span>
-          <span data-bar-vol>${esc(vol)}</span>
-          <span data-bar-cap>${esc(cap)}</span>
-          <span class="chip ${live ? 'live' : 'degraded'}" data-bar-status>${live ? 'Live' : esc(this.markets?.status ?? 'loading')}</span>
-          <span data-bar-venue>${esc(this.markets?.venue ? `${this.markets.venue} QNT-USD` : '')}</span>
+          <div class="market-ticker" aria-label="Live QNT market print">
+            <div class="market-track">
+              <span data-bar-print>${esc(price)} ${chg != null ? fmtPct(chg) : ''} 24h</span>
+              <span data-bar-vol>${esc(vol)}</span>
+              <span data-bar-cap>${esc(cap)}</span>
+              <span class="chip ${live ? 'live' : 'degraded'}" data-bar-status>${live ? 'Live' : esc(this.markets?.status ?? 'loading')}</span>
+              <span data-bar-venue>${esc(this.markets?.venue ? `${this.markets.venue} QNT-USD` : '')}</span>
+            </div>
+            <div class="market-track" aria-hidden="true">
+              <span data-bar-print>${esc(price)} ${chg != null ? fmtPct(chg) : ''} 24h</span>
+              <span data-bar-vol>${esc(vol)}</span>
+              <span data-bar-cap>${esc(cap)}</span>
+              <span class="chip ${live ? 'live' : 'degraded'}" data-bar-status>${live ? 'Live' : esc(this.markets?.status ?? 'loading')}</span>
+              <span data-bar-venue>${esc(this.markets?.venue ? `${this.markets.venue} QNT-USD` : '')}</span>
+            </div>
+          </div>
           <a href="/news" class="push">News →</a>
         </div>
         <main>${body}</main>
@@ -365,11 +378,26 @@ export class QntDesk {
       });
     }
     if (route.name === 'glossary') {
+      // Update only the groups and the count — re-rendering the whole
+      // <main> here destroyed the search input after the first keystroke
+      // (focus lost, typing went nowhere), which is why search felt broken.
       const input = this.root.querySelector<HTMLInputElement>('#gloss-search');
-      input?.addEventListener('input', () => {
-        const main = this.root.querySelector('main');
-        if (main) main.innerHTML = renderGlossary(input.value);
-        this.wire(route);
+      const apply = () => {
+        const q = input?.value ?? '';
+        const groups = this.root.querySelector('#gloss-groups');
+        if (groups) groups.innerHTML = renderGlossaryGroups(q);
+        const count = this.root.querySelector('#gloss-count');
+        if (count) {
+          const n = GLOSSARY.filter((t) =>
+            q.trim() ? `${t.term} ${t.body}`.toLowerCase().includes(q.trim().toLowerCase()) : true,
+          ).length;
+          count.textContent = `${n} terms`;
+        }
+      };
+      input?.addEventListener('input', apply);
+      this.root.querySelector('#gloss-go')?.addEventListener('click', () => {
+        apply();
+        input?.focus();
       });
     }
     if (route.name === 'technology') {
@@ -555,21 +583,26 @@ export class QntDesk {
       this.markets = m;
       const chip = this.root.querySelector('.qnt-chip strong');
       if (chip && m.priceUsd != null) chip.textContent = fmtMoney(m.priceUsd);
-      const bar = this.root.querySelector('[data-bar-print]');
-      if (bar && m.priceUsd != null) {
-        bar.textContent = `${fmtMoney(m.priceUsd)} ${m.change24h != null ? fmtPct(m.change24h) : ''} 24h`;
-      }
-      const volEl = this.root.querySelector('[data-bar-vol]');
-      if (volEl && m.volume24h != null) volEl.textContent = `Vol ${fmtCompact(m.volume24h)}`;
-      const capEl = this.root.querySelector('[data-bar-cap]');
-      if (capEl && m.marketCap != null) capEl.textContent = `Mcap ${fmtCompact(m.marketCap)}`;
-      const statusEl = this.root.querySelector('[data-bar-status]');
-      if (statusEl) {
-        statusEl.textContent = m.status === 'live' ? 'Live' : m.status;
-        statusEl.className = `chip ${m.status.toLowerCase()}`;
-      }
-      const venueEl = this.root.querySelector('[data-bar-venue]');
-      if (venueEl) venueEl.textContent = m.venue ? `${m.venue} QNT-USD` : '';
+      // The market bar loops: every data-bar field appears twice (two
+      // identical tracks), so update all copies, not just the first.
+      this.root.querySelectorAll('[data-bar-print]').forEach((el) => {
+        if (m.priceUsd != null) {
+          el.textContent = `${fmtMoney(m.priceUsd)} ${m.change24h != null ? fmtPct(m.change24h) : ''} 24h`;
+        }
+      });
+      this.root.querySelectorAll('[data-bar-vol]').forEach((el) => {
+        if (m.volume24h != null) el.textContent = `Vol ${fmtCompact(m.volume24h)}`;
+      });
+      this.root.querySelectorAll('[data-bar-cap]').forEach((el) => {
+        if (m.marketCap != null) el.textContent = `Mcap ${fmtCompact(m.marketCap)}`;
+      });
+      this.root.querySelectorAll('[data-bar-status]').forEach((el) => {
+        el.textContent = m.status === 'live' ? 'Live' : m.status;
+        el.className = `chip ${m.status.toLowerCase()}`;
+      });
+      this.root.querySelectorAll('[data-bar-venue]').forEach((el) => {
+        el.textContent = m.venue ? `${m.venue} QNT-USD` : '';
+      });
       const route = this.parse();
       if (route.name === 'markets') this.hydrateMarkets();
       if (route.name === 'home') this.hydrateHomeLive();

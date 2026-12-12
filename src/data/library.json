@@ -9,7 +9,7 @@
     "authors": [
       "Gaetano Mondelli"
     ],
-    "lede": "Master’s thesis in Computer Engineering (rel. Elio Piccolo), placed at UCL’s Centre for Blockchain Technologies — the same centre Tasca directed. Full text is secretated on PoliTo WebThesis; bibliographic record only.",
+    "lede": "Gaetano Mondelli wrote this 88-page master's thesis at UCL's Centre for Blockchain Technologies in 2017, supervised by Elio Piccolo at Politecnico di Torino. It weighs the strengths and opportunities of blockchain and looks at its financial, legal and technical consequences. It compares building a blockchain with the frameworks that already existed, and it dwells on three limits: extensibility, intercommunication between chains, and scale. The full text is secreted, so only the record and abstract survive, and the thesis predates the Overledger whitepaper that Mondelli co-authored the following year.",
     "regions": [
       "EU",
       "UK"
@@ -28,7 +28,7 @@
       "Colin Paterson",
       "Gaetano Mondelli"
     ],
-    "lede": "The original gateway-OS argument: applications should not be trapped on a single ledger. Historical document, not a product spec.",
+    "lede": "The whitepaper argues that distributed applications are trapped on single ledgers, and that this lock-in slows adoption, limits scale and raises risk. It proposes Overledger as a technology to design, deploy and run applications across many ledgers at once. The authors frame this as a return to the internet's original idea of a decentralised network of networks, with uses across finance, health and supply chains. This is the founding document of Quant's approach, and the library holds it as a historical record rather than a guide to the product as it exists today.",
     "regions": [
       "UK"
     ]
@@ -41,7 +41,7 @@
     "kind": "primary",
     "hrefKey": "treasuryPdf",
     "authors": [],
-    "lede": "Treasury and network-design note from the whitepaper era. Not evidence of a live token economy.",
+    "lede": "This is a treasury and network-design note from the whitepaper era, listed in the library as a Quant primary source. It records early thinking about how the Overledger network's treasury was designed. It is not evidence of a live token economy, so read it as a design document from 2018 rather than a description of how the network runs today.",
     "regions": [
       "UK"
     ]
@@ -59,7 +59,7 @@
       "Loriana Pelizzon",
       "Nicolas Perony"
     ],
-    "lede": "What happens when money leaves the branch. Pre-Overledger academic context.",
+    "lede": "This edited volume asks what banking and money look like when technology moves them outside the branch. Its chapters cover lending and borrowing without banks, new forms of money, crowdfunding, banking the unbanked, and self-organised companies run by programmed rules. It also warns that new risks and threats come with these changes and could shake financial stability. The book predates Overledger and does not name Quant, but it is the academic ground Tasca was working on when the whitepaper took shape.",
     "regions": [
       "INTL"
     ]
@@ -74,7 +74,7 @@
     "authors": [
       "Paolo Tasca"
     ],
-    "lede": "Opinion essay: a value layer on the internet is coming; governance risk is the price of admission.",
+    "lede": "Tasca argues that an internet of value is coming, where value moves as freely as information does today. He says four long-term trends drive it: datafication, dematerialisation, platformisation, and a growing awareness of social and resource value. He also names four risks that must be managed: systemic risk, governance risk, privacy risk and social welfare risk. The essay does not name Quant, but its idea of value moving freely across networks is the same problem Overledger was built to address.",
     "regions": [
       "EU"
     ]
@@ -90,7 +90,7 @@
       "Paolo Tasca (ed.)",
       "Horst Treiblmaier (ed.)"
     ],
-    "lede": "How blockchain connects global businesses. The philosophical library behind ‘network of networks’.",
+    "lede": "This edited volume treats distributed ledger technology as the enabler of an internet of value, and it looks at the idea from many angles. Its chapters cover payments, real estate, insurance, decentralised finance, media, e-commerce, the circular economy, the internet of things and oracles. It closes with the governance and privacy risks that come with a value layer on the internet. The book does not name Quant, but it gathers the academic thinking behind the network-of-networks idea that Overledger puts into practice.",
     "regions": [
       "INTL"
     ]
@@ -105,7 +105,7 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "WEF-shaped categories compared on resilience, decentralisation and UX. Riley’s conclusion: API gateway, and Overledger as the instance Quant ships.",
+    "lede": "Riley takes the World Economic Forum's three categories for DLT interoperability and compares them on resilience, decentralisation and user experience. His conclusion is that the API gateway is the best approach for enterprise use. The note presents Quant's Overledger as the leading solution in that category. It is a Quant research publication, so the verdict is the company's own case rather than an independent test.",
     "regions": [
       "UK"
     ]
@@ -123,7 +123,7 @@
       "Sérgio Guerreiro",
       "Miguel Correia"
     ],
-    "lede": "The canonical literature review (284 papers + grey literature). Public connectors, blockchain engines, hybrid connectors. Context for SATP and Cacti, not a Quant SKU.",
+    "lede": "This survey gathered 262 papers and 70 grey-literature documents, and it analysed 80 of them in depth. It sorts interoperability work into three groups: cryptocurrency-directed approaches, blockchain engines and blockchain connectors. It also covers supporting technologies, standards, use cases and open challenges, and it finds that interoperability reaches well beyond cryptocurrencies. The survey does not name Quant as a solution, but it is the reference map for the field that SATP and Cacti work inside.",
     "regions": [
       "US",
       "EU"
@@ -142,7 +142,7 @@
       "Miguel Correia",
       "Thomas Hardjono"
     ],
-    "lede": "Academic middleware paper. Cousin to Cacti and SATP, not a Quant SKU.",
+    "lede": "Hermes is a fault-tolerant middleware that connects blockchain networks through gateways, built on the Open Digital Asset Protocol. Its core is ODAP-2PC, a two-phase commit extension that gives cross-chain transfers the ACID properties of atomicity, consistency, isolation and durability. A log storage API keeps evidence of each transfer, so a crashed gateway can recover and no double spend can occur. The paper also sketches a cross-jurisdiction use case with promissory notes, and it is academic work rather than a Quant product, though it builds on the same ODAP lineage.",
     "regions": [
       "EU"
     ]
@@ -161,7 +161,7 @@
       "André Vasconcelos",
       "Miguel Correia"
     ],
-    "lede": "The academic paper behind Overledger’s taxonomy. Modes (data transfer, asset transfer, asset exchange) × infrastructure (nodes, proxies, gateways). Quant’s product claim sits in the gateway cell.",
+    "lede": "This paper asks whether a project needs a DLT interoperability solution at all, and if so, which one. It builds a classification of interoperability mechanisms by connection mode and by what is being moved: data, assets or asset exchanges. It then offers a framework to score solutions on potentiality, compatibility and performance, plus two decision models for choosing one. Luke Riley of Quant is a co-author, and the taxonomy it sets out is the academic basis for Overledger's gateway claim.",
     "regions": [
       "US"
     ]
@@ -177,7 +177,7 @@
       "Rafael Belchior",
       "Thomas Hardjono"
     ],
-    "lede": "Why interoperability is needed and what a decade of attempts actually produced. Academic corridor (Lisbon–Boston), not a product brochure.",
+    "lede": "The paper tells the story of blockchain interoperability across a decade, from early attempts to how systems are actually deployed today. Its starting point is that no single chain will rule them all, for reasons of performance, privacy and market forces. It compares the internet's growth from isolated local networks with how bridges, oracles and other mechanisms now link blockchains. The paper does not name Quant, but it frames the problem Overledger and SATP both try to solve.",
     "regions": [
       "US"
     ]
@@ -197,7 +197,7 @@
       "Luyao Zhang",
       "Thomas Hardjono"
     ],
-    "lede": "Systematisation of knowledge on what actually breaks when two ledgers talk. The security case for a standard gateway protocol rather than a zoo of bridges.",
+    "lede": "This is the most wide-ranging study so far of what breaks when ledgers talk to each other. It reviews 212 documents, 58 academic papers and 154 grey-literature items, and it sorts 57 interoperability solutions under a new security and privacy taxonomy. Its dataset exposes 45 cross-chain vulnerabilities, 4 privacy leaks and 92 mitigations, and it maps 18 notable bridge hacks worth over 2.9 billion dollars to those flaws. It finds that 65.8 percent of stolen funds came from projects secured by intermediary permissioned networks with unsecured key operations, which is the security case for a standard gateway protocol rather than a zoo of bridges.",
     "regions": [
       "US"
     ]
@@ -214,7 +214,7 @@
       "Alexander Lipton",
       "Alex Pentland"
     ],
-    "lede": "MIT Connection Science: interoperability as a design philosophy, not a bridge. Same year as the Overledger whitepaper; same problem, different room.",
+    "lede": "Hardjono, Lipton and Pentland borrow design principles from the internet's own architecture and apply them to interoperable blockchains. They discuss the hard problems of cross-domain transactions and show how the principles shape MIT's Tradecoin system. The paper treats interoperability as a design philosophy rather than a bridge bolted on afterwards. It appeared in the same year as the Overledger whitepaper and tackles the same problem from a different room, and it does not name Quant.",
     "regions": [
       "US"
     ]
@@ -233,7 +233,7 @@
       "Toktam Mahmoodi",
       "Peter McBurney"
     ],
-    "lede": "AAMAS paper from the KCL voting-and-governance lab. How a permissioned ledger can record shareholder rights — adjacency to programmable assets, not a Quant product.",
+    "lede": "This short paper describes a platform for managing shareholder rights on a distributed ledger, built with the equity crowdfunding company Crowdcube. A shared ledger lets all parties agree on who holds which rights, such as voting privileges, pre-emption rights and priority in bankruptcy. That shared agreement is the basis for a shareholder voting system the authors were also developing. It is Riley's King's College work from before Quant, and it shows programmable rights on a ledger rather than any Overledger feature.",
     "regions": [
       "EU"
     ]
@@ -250,7 +250,7 @@
       "Alexander Lipton",
       "Alex Pentland"
     ],
-    "lede": "IEEE TEMS special issue. The architecture paper SATP’s gateway model sits next to. MIT, not Quant.",
+    "lede": "This IEEE paper sets out an architecture for interoperability between blockchain autonomous systems, the setting SATP's gateway model later sits beside. It comes from MIT Connection Science rather than from Quant, and it does not name Overledger. Its value here is as the architectural background to the gateway idea: separate systems that stay autonomous and still exchange value. Read it as context for the standards work that followed, not as a product document.",
     "regions": [
       "US"
     ]
@@ -265,7 +265,7 @@
     "authors": [
       "Thomas Hardjono"
     ],
-    "lede": "Why a gateway is not a bridge. The vocabulary SATP later standardises.",
+    "lede": "Hardjono argues that a gateway is not a bridge, and he sets out two design principles for gateway nodes. The first is the opaque ledgers principle, which treats each ledger like an autonomous system in internet routing. The second is the externalisation of value, which keeps the protocol blind to the economic value of the asset being moved. He illustrates the need for a standard gateway protocol with a one-way asset movement between two private ledgers, and he covers gateway identities, certificates and delegated hash-locks. The paper does not name Quant, but its vocabulary is the one SATP later standardises.",
     "regions": [
       "US"
     ]
@@ -283,7 +283,7 @@
       "Peter McBurney",
       "Luke Riley"
     ],
-    "lede": "Riley’s King’s College years: what a ledger can and cannot do for elections. Pre-Quant academic work, not an Overledger feature.",
+    "lede": "This monograph asks what a blockchain can and cannot do for voting. It walks through a centralised online voting system, shows where fraud can creep in, and then tests whether decentralisation fixes those weak points. The authors argue that a ledger could raise trust in elections and remove voter impersonation and double voting, while warning that the technology has real weaknesses too. It is Riley's King's College work from before Quant, and it does not describe an Overledger feature.",
     "regions": [
       "US"
     ]
@@ -298,7 +298,7 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "Riley’s 2021 public walkthrough of the same taxonomy as the Quant research note, hosted by Hyperledger.",
+    "lede": "In this 2021 Hyperledger webinar, Riley walks through the same interoperability taxonomy as his Quant research note, in front of a Hyperledger audience. He lays out the World Economic Forum's three categories, cross-authentication, oracles and the API gateway, and compares them for enterprise use. The talk is a public presentation of Quant's case for the gateway approach rather than a new paper. It is useful as the spoken version of the written taxonomy, with questions from practitioners in the room.",
     "regions": [
       "US"
     ]
@@ -320,7 +320,7 @@
       "Alan Chan",
       "Alex Pentland"
     ],
-    "lede": "Extends OAuth 2.0 and OpenID Connect with agent-specific credentials. The ethics constraint next to Flow/MCP and x402. MIT, not a Quant product.",
+    "lede": "This 2025 paper tackles a new problem: AI agents acting on people's behalf need clear permission, accountability and access control. It extends OAuth 2.0 and OpenID Connect with agent-specific credentials and metadata, so a user can delegate and limit what an agent may do. It also proposes turning plain-language permissions into auditable access-control settings. The work comes from MIT and does not name Quant, but it sits next to the library's interest in programmable money, where agents may one day move value under clear rules.",
     "regions": [
       "US"
     ]
@@ -333,7 +333,7 @@
     "kind": "standards",
     "hrefKey": "isoTc307",
     "authors": [],
-    "lede": "The committee Verdian proposed in 2015. Landscape for every interoperability conversation on this map.",
+    "lede": "ISO/TC 307 is the committee that standardises blockchain and distributed ledger technology, created in 2016. It runs working groups on foundations, smart contracts, governance, use cases, interoperability, tokenisation of assets, Web3 and forensics. The committee currently lists 14 published standards and 26 under development, with 43 participating members and 20 observing members. Verdian proposed the committee in 2015, which is the direct Quant link, and the committee's interoperability and tokenisation work frames every standards conversation in this library.",
     "regions": [
       "Standards"
     ]
@@ -346,7 +346,7 @@
     "kind": "standards",
     "hrefKey": "cactiWhitepaper",
     "authors": [],
-    "lede": "LF Decentralized Trust’s enterprise interoperability project. Belchior maintains it. Open-source neighbour of Overledger, not a Quant SKU.",
+    "lede": "Cacti is Hyperledger's open-source platform for building cross-chain applications without vendor lock-in or loss of network sovereignty. It ships ledger connectors for Fabric, Besu, Ethereum, Corda and others, plus two implementations of the IETF SATP gateway, one in TypeScript and one in Rust. The project began in November 2022 as a merger of Hyperledger Cactus and the Weaver Lab, and it graduated from the Hyperledger incubator in 2023. It is an open-source neighbour of Overledger rather than a Quant product, and Belchior maintains it.",
     "regions": [
       "Standards"
     ]
@@ -362,7 +362,7 @@
       "Martin Hargreaves",
       "Thomas Hardjono"
     ],
-    "lede": "The 2020 precursor that became SATP. Same gateway-to-gateway shape; different name.",
+    "lede": "ODAP is the 2020 draft that first set out a gateway-to-gateway protocol for moving digital assets between different ledgers. It defines an open format for describing assets, a session negotiation step, and message flows between gateways. It also covers direct and relay access modes and the basic operations a gateway offers, such as lock, unlock, transfer and destroy. Martin Hargreaves of Quant Network co-authored it with Thomas Hardjono of MIT, and ODAP is the direct precursor to SATP.",
     "regions": [
       "Standards"
     ]
@@ -377,7 +377,7 @@
     "authors": [
       "Venkatraman Ramakrishna"
     ],
-    "lede": "Why anyone would run SATP: the use-case draft from IBM Research.",
+    "lede": "This draft gives the reasons anyone would run SATP, using real enterprise scenarios. Its main example links a trade finance network with a trade logistics network, where a bill of lading must cross from one to the other with proof it is genuine. It also covers food shipment tracking, where a third network holds the state of containers in transit. The point running through the examples is that business networks cannot merge or expand at will, so they need a safe way to move assets and share verified data. The draft comes from IBM Research and does not name Quant, but it motivates the standard Quant's gateway work depends on.",
     "regions": [
       "Standards"
     ]
@@ -396,7 +396,7 @@
       "Venkatraman Ramakrishna",
       "Alexandru Chiriac"
     ],
-    "lede": "Standards-track draft. Gateway-to-gateway asset transfer. Not a Quant SKU.",
+    "lede": "SATP Core is the standards-track draft that defines the protocol itself, currently at revision 17 and set to expire in March 2027. It moves a digital asset between two gateways using a two-phase commit, so a transfer either completes in full or fails cleanly. The asset is burned at the origin network and minted at the destination, and every message runs over TLS 1.3 in signed JSON. It does not name Quant, but Hargreaves of Quant Network is among its authors, and it standardises the gateway-to-gateway asset transfer that Overledger was designed to perform.",
     "regions": [
       "Standards"
     ]
@@ -414,7 +414,7 @@
       "Ned Smith",
       "Venkatraman Ramakrishna"
     ],
-    "lede": "Architecture companion to SATP core.",
+    "lede": "The architecture draft is the companion to SATP Core, and it explains the ideas before the protocol details. It sets out the gateway model, the two-phase commit at the heart of each transfer, and the properties a transfer must hold: atomicity, consistency, isolation and durability. It also covers crash recovery, backup gateways and the security and policy questions around running gateways. Hargreaves of Quant Network co-authored it with Hardjono of MIT, so it is the shared design language between Quant's gateway work and the IETF standard.",
     "regions": [
       "Standards"
     ]
@@ -429,7 +429,7 @@
     "authors": [
       "Rafael Belchior"
     ],
-    "lede": "How a SATP gateway resumes a transfer after a crash. Individual draft, not a Quant product.",
+    "lede": "This draft answers what happens when a SATP gateway crashes mid-transfer. It defines a logging model, a log storage API and two recovery paths: self-healing, where the same gateway resumes, and a backup gateway taking over. Each protocol step writes a log entry before and after it runs, and the log doubles as an accountability record if a transfer is disputed. The goal is to keep the ACID guarantees of a transfer even when hardware fails, so no asset can be spent twice. Belchior is the author, and the draft is individual work rather than a Quant product, though it protects the same gateway transfers.",
     "regions": [
       "Standards"
     ]
@@ -445,7 +445,7 @@
       "Venkatraman Ramakrishna",
       "Vinayaka Pandit"
     ],
-    "lede": "IBM Research SATP adjacency: how two networks share a view of state. Complements core transfer.",
+    "lede": "This draft defines views: a controlled projection of one network's ledger state for outsiders to see. A view can be the full or partial state of an asset, the output of a function over asset states, or a lock or pledge made over an asset. Each view has an address, like a URL, and carries a proof so the receiving side can check it is authentic, final and fresh. Access is governed by policies agreed by consensus on the source network. The draft comes from IBM Research and does not name Quant, but views are the missing half of asset transfer: moving an asset matters little if the other side cannot see and verify its state.",
     "regions": [
       "Standards"
     ]
@@ -458,7 +458,7 @@
     "kind": "standards",
     "hrefKey": "satpImplGuide",
     "authors": [],
-    "lede": "How a SATP gateway actually locks, burns, mints and commits on the networks it represents. Methodology for implementers, not a Quant SKU.",
+    "lede": "This is a practical, non-normative guide for anyone building a SATP implementation, and it defines no new protocol. It describes a small independent test peer that can play both sender and receiver roles against another implementation, including Hyperledger Cacti's SATP Hermes. It covers transport mappings, message protection, asset-state observation, failure handling and how to report ambiguities in the spec. It is explicit that a test passing here does not certify an implementation or prove interoperability, and it does not name Quant.",
     "regions": [
       "Standards"
     ]
@@ -473,7 +473,7 @@
     "authors": [
       "Kjell-Erik Marstein"
     ],
-    "lede": "Lock-and-assign instead of burn-and-mint: SATP’s cousin for exchange rather than transfer.",
+    "lede": "This IETF Internet-Draft describes the Secure Asset Exchange Protocol, an extension of the Secure Asset Transfer Protocol (SATP) for swapping assets between networks instead of moving them. It uses a lock-and-assign pattern. Each asset is locked in its own network first, then assigned to its new owner, so the two legs complete as one atomic action. Gateways that already support SATP can be extended to support exchange as well. The draft does not name Quant, but it builds on SATP work that includes Quant's Martin Hargreaves, and the exchange pattern is the same problem Overledger addresses when it coordinates value across ledgers.",
     "regions": [
       "Standards"
     ]
@@ -490,7 +490,7 @@
       "Paulina Davita",
       "Luke Riley"
     ],
-    "lede": "UCL master’s work supervised by Riley: how SATP’s transfer machine can be adapted for exchange, not only transfer. Academic adjacency, not a product spec.",
+    "lede": "This TechRxiv paper from 2025 shows how SATP, a protocol built for transferring assets between networks, can be adapted for exchanging them instead. The authors keep SATP's message flows and security guarantees where possible and change only what exchange requires. The paper was presented at the 2025 IEEE International Conference on Blockchain and Cryptocurrency, and as a preprint it is not peer reviewed. One of its authors is Luke Riley of Quant, and the work was supervised by him as a UCL master's project. It is academic work on a standard, not a product specification.",
     "regions": [
       "Standards",
       "US"
@@ -504,7 +504,7 @@
     "kind": "standards",
     "hrefKey": "iso23516",
     "authors": [],
-    "lede": "Framework for interoperability between DLT systems and entities outside them. Verdian convened WG7; the standard is ISO’s, not a product.",
+    "lede": "ISO/TS 23516:2026 is a published technical specification from ISO/TC 307 that sets out a framework for interoperability between distributed ledger systems, and between those systems and the world outside them. It covers the relationships and interactions between the systems and the cross-cutting issues that apply to all of them. The document is 24 pages and was published in March 2026. Gilbert Verdian convened the ISO working group behind it, WG7, but the standard itself is ISO's, not a Quant product. It gives banks and builders a shared vocabulary for the kind of cross-ledger work Overledger does.",
     "regions": [
       "Standards"
     ]
@@ -519,7 +519,7 @@
     "authors": [
       "Martin Hargreaves"
     ],
-    "lede": "Two Vocalink-era filings Quant’s people page cites: data-processing / merchant-mandate review, and international ACH with addressing. Payments rails before DLT.",
+    "lede": "This entry is a Google Patents search for Martin Hargreaves's Vocalink-era filings, and the search page itself gives no patent titles or claim text to quote. The library notes two filings that Quant's people page cites: one on data processing and merchant-mandate review, and one on international ACH payments with addressing. Both come from Hargreaves's time at Vocalink, the UK payments operator, before distributed ledgers were part of his work. They show the payments-rails background he brought to Quant and to the SATP standards work. The details here stay close to the library's own note because the source page could not be read in full.",
     "regions": [
       "Patents",
       "US"
@@ -533,7 +533,7 @@
     "kind": "patent",
     "hrefKey": "patentApp",
     "authors": [],
-    "lede": "Application that became US11842335B2. Useful for the claim set as originally published.",
+    "lede": "This is the published application for Quant's blockchain ordering invention, US20200311718A1, which later became the granted patent US11842335B2. It describes a computer method that identifies transactions spread across one or more blockchains and stores a record of their relative order. That ordering matters because different chains confirm transactions at different speeds, so there is no single agreed sequence without extra work. The application is useful for reading the claim set as it was first published, before the grant. It is assigned to Quant Network Ltd.",
     "regions": [
       "Patents",
       "US"
@@ -552,7 +552,7 @@
       "Gaetano Mondelli",
       "Paolo Tasca"
     ],
-    "lede": "Granted method for chronologically ordering transactions from different blockchains. Assigned to Quant Network Ltd.",
+    "lede": "US11842335B2, granted in 2023, protects a method for keeping a record of the order of messages and transactions that appear on different blockchains. The method identifies the transactions wherever they sit and stores their relative order in a data store. Agreeing a single chronology across chains with different block times is a basic requirement for reliable cross-chain work. The patent is assigned to Quant Network Ltd, and its inventors are Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca. Those four are also the authors of the 2018 Overledger whitepaper.",
     "regions": [
       "Patents",
       "US"
@@ -571,7 +571,7 @@
       "Gaetano Mondelli",
       "Paolo Tasca"
     ],
-    "lede": "European grant in the ordering family; the inventors are the four authors of the 2018 Overledger whitepaper.",
+    "lede": "This is the European member of the same ordering family as the US grant, published as EP3493141A1 and now granted. It covers the same method: recording the relative order of transactions that appear on one or more blockchains. Its inventors are the four authors of the 2018 Overledger whitepaper, Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca. The family protects the chronology problem that sits underneath cross-chain settlement. A single agreed order is what lets separate ledgers be treated as parts of one workflow.",
     "regions": [
       "Patents",
       "EU"
@@ -585,7 +585,7 @@
     "kind": "patent",
     "hrefKey": "patentJp",
     "authors": [],
-    "lede": "Quant's note on Japanese acceptance covering updates across two or more ledgers — the Fusion rollup claim. The grant itself is JP7798875B2, granted 14 January 2026.",
+    "lede": "Quant announced Japanese acceptance of this patent for its multi-DLT token innovation. The patent covers updating a ledger by processing and executing instructions found across two or more different ledgers, then publishing verification of that update back onto at least one of the other ledgers. Quant says it protects the Fusion rollup, the technology behind multi-network tokenisation. The grant itself is JP7798875B2, granted on 14 January 2026. It builds on Quant's earlier Japanese patents on ordering and on an API server for DLT interoperability.",
     "regions": [
       "Patents",
       "INTL"
@@ -604,7 +604,7 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "US grant in the execution family; the Fusion rollup claim. The Japanese grant in the same family is JP7798875B2, granted 14 January 2026.",
+    "lede": "US12695634B2 is the US grant in Quant's execution family, the family behind the Fusion rollup claim. It covers methods and systems for executing instructions that are issued through any of two or more different distributed ledgers. The method watches several ledgers for transactions that carry an instruction, identifies the relevant ones, and executes them. Its inventors are Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. The same family has grants in Europe and Japan, including JP7798875B2.",
     "regions": [
       "Patents",
       "US"
@@ -623,7 +623,7 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "European grant in the execution family — the first grant in the family, September 2024. Same inventors as the US grant.",
+    "lede": "EP4002180B1 is the European grant in Quant's execution family, and the first grant in that family, dated September 2024. It covers the same invention as the US and Japanese grants: executing instructions issued through two or more different distributed ledgers. The inventors are Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. The patent protects the multi-ledger execution that the Fusion rollup depends on. It is the European leg of the same protection Quant announced for Japan in early 2026.",
     "regions": [
       "Patents",
       "EU"
@@ -642,7 +642,7 @@
       "Martin Hargreaves",
       "Peter Marirosans"
     ],
-    "lede": "Japanese grant in the execution family, granted 14 January 2026 — the Fusion rollup protection Quant announced in February 2026.",
+    "lede": "JP7798875B2 is the Japanese grant in Quant's execution family, granted on 14 January 2026. It covers a secure multi-distributed ledger system that executes instructions issued through two or more ledgers. Quant announced the acceptance in February 2026 as protection for its Fusion rollup technology. The inventors are Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Together with the US and European grants, it gives the execution family protection in all three major patent offices.",
     "regions": [
       "Patents",
       "INTL"
@@ -656,7 +656,7 @@
     "kind": "note",
     "hrefKey": "verdianBioPdf",
     "authors": [],
-    "lede": "Quant's own biography pack: 20+ years in cybersecurity as CISO, CIO and CTO; government work at Downing Street, HM Treasury, the Cabinet Office, the Ministry of Justice and NSW Health; CISO at eHealth NSW 2014–2016 and CIO at NSW Ambulance; CISO at Vocalink 2016–2018; established the ISO/TC 307 initiative in 2015 and convenes its Interoperability working group WG7; sits on Federal Reserve committees.",
+    "lede": "This is Quant's own biography pack for Gilbert Verdian, dated May 2022. It records more than 20 years in cybersecurity, with C-level roles as CISO, CIO and CTO. His government work includes Downing Street, HM Treasury, the Cabinet Office, the Ministry of Justice and NSW Health, and he was CISO at eHealth NSW and CIO at NSW Ambulance before becoming CISO at Vocalink in 2016. He established the Blockchain ISO Standard TC307 initiative in 2015 and convenes its interoperability working group, WG7, and sits on Federal Reserve committees. The pack also notes that Quant was founded in 2018 and built Overledger, which it describes as the world's first blockchain-agnostic API gateway.",
     "regions": [
       "UK"
     ]
@@ -671,7 +671,7 @@
     "authors": [
       "Gilbert Verdian"
     ],
-    "lede": "The 'network of networks' interview: open networks, the operating-system claim, and why interoperability is market access.",
+    "lede": "This is a 2019 FF News interview with Gilbert Verdian, published on 21 October 2019. It sets out the network of networks idea: separate blockchains connected so value and data can move between them, rather than each chain standing alone. Verdian presents interoperability as market access, and Overledger as an operating system layer for blockchains. The full interview text could not be read for this batch, so this lede stays close to the library's own note. It is an early public statement of the framing Quant still uses today.",
     "regions": [
       "UK"
     ]
@@ -684,7 +684,7 @@
     "kind": "note",
     "hrefKey": "synchroPdf",
     "authors": [],
-    "lede": "RTGS / research thread. Distinct from the 2026 Synchronisation Lab note.",
+    "lede": "This entry points to a local library document about Synchro, also called Synthorus, in the Bank of England's RTGS research thread. It is a research topic, not a live system or a product. The library notes that it is distinct from the Bank's 2026 Synchronisation Lab, where Quant takes part. The document itself could not be read for this batch, so this lede stays close to the library's own note. It is included because the name is easily confused with the Synchronisation Lab work.",
     "regions": [
       "UK"
     ]
@@ -697,7 +697,7 @@
     "kind": "note",
     "hrefKey": "rosalindQuant",
     "authors": [],
-    "lede": "Concluded experiment. Quant says it was on the vendor team with UST. BIS is explicit: not BoE policy, not a launch.",
+    "lede": "Quant announced on 16 June 2023 that it was on the vendor team for Project Rosalind, run by the BIS Innovation Hub and the Bank of England. The project tested how application programming interfaces could support a retail central bank digital currency. Quant provided the underlying infrastructure and blockchain platform, secure smart contracts and interoperability between central bank ledgers, while its partner UST built the frontend API layer. The work explored private-sector programmability on top of public infrastructure. It was a concluded experiment, not a Bank of England policy or a launch.",
     "regions": [
       "UK"
     ]
@@ -710,7 +710,7 @@
     "kind": "note",
     "hrefKey": "rosalindBis",
     "authors": [],
-    "lede": "Primary official-sector page. Retail-CBDC API experiment run with the Bank of England. Treat as concluded lab work.",
+    "lede": "This is the BIS Innovation Hub's own page for Project Rosalind, which developed prototypes for an API to distribute a retail central bank digital currency. The project ran with the Bank of England from the BIS London Centre and is now concluded. It used a two-tier model, with the central bank providing the core ledger and private firms building customer-facing services. The BIS states plainly that the project was purely experimental and does not reflect any Bank of England intentions on CBDC policy, design or launch. The BIS page does not name Quant; Quant's role on the vendor team is recorded in Quant's own announcement.",
     "regions": [
       "UK"
     ]
@@ -725,7 +725,7 @@
     "authors": [
       "BIS"
     ],
-    "lede": "Seven central banks and around forty firms testing a unified ledger; prototype succeeded May 2026, Bank of Canada joining as the eighth central bank.",
+    "lede": "Project Agora is a BIS Innovation Hub project that tests putting tokenised deposits and central bank money together on a shared, programmable ledger. Seven central banks and around forty financial institutions are involved, and the project reached prototype stage in 2026. The aim is to fix the slow, costly correspondent banking model for cross-border payments, where sequential processing through intermediaries delays payments and traps liquidity. The source article does not name Quant. It matters to Quant because the unified ledger it describes is the same model QuantNet and Overledger are built to orchestrate.",
     "regions": [
       "INTL"
     ]
@@ -738,7 +738,7 @@
     "kind": "survey",
     "hrefKey": "deloittePdf",
     "authors": [],
-    "lede": "Landscape survey on tokenised deposits and wholesale payments.",
+    "lede": "This is a Deloitte Insights landscape survey on bank tokenisation and global payments, held as a local document in the library. It covers tokenised deposits and wholesale payments, the area where banks are testing programmable money. The document itself could not be read for this batch, so this lede stays close to the library's own note and adds nothing beyond it. The survey does not name Quant in the description the library holds. It is background reading on the market Quant's infrastructure is aimed at.",
     "regions": [
       "US"
     ]
@@ -751,7 +751,7 @@
     "kind": "note",
     "hrefKey": "gbtdQuant",
     "authors": [],
-    "lede": "26 September 2025. UK Finance and six banks select Quant to provide GBTD infrastructure. Overledger + PayScript. Not a CBDC.",
+    "lede": "On 26 September 2025 Quant announced it had been selected by UK Finance and six banks to provide the technology behind the UK's tokenised sterling deposits project, known as GBTD. Quant supplies the programmable money infrastructure, including programmable payments and interoperability across bank ledgers, RTGS, Faster Payments, Open Banking and tokenised deposit platforms. Three use cases are being tested: online marketplace payments, remortgaging, and wholesale bond settlement with instant delivery versus payment. The project runs until mid-2026 and builds on Quant's earlier work on the UK Regulated Liability Network. Tokenised deposits are digital commercial bank money, not a central bank digital currency. Monzo joined as the seventh bank in January 2026, and the first live customer transactions ran across the seven on 24 September 2026.",
     "regions": [
       "UK"
     ]
@@ -764,7 +764,7 @@
     "kind": "note",
     "hrefKey": "gbtdUkFinance",
     "authors": [],
-    "lede": "Primary official-sector announcement. Barclays, HSBC, Lloyds, NatWest, Nationwide, Santander; Quant, EY, Linklaters supporting.",
+    "lede": "This is UK Finance's own announcement of the live pilot phase for tokenised sterling deposits. The pilot is led by UK Finance with Barclays, HSBC, Lloyds, NatWest, Nationwide and Santander, and Quant, EY and Linklaters in support. It tests the same three use cases: person-to-person marketplace payments, remortgaging, and digital asset settlement. The platform is designed to be interoperable between new forms of digital money, payment systems and institutions, and it offers tokenisation as a service for firms without their own tokenised deposit capability. The pilot runs until mid-2026 and is presented as part of the UK's National Payments Vision. Monzo joined as the seventh bank in January 2026, and the first live customer transactions ran across the seven on 24 September 2026.",
     "regions": [
       "UK"
     ]
@@ -777,7 +777,7 @@
     "kind": "note",
     "hrefKey": "oracleBlog",
     "authors": [],
-    "lede": "Oracle names Quant Overledger as the orchestration layer for cross-ledger unified-ledger workflows. Hyperledger Fabric underneath.",
+    "lede": "Oracle's blog announces the Digital Assets Edition of its Blockchain Platform, built on Hyperledger Fabric, for tokenised assets, deposit tokens, stablecoins and central bank digital currencies. The post names Quant's Overledger as the orchestration layer for cross-ledger unified ledger workflows, combining Oracle's support for the XA standard and two-phase commit with Overledger's orchestration. Oracle says Overledger's multi-chain connectivity and transaction orchestration are certified to work with the platform. The integration is also presented as enabling programmable payments for deposit token and stablecoin use cases. It is a vendor endorsement of Overledger's role in unified ledger architecture, not a joint product launch.",
     "regions": [
       "US"
     ]
@@ -792,7 +792,7 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Unified orchestration layer connecting tokenised money rails, tokenised asset platforms and traditional systems; DvP, PvP, atomic settlement and rollback.",
+    "lede": "QuantNet is Quant's programmable settlement network, launched as a production-ready orchestration layer for banks. It connects tokenised money rails, tokenised asset platforms and traditional systems, so banks can coordinate cash and asset flows without replacing their existing systems. Quant describes support for delivery versus payment, payment versus payment, atomic settlement and rollback. The announcement names Lloyds' GBP wallet, JPM Coin, HSBC Orion, Euroclear D-FMI and Ethereum among the rails and platforms it connects, alongside RTGS, CREST and T2S. Quant calls it the world's first programmable settlement network, which is the company's own claim.",
     "regions": [
       "UK"
     ]
@@ -807,7 +807,7 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Innovation-platform testing role for programmable payments and conditional payments; participation is not a production decision.",
+    "lede": "On 5 May 2025 the European Central Bank selected Quant as one of almost 70 pioneer partners for its digital euro project. The project had entered a phase built around an innovation platform for testing new use cases with market participants. Quant's role is to test programmable payments and conditional payments, including embedding programmability at the wallet layer. The work draws on Quant's earlier delivery on the UK Regulated Liability Network and Project Rosalind. Participation is a testing role, not a production decision, and the digital euro itself remains undecided.",
     "regions": [
       "EU",
       "UK"
@@ -823,7 +823,7 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Strategic partnership for tokenised deposits, institutional stablecoins and programmable settlement in Japan; Dentsu Soken's StreamR is BOJ-NET compatible.",
+    "lede": "On 14 January 2026 Quant and Dentsu Soken announced a strategic partnership to support Japan's adoption of tokenised deposits, institutional stablecoins and programmable settlement. Quant brings the settlement and orchestration infrastructure it has used in Project Rosalind, the ECB digital euro work, the UK Regulated Liability Network and GBTD. Dentsu Soken brings its payment and settlement systems for Japanese financial institutions, including StreamR, a settlement management system compatible with the Bank of Japan's BOJ-NET real-time gross settlement system. The work covers programmable settlement, tokenised deposit and stablecoin logic, and liquidity and treasury automation. It is a partnership to build infrastructure, not a live deployment.",
     "regions": [
       "UK",
       "INTL"
@@ -837,7 +837,7 @@
     "kind": "note",
     "hrefKey": "boeLab",
     "authors": [],
-    "lede": "Industry experimentation in a simulated RT2 environment. Quant’s own note says this is not BoE endorsement, policy or a live deployment.",
+    "lede": "Quant has been selected to take part in the Bank of England's Synchronisation Lab, an industry experimentation programme that runs in a simulated version of the renewed RTGS core ledger and settlement engine, known as RT2. Quant's use case is synchronised multi-bank treasury rebalancing for corporates, built on its Quant Flow platform and the PayScript language. The idea is to package treasury actions such as sweeps and rebalancing into a single synchronised settlement bundle, so all legs settle together or not at all. That prepare-and-commit approach removes the partial settlement risk of running payments one leg at a time. Quant's own note says the lab is experimentation, not Bank of England endorsement, policy or a live deployment.",
     "regions": [
       "UK"
     ]
@@ -850,7 +850,7 @@
     "kind": "note",
     "hrefKey": "murexNews",
     "authors": [],
-    "lede": "25 March 2026. Overledger lets MX.3 talk to multiple ledgers for tokenised deposits and digital bonds.",
+    "lede": "On 25 March 2026 Murex and Quant announced a partnership that puts Quant's programmable money infrastructure inside Murex's MX.3 platform. Banks and capital markets firms will be able to issue, settle and manage tokenised deposits and digital bonds within systems they already run, without building parallel infrastructure. The announcement presents tokenisation as past proof of concept, citing tokenised real-world assets crossing 100 billion dollars. Overledger is the link that lets MX.3 talk to multiple ledgers. It is a strategic partnership, and the release does not claim a live production deployment.",
     "regions": [
       "EU",
       "UK"
@@ -866,7 +866,7 @@
     "authors": [
       "Gilbert Verdian"
     ],
-    "lede": "Wholesale CBDC, tokenised deposits, public-chain stablecoins — plus a horizontal interoperability layer. Quant’s published map of the future of money, not a central-bank paper.",
+    "lede": "In this April 2026 perspective, Gilbert Verdian sets out a three-layer architecture for digital money: wholesale central bank digital currency, tokenised deposits, and public-chain stablecoins. The layers only work as a system when a horizontal interoperability layer connects them, which is the role Verdian assigns to technology like Overledger. He presents the model as an observed convergence across the BIS, the Bundesbank, the Bank of England, Hong Kong's HKMA and commercial banks, rather than as his own invention. The piece cites the Bundesbank's February 2026 statement on wholesale CBDC, the ECB's Project Pontes pilot and BIS Project Agora. It is Quant's published map of the future of money, not a central-bank paper.",
     "regions": [
       "UK"
     ]
@@ -881,7 +881,7 @@
     "authors": [
       "Luke Riley"
     ],
-    "lede": "Overledger workflows that the same human UI, HTTP client or MCP-compatible agent can call.",
+    "lede": "This 2026 perspective by Luke Riley introduces Flow Applications, pre-built reusable workflows hosted on Overledger. A Flow Application is a complete business workflow, such as bridging assets, executing payments or managing permissions, that a team connects to once instead of building from scratch. The same workflow can be used by a human interface such as Quant Connect, by a standard HTTP client, or by an MCP-compatible AI agent such as Claude Desktop or Cursor. Overledger handles sessions, authentication and the presentation of each step underneath. The point is build once and deploy everywhere, with one workflow serving people, services and agents alike.",
     "regions": [
       "UK"
     ]
@@ -896,7 +896,7 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "Multi-ledger rollup live on mainnet, connected to 74 networks; architecture protected by three patent families with grants in the US, Europe and Japan.",
+    "lede": "The Fusion Rollup is now live on mainnet, connected to 74 blockchain networks at launch. Quant describes it as a multi-ledger rollup built for institutions that operate across many networks at once, moving assets, settling transactions and sending messages across chains without bridges. The same token on several chains is represented as one canonical asset with one unified pool of liquidity, and it can be withdrawn back to its original chain at any time. The architecture is protected by three Quant patent families, with grants in the US, Europe and Japan. Quant calls it the world's first rollup of its kind, which is the company's own claim.",
     "regions": [
       "UK"
     ]
@@ -909,7 +909,7 @@
     "kind": "note",
     "hrefKey": "x402Quant",
     "authors": [],
-    "lede": "Quant joins the Linux Foundation x402 Foundation. Fusion Layer 2.5 claimed x402-ready. Agents settling in tokenised bank money is the thesis, not a live CBDC.",
+    "lede": "Quant joined the x402 Foundation in July 2026. The x402 protocol revives HTTP status code 402, Payment Required, so AI agents and software can pay each other directly without a human approving each step. Most agent payment rails today run on stablecoins outside the banking system, without deposit protections or settlement finality. Quant connects that world to tokenised bank money, through the Great British Tokenised Deposits work and its Fusion Layer 2.5 roll-up, which Quant says is x402-ready and spans more than 70 networks. The point is that agents settle in regulated bank money, with banks authorising transactions and providing safeguards, rather than draining wallets on unguarded crypto rails.",
     "regions": [
       "UK"
     ]
@@ -925,7 +925,7 @@
       "Quant Network",
       "Capgemini"
     ],
-    "lede": "Joint paper: Quant's orchestration plus Capgemini's integration and delivery, embedding tokenised deposits across a bank's existing estate.",
+    "lede": "This joint Quant and Capgemini paper, published in July 2026, tackles the first decision a bank faces in tokenised deposits: where the fiat sits and which ledger is authoritative. It sets out two account models tested live in Great British Tokenised Deposits, the mirror model, where core banking stays the source of truth and the token is a synchronised one-to-one representation, and the omnibus model, where a pooled reserve backs all tokens and the token ledger itself is authoritative. The mirror model suits bounded cross-border flows where audit teams want familiar reconciliation, while the omnibus model suits retail and high-volume programmes. Quant provides the orchestration and connectivity, proven as the infrastructure behind Great British Tokenised Deposits, and Capgemini provides the integration and delivery to embed it across a bank's existing estate. The paper also describes a five-layer architecture for legacy-to-DLT integration, from the experience layer down to the integration backbone.",
     "regions": [
       "EU",
       "UK"
@@ -941,7 +941,7 @@
     "authors": [
       "Quant Network"
     ],
-    "lede": "The Clearing House selects Quant for the interoperability, orchestration and transaction-management layer of its tokenised-deposit network; available to participating institutions in H1 2027.",
+    "lede": "On 24 September 2026 The Clearing House selected Quant to power its On-Chain Money Initiative, a new interoperable payments network for tokenised deposits. Quant supplies the interoperability, orchestration and transaction-management layer that coordinates clearing and settlement of tokenised deposit transactions, and connects the network to existing fiat rails including RTP and CHIPS. Tokenised deposits are digital representations of a bank deposit that keep the protections and regulatory oversight of a traditional deposit, while moving automatically under rules set in advance. The network is expected to become available to participating institutions in the first half of 2027, with use cases spanning corporate treasury, liquidity management, cross-border payments and digital asset settlement. The Clearing House clears and settles more than two trillion dollars a day, so this puts Quant's technology at the centre of the US banking system's move to programmable money.",
     "regions": [
       "US",
       "UK"
@@ -957,7 +957,7 @@
     "authors": [
       "DTCC"
     ],
-    "lede": "DTC-held securities minted as tokens; 20 participants and 34 securities at launch, on Canton and DTCC's private Besu network, Stellar to follow.",
+    "lede": "DTCC opened its Tokenization Service on 28 October 2026, letting clients mint DTC-held securities as tokens. Twenty participants signed on at launch, including JPMorgan, Citi, Morgan Stanley, Fidelity and Citadel Securities, with 34 securities eligible to tokenise. Tokens are issued on the Canton Network or DTCC's private Besu network, keep the legal and economic rights of the securities behind them, and can convert back to book-entry form. This source does not name Quant. It matters for the library because the largest US market infrastructure is now tokenising securities inside a regulated framework, which is the same shift toward tokenised assets and programmable settlement that Overledger is built to connect.",
     "regions": [
       "US"
     ]
@@ -970,7 +970,7 @@
     "kind": "primary",
     "hrefKey": "oracleQuant",
     "authors": [],
-    "lede": "Quant collaborates with Oracle on the Oracle Blockchain Platform Digital Assets Edition, bringing Overledger's multi-chain connectivity and patented orchestration layer to Oracle's bank-grade tokenisation platform. The aim is cross-ledger operations and unified-ledger architecture for Oracle's financial customers, preserving the singleness of money.",
+    "lede": "Oracle launched the Oracle Blockchain Platform Digital Assets Edition, and Quant is collaborating with Oracle on interoperability and cross-ledger orchestration for it. The platform is an enterprise-grade, bank-grade ledger with pre-packaged smart contracts and APIs, designed to speed up tokenisation and build unified ledgers. Quant points to its work on Project Rosalind, where it showed interoperability between retail CBDCs and commercial banks, and on the UK Regulated Liability Network, where it tokenised and settled commercial bank money across multiple ledgers. The aim is cross-ledger operations and a unified-ledger architecture for Oracle's financial customers, so assets are not trapped on isolated ledgers. The partnership preserves the singleness of money by letting different forms of money move together rather than in separate silos.",
     "regions": [
       "UK",
       "US"
@@ -984,7 +984,7 @@
     "kind": "note",
     "hrefKey": "oracleBlog",
     "authors": [],
-    "lede": "Oracle's Digital Assets Edition of its Blockchain Platform, built on Hyperledger Fabric, packages tokenisation frameworks, smart contracts and APIs for banks. Oracle's blog names Overledger as the orchestration layer for XA/2PC cross-ledger workflows.",
+    "lede": "Oracle's blog introduces the Oracle Blockchain Platform Digital Assets Edition as an enterprise-grade platform for building unified ledgers and speeding up tokenisation. It combines a bank-grade distributed ledger, built on Hyperledger Fabric, with pre-packaged smart contracts, APIs, indexing and analytics, so banks can bring digital asset products to market faster. The blog covers CBDCs, deposit tokens, stablecoins, tokenised securities and real-world assets, and frames the platform around the BIS idea of unified ledgers. Quant's own announcement says the two firms are collaborating so Overledger supplies the cross-ledger orchestration for the platform. The connection is direct: Oracle provides the ledger and tooling, and Quant provides the connectivity between ledgers.",
     "regions": [
       "US"
     ]
@@ -997,7 +997,7 @@
     "kind": "primary",
     "hrefKey": "murexGoogleCloud",
     "authors": [],
-    "lede": "Murex certified its MX.3 capital-markets platform for deployment on Google Cloud, giving banks another cloud route for trading, treasury, risk and post-trade. Murex is Quant's tokenised-deposits partner in MX.3; this announcement is Murex's own cloud move, not a Quant deployment.",
+    "lede": "Murex and Google Cloud announced a partnership in September 2026 under which Murex's MX.3 capital-markets platform is certified for deployment on Google Cloud. Banks get another cloud route for trading, treasury, risk and post-trade workloads, with the scale, resilience and security of Google's infrastructure. Several Murex clients have already begun exploring running MX.3 on Google Cloud. Murex is Quant's tokenised-deposits partner in MX.3, but this announcement is Murex's own cloud move and does not name Quant or describe a Quant deployment. It belongs in the library because the platform where Quant's tokenised-deposit work sits is moving onto major cloud infrastructure.",
     "regions": [
       "EU",
       "US"
@@ -1011,7 +1011,7 @@
     "kind": "primary",
     "hrefKey": "cmeGculPilot",
     "authors": [],
-    "lede": "CME Group and Google Cloud are piloting wholesale payments and asset tokenisation on the Google Cloud Universal Ledger, a permissioned ledger for traditional finance. CME completed the first phase of integration and testing, with market-participant testing to follow and new services planned for 2026.",
+    "lede": "CME Group and Google Cloud announced in March 2025 that they are piloting wholesale payments and asset tokenisation on the Google Cloud Universal Ledger. CME completed the first phase of integration and testing of the ledger, with market-participant testing to follow and new services planned for 2026. Google Cloud Universal Ledger is a programmable, permissioned ledger designed for traditional finance, simplifying account and asset management on a private network. This source does not name Quant. It matters here because one of the world's largest derivatives exchanges is building tokenised cash and settlement on a ledger of its own, which is the kind of infrastructure Overledger exists to connect to other networks and to bank money.",
     "regions": [
       "US"
     ]
@@ -1024,7 +1024,7 @@
     "kind": "primary",
     "hrefKey": "bmoCmeGcul",
     "authors": [],
-    "lede": "BMO is the first bank to offer CME Group's tokenised cash solution on Google Cloud Universal Ledger, letting institutional clients convert dollars into tokenised cash and deposits 24/7. Tokenised deposits follow for B2B payments, treasury movements and programmable cash, pending regulatory approval.",
+    "lede": "BMO announced in March 2026 that it is the first bank to offer CME Group's tokenised cash solution on Google Cloud Universal Ledger. Institutional clients can convert dollars into tokenised cash and move value around the clock for margin, collateral and settlement workflows. The platform also lays the groundwork for BMO tokenised deposits supporting broader payment and treasury use cases, pending regulatory approval. This source does not name Quant. It is a live example of a bank issuing tokenised money on a permissioned ledger for real institutional use, which is the same tokenised-deposit shift Quant builds infrastructure for in the UK and US.",
     "regions": [
       "US"
     ]
@@ -1037,7 +1037,7 @@
     "kind": "primary",
     "hrefKey": "rlnReportR3",
     "authors": [],
-    "lede": "UK Finance's Regulated Liability Network experimentation phase, run with eleven member firms, concluded that a shared-ledger platform for tokenised commercial bank money is viable and that UK law is flexible enough to support it. R3 and Quant were the technology partners; Quant delivered the orchestration and API layer on Overledger.",
+    "lede": "R3 and Quant supported the publication of UK Finance's Regulated Liability Network experimentation phase report in September 2024. Eleven UK Finance member firms took part, and the report concluded that a shared-ledger platform for tokenised commercial bank money is viable and that UK law is flexible enough to support it. R3 and Quant were the technology partners, alongside DXC Technology and Coadjute. Quant delivered the orchestration and API layer on Overledger, connecting the tokenisation platform to different ledgers and to existing systems such as Open Banking, Project Rosalind and a simulated RTGS, while R3 supplied the Corda ledger. The report is the public record of the experiment that led directly to Great British Tokenised Deposits.",
     "regions": [
       "UK"
     ]
@@ -1050,7 +1050,7 @@
     "kind": "primary",
     "hrefKey": "dtccBroadridge",
     "authors": [],
-    "lede": "DTCC and Broadridge are putting proxy voting and shareholder communications on-chain, letting investors vote and receive materials through distributed-ledger records. It is the market plumbing going on-chain: the same DTCC that clears US securities is now servicing assets on a ledger.",
+    "lede": "DTCC and Broadridge announced on 7 December 2026 that they will enable on-chain asset servicing and governance for tokenised securities, starting with proxy voting for equities tokenised through the DTCC Tokenization Service. Tokenisation changes how securities entitlements are recorded, not the rights shareholders hold, so voting and shareholder communications need to work on-chain too. Broadridge brings its investor communications business, and DTCC brings its longstanding role in asset servicing and governance. This source does not name Quant. It matters because tokenised securities only work at scale if the rights attached to them, starting with voting, travel with the token.",
     "regions": [
       "US"
     ]
@@ -1063,7 +1063,7 @@
     "kind": "primary",
     "hrefKey": "broadridgeTokenisedShares",
     "authors": [],
-    "lede": "Broadridge tokenised its own shares, issuing them as digital tokens while building out its blockchain business. A Wall Street heavyweight eating its own cooking: the firm that services shareholder communications is now a tokenised issuer itself.",
+    "lede": "Broadridge tokenised its own shares in December 2026, in a pilot for eligible employees, and says it is the first S and P 500 company to do so. Each token represents a registered share, Broadridge's own transfer agent keeps the official ownership records, and holders keep their shareholder rights including voting. That differs from much of the tokenised stock market, where third-party firms issue tokens tied to a company's price without the company taking part or holders getting voting rights. Broadridge has tripled its digital assets team in five months, its DLX platform connects to about 18 blockchains, and its blockchain repo network hit a record 397 billion dollars in average daily volume in November. This source does not name Quant, but it shows a Wall Street infrastructure firm using its own tokenisation plumbing on its own shares.",
     "regions": [
       "US"
     ]
@@ -1076,7 +1076,7 @@
     "kind": "primary",
     "hrefKey": "quantUnifiedAssets",
     "authors": [],
-    "lede": "Quant's Unified Assets lets an asset be issued once and reach every network, with one balance across chains on Fusion. BlackRock's BUIDL and Franklin Templeton's Benji are the named examples; the paper sets out the issue-once model in Quant's own words.",
+    "lede": "Quant's Unified Assets paper tackles fragmentation in tokenised funds. BlackRock's BUIDL fund started on Ethereum and now runs on around nine networks, and Franklin Templeton's Benji spans Stellar, Ethereum, Polygon, Base and more, so each network holds its own version of the same fund and custodians reconcile each one separately. Fusion maps those versions to a single token on the Fusion Rollup, so deposits from any source network land in one unified balance that can be withdrawn to any connected network the holder is permitted to use. Fusion is a multi-ledger rollup, which Quant calls Layer 2.5, deriving its state from multiple networks at once into one EVM-compatible execution environment. The issue-once model means an asset is issued once and reaches every network, instead of being reissued and rewrapped on each one.",
     "regions": [
       "UK"
     ]
@@ -1089,7 +1089,7 @@
     "kind": "note",
     "hrefKey": "x402LfPress",
     "authors": [],
-    "lede": "The Linux Foundation launched the x402 Foundation to steward the x402 payment protocol, which revives HTTP 402 so machines can pay machines. Quant is a general member; its July 2026 note connects x402 agent payments to tokenised bank money through Fusion.",
+    "lede": "The Linux Foundation launched the x402 Foundation on 2 April 2026 to steward the x402 payment protocol, contributed by Coinbase. The protocol embeds payments directly into web interactions, so AI agents, APIs and apps can transact value as easily as they exchange data. It was initially developed by Coinbase, Cloudflare and Stripe, and launched with support from firms including Adyen, Amazon Web Services, Google, Mastercard, Microsoft, Shopify and Visa. This release does not name Quant. Quant's own July 2026 note says it joined the Foundation to connect agent payments to tokenised bank money, which is the link between this open protocol and the regulated banking system.",
     "regions": [
       "US"
     ]
@@ -1102,7 +1102,7 @@
     "kind": "standards",
     "hrefKey": "micaRegulation",
     "authors": [],
-    "lede": "Regulation (EU) 2023/1114 — MiCA — is the EU's harmonised framework for markets in crypto-assets: authorisation for service providers, white papers for issuers, and specific rules for asset-referenced and e-money tokens. It is the rulebook every EU stablecoin and tokenised-asset project now works inside.",
+    "lede": "Regulation (EU) 2023/1114, known as MiCA, is the EU's harmonised framework for markets in crypto-assets. It sets authorisation rules for crypto-asset service providers, white paper requirements for issuers, and specific rules for asset-referenced tokens and e-money tokens. It expressly excludes crypto-assets that already qualify as financial instruments, deposits or funds, and it does not regulate the underlying technology. The regulation also requires disclosure of the climate and environmental impacts of consensus mechanisms. This source does not name Quant, but it is the rulebook every EU stablecoin and tokenised-asset project now works inside, and it shapes the legal ground on which tokenised deposits and programmable money operate in Europe.",
     "regions": [
       "EU"
     ]
@@ -1115,7 +1115,7 @@
     "kind": "standards",
     "hrefKey": "geniusAct",
     "authors": [],
-    "lede": "The GENIUS Act, signed 18 July 2025, is the US federal framework for payment stablecoins: only permitted issuers may issue them, reserves must back them one-to-one, and issuers must disclose redemption policies and publish monthly reserve details.",
+    "lede": "The GENIUS Act, Public Law 119-27, was signed on 18 July 2025 and is the US federal framework for payment stablecoins. Only permitted issuers may issue payment stablecoins, reserves must back them one-to-one, and issuers must disclose redemption policies and publish monthly reserve details. The Act defines payment stablecoins and sets out which federal banking agencies supervise which issuers. This source does not name Quant. It matters for the library because it is the law that now governs the stablecoin side of programmable money in the US, alongside the tokenised-deposit work Quant does with banks.",
     "regions": [
       "US"
     ]
@@ -1128,7 +1128,7 @@
     "kind": "standards",
     "hrefKey": "fdicGeniusFinalRules",
     "authors": [],
-    "lede": "The FDIC's final rule implementing the GENIUS Act sets the regime for bank-issued payment stablecoins: reserve requirements, redemption standards and supervisory expectations. It is the rulebook US banks issue stablecoins under.",
+    "lede": "The FDIC Board approved a final rule on 10 December 2026 implementing the GENIUS Act for the banks it supervises. The rule sets procedures for FDIC-supervised institutions to issue payment stablecoins through subsidiaries, with prudential requirements covering issuer activities, reserve assets, redemption, capital and risk management. It also covers institutions providing custodial and safekeeping services for payment stablecoins. The rule clarifies that deposits held as reserves backing stablecoins are not insured to stablecoin holders on a pass-through basis, while tokenised deposits that meet the statutory definition of a deposit are treated the same as other deposits. The rule takes effect on 18 January 2027, the same day as the GENIUS Act, and this source does not name Quant.",
     "regions": [
       "US"
     ]
@@ -1141,7 +1141,7 @@
     "kind": "standards",
     "hrefKey": "fcaBoeRoadmap",
     "authors": [],
-    "lede": "The FCA and the Bank of England set out an 18-initiative roadmap to transform UK wholesale markets through tokenisation, including settlement in central bank money by 2028. It is the clearest official statement yet of where UK market infrastructure is heading.",
+    "lede": "The FCA and the Bank of England published a joint roadmap on 7 December 2026 with 18 initiatives to transform UK wholesale markets through tokenisation. It covers the full trade lifecycle, from a permanent regime for issuing and settling tokenised securities by mid-2028 to clearer rules on safeguarding, collateral and the prudential treatment of tokenised assets. Payments and settlement are included too, with full integration of tokenised activity with central bank money planned for 2028. The authorities estimate tokenisation could add up to 33 billion pounds a year to UK GDP by 2035, with two-thirds of that gain outside the financial sector. This source does not name Quant, but it is the clearest official statement yet of where UK market infrastructure is heading, and it is the policy backdrop for Quant's UK tokenised-deposit programmes.",
     "regions": [
       "UK"
     ]
@@ -1154,7 +1154,7 @@
     "kind": "standards",
     "hrefKey": "boeDss",
     "authors": [],
-    "lede": "The Bank of England and FCA Digital Securities Sandbox, open for applications since September 2024, lets firms issue, trade and settle tokenised securities under modified UK law. It is the testing ground where tokenised-market rules are written before they become permanent.",
+    "lede": "The Bank of England and FCA Digital Securities Sandbox has been open for applications since September 2024. Firms of all sizes and at all stages of development can apply, as long as they are legally established in the UK, whether they are already authorised institutions such as exchanges or recognised central securities depositories, or new entrants. Applicants must set out the regulatory barriers their business model faces and how the sandbox's modified rules might help overcome them. Firms that only take part in sandbox activity, such as issuers, custodians or investors, and technology firms providing services to sandbox entrants, do not need to apply. This source does not name Quant, but the sandbox is where tokenised-market rules are tested before they become permanent, so it is the testing ground for the market Quant's infrastructure serves.",
     "regions": [
       "UK"
     ]
@@ -1167,7 +1167,7 @@
     "kind": "standards",
     "hrefKey": "ecbRulebook091",
     "authors": [],
-    "lede": "The ECB's draft digital euro scheme rulebook v0.91 (July 2026) sets the single set of rules, standards and procedures for digital euro payments across the euro area. Quant is a pioneer partner in the digital euro project, which the rulebook governs.",
+    "lede": "The ECB published draft version 0.91 of the digital euro scheme rulebook on 2 July 2026. It runs to 177 pages and sets the single set of rules, standards and procedures for digital euro payments across the euro area, developed with the Rulebook Development Group of European payments associations. The document is an interim draft and is explicitly preliminary and non-binding, and the ECB says it should not be used as a basis for implementing systems or processes. Quant is a pioneer partner in the digital euro project, which this rulebook governs. The draft status matters: the rules are still being written, and the final approved rulebook will be the one that counts.",
     "regions": [
       "EU"
     ]
@@ -1183,7 +1183,7 @@
       "Agustín Carstens",
       "Nandan Nilekani"
     ],
-    "lede": "Carstens and Nilekani's BIS working paper lays out the Finternet: multiple financial ecosystems interconnected like the internet, built on tokenisation and unified ledgers. It is the central bankers' own blueprint for the system Quant's gateway is built to connect.",
+    "lede": "Agustin Carstens and Nandan Nilekani set out the Finternet in BIS Working Paper 1178, published 15 April 2024. The Finternet is a vision of multiple financial ecosystems interconnected with each other, much like the internet, putting individuals and businesses at the centre of their financial lives. Unified ledgers are the proposed vehicle, combining tokenisation with central bank money, tokenised deposits and tokenised assets on a programmable platform. The paper lays out the economic rationale, the technical, regulatory and legal building blocks, and eight fundamental design considerations for the future financial system. This source does not name Quant, but the connection is the vision itself: an internet of financial ecosystems is what Quant's gateway and orchestration layer are built to connect.",
     "regions": [
       "INTL"
     ]
@@ -1196,7 +1196,7 @@
     "kind": "survey",
     "hrefKey": "fsbTokenisation",
     "authors": [],
-    "lede": "The FSB's October 2024 report to the G20 finds tokenisation too small to threaten financial stability — for now — and names five vulnerabilities to watch: liquidity and maturity mismatch, leverage, asset price and quality, interconnectedness and operational fragility.",
+    "lede": "The Financial Stability Board reported to the G20 in October 2024 on the financial stability implications of tokenisation. It found tokenisation too small to threaten financial stability for now, while naming five vulnerabilities to watch: liquidity and maturity mismatch, leverage, asset price and quality, interconnectedness and operational fragility. The report covers DLT-based tokenisation across the financial system, including tokenised money, assets and funds. This source does not name Quant. It is the global regulators' own risk map for the tokenisation shift, and it frames the safeguards that tokenised-deposit and programmable-money programmes have to build in from the start.",
     "regions": [
       "INTL"
     ]
@@ -1211,7 +1211,7 @@
     "authors": [
       "Maurice Herlihy"
     ],
-    "lede": "Herlihy's PODC 2018 paper gives the theory of atomic cross-chain swaps: parties exchange assets across chains with hashed timelock contracts, so either every swap happens or none does. It proves atomic swaps are possible exactly when the swap graph is strongly connected.",
+    "lede": "Maurice Herlihy's 2018 paper gives the theory of atomic cross-chain swaps. Parties exchange assets across chains, for example trading bitcoin for ether, using hashed timelock contracts, so either every swap happens or none does. The paper proves such a protocol is possible exactly when the swap graph is strongly connected, and gives a protocol with time complexity based on the graph's diameter. The guarantees are that conforming parties all get their swaps, no conforming party ends up worse off if others deviate, and no coalition has an incentive to deviate. This source does not name Quant, but it is foundational theory for moving value across chains safely, which is the problem Overledger and Fusion solve in production for banks and asset managers.",
     "regions": [
       "US"
     ]
@@ -1226,7 +1226,7 @@
     "authors": [
       "Elli Androulaki et al."
     ],
-    "lede": "The EuroSys 2018 paper describes Hyperledger Fabric, the permissioned ledger that runs much of enterprise DLT — including Oracle's Blockchain Platform. Modular consensus, general-purpose smart contracts, and no native cryptocurrency: the design Overledger connects to.",
+    "lede": "The EuroSys 2018 paper by Elli Androulaki and colleagues describes Hyperledger Fabric, a modular system for running permissioned blockchains. Fabric supports modular consensus protocols tailored to different trust models, runs distributed applications written in standard general-purpose programming languages, and has no systemic dependency on a native cryptocurrency. Membership is portable and can integrate with industry-standard identity management, which suits regulated institutions. This source does not name Quant. Fabric is the ledger underneath Oracle's Blockchain Platform, which Quant connects to, and it runs much of enterprise DLT, so it is one of the core ledgers Overledger has to speak to.",
     "regions": [
       "EU",
       "US"
@@ -1243,7 +1243,7 @@
       "Paolo Tasca",
       "Claudio J. Tessone"
     ],
-    "lede": "Tasca and Tessone's 2019 taxonomy breaks blockchains into their building blocks and classifies each one, giving the field a shared vocabulary for comparing architectures. It is the paper the desk's own research leans on when it sorts one ledger design from another.",
+    "lede": "Paolo Tasca and Claudio Tessone published this taxonomy of blockchain technologies in 2019, in Ledger and on arXiv. They take a bottom-up approach, breaking blockchains into building blocks, classifying each block into main and subcomponents, and comparing the alternative layouts. The result is a taxonomy tree that works as a navigation tool across different blockchain architectural configurations. Tasca is a Quant whitepaper author, so the paper sits close to Quant's own research lineage. It gives the field a shared vocabulary for comparing ledger designs, which is what any interoperability layer needs before it can connect them.",
     "regions": [
       "UK",
       "EU"
@@ -1259,7 +1259,7 @@
     "authors": [
       "Mike Hearn"
     ],
-    "lede": "Hearn's 2016 technical whitepaper defines Corda: a distributed ledger for financial agreements that shares transactions only with the parties who need them, with notaries preventing double-spending. Corda is the ledger R3 brought to the UK RLN — and one of the ledgers Overledger connects.",
+    "lede": "Mike Hearn's 2016 technical whitepaper defines Corda, a distributed ledger built for financial agreements. Transactions are shared only with the parties who need to see them, rather than broadcast to the whole network, and notaries prevent double-spending. Corda is designed for the privacy and finality that regulated financial institutions require. Corda is the ledger R3 brought to the UK Regulated Liability Network, and it is one of the ledgers Overledger connects. This entry is expanded from the existing lede and the paper's title and authors, because the source PDF could not be read directly.",
     "regions": [
       "US"
     ]
@@ -1272,7 +1272,7 @@
     "kind": "standards",
     "hrefKey": "iso20022Home",
     "authors": [],
-    "lede": "ISO 20022 is the international standard for the messages financial institutions exchange — payments, statements, securities and FX confirmations — first published in 2004 and maintained by SWIFT as registration authority. Every tokenised payment still has to speak this language to settle.",
+    "lede": "ISO 20022 is the international standard for the messages financial institutions exchange, covering payments, statements, securities and foreign exchange confirmations. It was first published in 2004, is prepared by ISO Technical Committee TC68 for financial services, and is maintained by SWIFT as registration authority. The standard gives the whole industry one common platform and repository for developing financial messages. This source does not name Quant. It belongs in the library because every tokenised payment still has to speak this language to settle, so programmable money is built on top of ISO 20022, not instead of it.",
     "regions": [
       "Standards"
     ]
@@ -1285,7 +1285,7 @@
     "kind": "primary",
     "hrefKey": "siaQuantTest",
     "authors": [],
-    "lede": "SIA and Quant integrated Overledger into SIAchain — 580 European network nodes on SIAnet — and bridged permissioned instances across SIAchain, R3 Corda and a private Ethereum network. Partnership announced 5 June 2019; the test was declared successful in June 2020. Quant's own work.",
+    "lede": "SIA and Quant successfully tested blockchain interoperability in June 2020, after a partnership announced on 5 June 2019. Quant's Overledger technology was integrated into SIAchain, the private blockchain infrastructure running on SIAnet, a fibre network of 580 European nodes stretching over 208,000 kilometres. The test bridged permissioned blockchain instances across SIAchain, R3 Corda and a private Ethereum network, which could not previously be connected. The use cases covered notarisation, payments and KYC, and the two firms then planned to take further interoperability use cases to market together. It is an early, concrete demonstration of Overledger connecting different ledgers in production infrastructure.",
     "regions": [
       "EU",
       "UK"
@@ -1299,7 +1299,7 @@
     "kind": "primary",
     "hrefKey": "inatbaFounding",
     "authors": [],
-    "lede": "Quant was a founding member of INATBA at the EU launch: incorporation 6 March 2019 in Brussels, 105 founding members, and Gilbert Verdian an official signatory. The association develops interoperability guidelines and standards with regulators. Quant's own work.",
+    "lede": "Quant Network was a founding member of INATBA, the International Association for Trusted Blockchain Applications, at its incorporation in Brussels on 6 March 2019. There were 105 founding members, and Quant founder and CEO Gilbert Verdian was selected as an official signatory at the event. INATBA was promoted by the EU's European Blockchain Partnership, a collaboration of 26 EU countries plus Norway. Quant's own page links this to its earlier work founding the Blockchain ISO Standard TC307 in 2015, where 53 countries now collaborate, and says Quant will help INATBA work with ISO TC307. This is Quant's own work, and Verdian is quoted saying the association should help build an open and interoperable framework for blockchain and distributed ledger technology.",
     "regions": [
       "EU",
       "UK"
@@ -1313,7 +1313,7 @@
     "kind": "primary",
     "hrefKey": "bisNexus",
     "authors": [],
-    "lede": "Nexus connects domestic instant payment systems so cross-border payments land within 60 seconds in most cases. Blueprint published July 2024; the central banks of India, Indonesia, Malaysia, the Philippines, Singapore and Thailand incorporated Nexus Global Payments in 2025 and the BIS handed the project over. BIS work, not Quant's.",
+    "lede": "Project Nexus connects domestic instant payment systems so a payment can cross borders and land within 60 seconds in most cases. Instead of building a custom connection for every new country, a payment system operator makes one connection to Nexus and reaches every other country on the network. The BIS Innovation Hub Singapore Centre started the project in 2022 with central bank partners and published a full blueprint in July 2024. In 2025 the central banks of India, Indonesia, Malaysia, the Philippines, Singapore and Thailand set up Nexus Global Payments to take it live, and the BIS handed the project over. This is BIS work, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1326,7 +1326,7 @@
     "kind": "primary",
     "hrefKey": "bisNexusBlueprint",
     "authors": [],
-    "lede": "The July 2024 blueprint for multilateral linking of instant payment systems: Nexus Gateways that coordinate compliance, FX and message translation, plus the overarching Nexus Scheme and rulebook. BIS work, not Quant's.",
+    "lede": "The July 2024 blueprint sets out how Nexus links instant payment systems across countries in a standardised way. Nexus Gateways sit between the domestic systems and coordinate compliance checks, foreign exchange and message translation so a payment can move end to end. Above the gateways sits the Nexus Scheme with a shared rulebook that governs how participants join and operate. The blueprint is the document that turned the Nexus proof of concept and prototype into a plan for live implementation. This is BIS work, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1339,7 +1339,7 @@
     "kind": "primary",
     "hrefKey": "bisMbridge",
     "authors": [],
-    "lede": "A multi-CBDC platform shared by central banks on the mBridge Ledger, built for instant cross-border payments and settlement. Reached minimum viable product in mid-2024; the BIS handed it to the partners in October 2024. BIS work, not Quant's.",
+    "lede": "Project mBridge is a multi-CBDC platform shared by central banks, built on a new native blockchain called the mBridge Ledger for instant cross-border payments and settlement. It was built by the BIS Innovation Hub with the Hong Kong Monetary Authority, the Bank of Thailand, the Digital Currency Institute of the People's Bank of China and the Central Bank of the United Arab Emirates, with the Saudi Central Bank joining in 2024. The platform reached minimum viable product in mid-2024 and can carry real-value transactions, subject to each jurisdiction being ready. The BIS handed the project to its partners in October 2024. This is BIS work, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1352,7 +1352,7 @@
     "kind": "primary",
     "hrefKey": "bisMbridgeReport",
     "authors": [],
-    "lede": "The 2022 pilot in real value: 20 commercial banks across four jurisdictions, over 160 payment and FX transactions worth more than $22 million on the mBridge platform. BIS work, not Quant's.",
+    "lede": "The 2022 report records the mBridge pilot in real value: 20 commercial banks across four jurisdictions carried out more than 160 payment and foreign exchange transactions worth over 22 million dollars between 15 August and 23 September 2022. The pilot tested international trade as its first use case, with central banks each running a validating node on the mBridge Ledger and commercial banks transacting for their clients. The platform was built with a modular design, so payment, foreign exchange, capital management and compliance functions are separate and can be adapted to each jurisdiction's rules. Banks that took part asked for more liquidity management tools, more use cases and more currencies, and for a fuller legal and governance framework before the platform moves to production. This is BIS work, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1365,7 +1365,7 @@
     "kind": "survey",
     "hrefKey": "bisCbdcLessons",
     "authors": [],
-    "lede": "Compares the four cross-border CBDC experiments — Inthanon-LionRock2, Jura, Dunbar and mBridge — and finds common multi-CBDC platforms operationally feasible, faster, cheaper and more transparent. BIS work, not Quant's.",
+    "lede": "This BIS paper compares four cross-border CBDC experiments: Inthanon-LionRock2, Jura, Dunbar and mBridge. It finds that common platforms holding more than one CBDC are operationally feasible and can make cross-border payments faster, cheaper and more transparent. The experiments differ in design, but they share the same lesson that a shared multi-CBDC platform works in practice. Policy, legal, governance and economic questions still stand in the way of going live, and the paper says central banks will need to work together to answer them. This is BIS work, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1378,7 +1378,7 @@
     "kind": "primary",
     "hrefKey": "bisAer2023",
     "authors": [],
-    "lede": "The unified-ledger blueprint: central bank money, tokenised deposits and tokenised assets on one programmable platform, with atomic settlement and smart-contract conditionality. The vision Project Agorá was built to test. BIS work, not Quant's.",
+    "lede": "The BIS Annual Economic Report for 2023 sets out the unified ledger blueprint for the future monetary system. It puts central bank money, tokenised deposits and tokenised assets together on one programmable platform, so settlement can be atomic and smart contracts can add conditions to payments. The report presents tokenisation as the next step after the dematerialisation and digitalisation of money, and says it could unlock economic arrangements that today's frictions make impractical. It also allows that several ledgers with different uses could coexist, linked by application programming interfaces to keep them interoperable, and Project Agora was built to test this vision. This is BIS work, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1391,7 +1391,7 @@
     "kind": "primary",
     "hrefKey": "bisAgoraPrototype",
     "authors": [],
-    "lede": "The prototype demonstrated atomic settlement of wholesale cross-border transactions in tokenised central bank reserves and tokenised commercial bank deposits, with finality across currencies. Real-value testing to follow; Bank of Canada has also joined the project. BIS work; updates the 2024 Agorá launch item already in the library.",
+    "lede": "The Project Agora prototype, reported by the BIS on 27 May 2026, showed how tokenisation can improve wholesale cross-border payments while settlement stays in central bank reserves. It demonstrated atomic settlement of wholesale cross-border transactions in tokenised central bank reserves and tokenised commercial bank deposits, with finality across currencies and jurisdictions. The work brought together seven central banks, including the Bank of England and the Federal Reserve Bank of New York, with more than 40 private sector financial institutions. A layered design lets each central bank keep control of its own currency while privacy is protected at balance and transaction level, and legal analysis found settlement finality achievable in all seven participating jurisdictions. The project will move to real-value testing, the Bank of Canada has joined, and this is BIS work that does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1404,7 +1404,7 @@
     "kind": "standards",
     "hrefKey": "ebsi",
     "authors": [],
-    "lede": "The EU's pan-European public-sector blockchain infrastructure, built through the European Blockchain Partnership: verifiable credentials, notarisation and diplomas on a peer-to-peer node network. Governance is evolving with the EUROPEUM-EDIC, a new legal entity preparing EBSI for production. EU work, not Quant's.",
+    "lede": "The European Blockchain Services Infrastructure is the EU's pan-European public-sector blockchain infrastructure, set up in 2018 by 29 countries and the European Commission through the European Blockchain Partnership. It runs as a decentralised network of nodes across Europe, so there is no single database and records are tamper-proof. Its main uses are verifiable credentials and track and trace, covering diplomas and professional certificates, company credentials and product provenance, using decentralised identifiers and verifiable credentials. Governance is now evolving under EUROPEUM-EDIC, a new legal entity preparing EBSI for production. This is EU work, and it does not name Quant.",
     "regions": [
       "EU"
     ]
@@ -1417,7 +1417,7 @@
     "kind": "primary",
     "hrefKey": "lacchainLaunch",
     "authors": [],
-    "lede": "IDB Lab launched the LAC-Chain alliance at FOROMIC 2018 to build a permissioned public blockchain for Latin America and the Caribbean — an inclusive blockchain ecosystem for the region. IDB work, not Quant's.",
+    "lede": "IDB Lab launched the LAC-Chain alliance at the FOROMIC 2018 conference in Barranquilla, Colombia, to build a permissioned public blockchain for Latin America and the Caribbean. The founding alliance brought together the Alastria Consortium, ConsenSys, Everis, NTT Data, the Enterprise Ethereum Alliance and RSK, with the Ethereum Foundation, Hyperledger, the MIT Media Lab, IBM and Accenture to follow. Its aim was an inclusive blockchain ecosystem that reaches the region's most underserved people, with use cases including financial inclusion, agricultural traceability, green certification, social transfers, property records and digital identity. IDB Lab's manager said blockchain could give people excluded from the formal system access to financial services and ownership of their own data. This is IDB work, and the announcement does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1430,7 +1430,7 @@
     "kind": "primary",
     "hrefKey": "lacchainBesu",
     "authors": [],
-    "lede": "The case study: a permissioned public network on Hyperledger Besu — 191 nodes deployed as of August 2022, more than 60 projects, 15 countries. Related ecosystem, not Quant's.",
+    "lede": "This Hyperledger Foundation case study describes LACChain as a permissioned public blockchain built on Hyperledger Besu, launched in March 2019 and sponsored by IDB Lab. It was built for organisations that find permissionless public blockchains unsuitable for regulated work and private blockchains too costly to scale. As of August 2022 it had 191 nodes deployed, more than 60 projects, more than 101 entities on the network and 15 countries building ecosystems, with over 40 projects aimed at inclusion. There are no transaction fees for users, and a neutral governance framework keeps it compliant with regulation. This is related ecosystem work, not Quant's, and it does not name Quant.",
     "regions": [
       "INTL"
     ]
@@ -1443,7 +1443,7 @@
     "kind": "survey",
     "hrefKey": "capgeminiWpr2027",
     "authors": [],
-    "lede": "Capgemini's World Payments Report 2027 (September 2026): 1,100+ large corporates surveyed; stablecoins, tokenised deposits and CBDCs projected at ~4% of global payments volume by 2030; banks risk $230bn in revenue and $4tn sits trapped in settlement accounts. Tokenised deposits are banks' top near-term priority; only 21% are scaling one. Capgemini's own work — Capgemini is Quant's joint-paper partner, the report itself is not a Quant publication.",
+    "lede": "Capgemini's World Payments Report 2027, published in September 2026, surveyed more than 1,100 large corporates in its 22nd edition. It projects that stablecoins, tokenised deposits and central bank digital currencies will account for about 4 percent of global payments volume by 2030, putting about 230 billion dollars of bank payments revenue at risk. Three quarters of corporates describe cross-border payments as slow, costly and unpredictable, with a typical business-to-business cross-border payment taking about 3.5 days end to end and costing about 2 percent of its value. Tokenised deposits are banks' top near-term priority for keeping deposits and preserving liquidity, yet only 21 percent are scaling one. Capgemini is Quant's joint-paper partner, but this report is Capgemini's own work and is not a Quant publication.",
     "regions": [
       "INTL"
     ]
@@ -1456,7 +1456,7 @@
     "kind": "primary",
     "hrefKey": "fedSptf",
     "authors": [],
-    "lede": "The Federal Reserve's 2015 plan for improving the US payment system created two task forces — faster payments and secure payments — to advise the Fed on payment security. Verdian sits on Federal Reserve committees, per his ITU biography. The Task Force is the Fed's work, not Quant's.",
+    "lede": "In this June 2015 speech, Federal Reserve Governor Jerome Powell set out the Fed's plan for a safer and faster US payment system. Americans make more than 120 billion noncash payments a year, and the Fed had heard from the public that the US was falling behind other countries on speed and security. The Fed published a consultation paper in 2013 and a strategy paper, Strategies for Improving the US Payment System, in early 2015. To carry the work forward it set up two task forces, one for faster payments and one for payment security, with the security experts advising the faster payments group. This is the Federal Reserve's work, not Quant's, though Verdian sits on Federal Reserve committees, per his ITU biography.",
     "regions": [
       "US"
     ]
@@ -1478,7 +1478,7 @@
       "Anders Brownworth",
       "Neha Narula"
     ],
-    "lede": "MIT and the Boston Fed's Phase 1 CBDC transaction processor: two architectures reaching 170,000 and 1.7 million transactions per second. It does not name Quant; it is the US central-bank counterpart to the BIS/BoE CBDC work elsewhere in the library.",
+    "lede": "Project Hamilton Phase 1, from MIT's Digital Currency Initiative and the Federal Reserve Bank of Boston in 2022, built a high-performance transaction processor for a hypothetical general-purpose CBDC. It tested two architectures: one reaching about 170,000 transactions per second and another reaching about 1.7 million transactions per second. The goal was to show that a CBDC processor could be fast, low-latency and resilient enough for a large country, while staying flexible about design choices such as privacy and intermediation. The paper stresses that this is research, not a production system, and it does not assess the policy, regulatory or legal questions of issuing a CBDC. It does not name Quant, and it is the US central-bank counterpart to the BIS and Bank of England CBDC work elsewhere in the library.",
     "regions": [
       "US"
     ]
@@ -1496,7 +1496,7 @@
       "Madars Virza",
       "Neha Narula"
     ],
-    "lede": "The Hamilton follow-on: a parallel smart-contract platform for a CBDC that runs unmodified Ethereum contracts (118,000 ERC-20 transactions per second on 128 hosts). It does not name Quant; it is the programmability companion to the Phase 1 processor.",
+    "lede": "PArSEC is the follow-on to Project Hamilton Phase 1: a platform for executing smart contracts in parallel at scale. Its key insight is that correct smart contract execution does not need a single linear transaction history, so transactions that do not conflict can run at the same time. It runs unmodified Ethereum contracts, reaching 118,000 ERC-20 transactions per second on 128 hosts, and its Ethereum Virtual Machine integration is a drop-in replacement for standard tooling. The paper argues that CBDC and securities settlement use cases do not need decentralised validation, since the parties are known and regulated and can rely on auditing and legal agreements. It does not name Quant, and it is the programmability companion to the Phase 1 processor.",
     "regions": [
       "US"
     ]
@@ -1511,7 +1511,7 @@
     "authors": [
       "MIT Digital Currency Initiative"
     ],
-    "lede": "The open-source code behind Project Hamilton — the atomizer and two-phase-commit processors and the PArSEC smart-contract layer, released under the MIT licence. It does not name Quant; it is the runnable artefact behind the two Hamilton papers above.",
+    "lede": "OpenCBDC-tx is the open-source code behind Project Hamilton, released under the MIT licence by the MIT Digital Currency Initiative. It contains the two transaction processors from Phase 1, the Atomizer and the two-phase-commit design, plus the PArSEC smart-contract layer. The Atomizer reaches about 170,000 transactions per second with geo-replicated latency under two seconds, while the two-phase-commit design reaches about 1.7 million transactions per second with latency under one second. Both designs recover from multiple data centre outages in under ten seconds with no data loss. It does not name Quant, and it is the runnable artefact behind the two Hamilton papers above.",
     "regions": [
       "US"
     ]
@@ -1527,7 +1527,7 @@
       "Vinton G. Cerf",
       "Robert E. Kahn"
     ],
-    "lede": "The internet's founding paper: the gateway design that lets different packet networks interconnect — the direct ancestor of the 'network of networks' idea. An internet document, not a Quant publication; it does not name Quant.",
+    "lede": "This is the internet's founding paper, published by Vinton Cerf and Robert Kahn in IEEE Transactions on Communications in May 1974. It proposes a gateway design that lets different packet networks interconnect, so resources on one network can be shared with another. The protocol handles different packet sizes, transmission failures, sequencing, flow control and end-to-end error checking, and it creates and destroys logical process-to-process connections. It is the direct ancestor of the network of networks idea that runs through this library. It is an internet document, not a Quant publication, and it does not name Quant.",
     "regions": [
       "US"
     ]
@@ -1544,7 +1544,7 @@
       "Yogen Dalal",
       "Carl Sunshine"
     ],
-    "lede": "The first detailed TCP specification (December 1974), turning the Cerf–Kahn design into a buildable protocol. An internet standards document, not a Quant publication; it does not name Quant.",
+    "lede": "RFC 675, published in December 1974 by Vinton Cerf, Yogen Dalal and Carl Sunshine, is the first detailed specification of the Internet Transmission Control Program, TCP. It turns the Cerf and Kahn design into a buildable protocol, defining sockets, connections, ports and the way processes exchange letters broken into fragments. A pair of sockets forms a connection that can carry data in both directions, and socket names are made unique across all connected networks. It is an internet standards document, not a Quant publication, and it does not name Quant.",
     "regions": [
       "US"
     ]
@@ -1559,7 +1559,7 @@
     "authors": [
       "Tim Berners-Lee"
     ],
-    "lede": "The March 1989 proposal for a global hypertext system — the World Wide Web, the web of linked documents built on the internet. An internet founding document, not a Quant publication; it does not name Quant.",
+    "lede": "Tim Berners-Lee wrote this proposal at CERN in March 1989 to solve a practical problem: with staff typically staying about two years, information about complex and changing experiments kept being lost. His answer was a global hypertext system in which documents link to each other, so information could be found and followed instead of buried. At the time he called the idea Mesh, and only chose the name World Wide Web when he wrote the code in 1990. The proposal became the World Wide Web, the web of linked documents built on the internet. It is an internet founding document, not a Quant publication, and it does not name Quant.",
     "regions": [
       "EU"
     ]
@@ -1574,7 +1574,7 @@
     "authors": [
       "Paul Baran"
     ],
-    "lede": "The 1964 RAND memorandum that introduced the distributed (mesh) network — centralised vs decentralised vs distributed — and showed a distributed network survives node and link destruction. An internet pre-history document, not a Quant publication; it does not name Quant.",
+    "lede": "Paul Baran's 1964 RAND memorandum introduced the distributed communications network and compared it with centralised and decentralised designs. A centralised star network fails if its single central node is destroyed, and a decentralised network can be broken by destroying a small number of nodes, while a distributed mesh keeps working after nodes and links are lost. Baran proposed standard-format message blocks with adaptive store-and-forward routing, where each node chooses paths from recent traffic history with no central control point. He also showed that high connectivity lets a network use cheap, unreliable links that would be unusable in other designs. It is an internet pre-history document, not a Quant publication, and it does not name Quant.",
     "regions": [
       "US"
     ]
@@ -1591,7 +1591,7 @@
       "Paolo Tasca",
       "Tiziana Di Matteo"
     ],
-    "lede": "Tasca's most-cited paper (500+ citations): blockchain's basic concepts traced from Bitcoin to industry and society, from the UCL Centre for Blockchain Technologies. It does not name Quant.",
+    "lede": "This 2017 IEEE Computer paper by Tomaso Aste, Paolo Tasca and Tiziana Di Matteo explains blockchain's fundamental concepts and traces the technology from the Bitcoin digital cash system to recent applications in industry and society. It sets out the challenges and opportunities the authors saw for blockchain beyond cryptocurrency, and it comes from the UCL Centre for Blockchain Technologies. It is Tasca's most-cited paper, with more than 500 citations. It does not name Quant, and it sits in the library as the early academic framing of the field Tasca later worked in.",
     "regions": [
       "UK"
     ]
@@ -1608,7 +1608,7 @@
       "Hazem Danny Al-Nakib",
       "Paolo Tasca"
     ],
-    "lede": "A government-backed, privately operated digital currency design that keeps cash's privacy and owner-custodianship via non-custodial wallets and blind signatures — directly relevant to the library's CBDC strand. It does not name Quant.",
+    "lede": "This 2021 paper by Geoffrey Goodell, Hazem Danny Al-Nakib and Paolo Tasca proposes a government-backed, privately operated digital currency that keeps the key features of cash. Non-custodial wallets backed by privacy-enhancing technology, such as blind signatures or zero-knowledge proofs, let people transact privately without a bank account, while every transaction is still registered by a bank or money services business. The design preserves privacy, owner-custodianship, fungibility and accessibility, and it also preserves fractional reserve banking and the existing two-tier banking system. It is directly relevant to the library's CBDC strand, since it shows how a retail digital currency could protect privacy and still be regulated. It does not name Quant.",
     "regions": [
       "UK"
     ]
@@ -1625,7 +1625,7 @@
       "Paolo Tasca",
       "Claudio J. Tessone"
     ],
-    "lede": "Applies the Tasca–Tessone taxonomy (already in the library) to 107 blockchains over 2009–2019, showing Bitcoin, Ethereum and XRP as the dominant design clusters. It does not name Quant.",
+    "lede": "This 2021 Frontiers in Blockchain paper applies the Tasca and Tessone taxonomy to 107 blockchains built between 2009 and 2019, breaking each one down into its design components to build what the authors call the tree of blockchain. It finds that most design exploration happened in consensus mechanisms and cryptographic primitives, and that some sub-components, such as access and control, can predict the shape of others. It also finds that a few dominant design models, the genetic driving clusters of Bitcoin, Ethereum and XRP, shaped the evolutionary paths of most blockchains that followed. It does not name Quant, and it gives the library a systematic way to compare blockchain designs.",
     "regions": [
       "UK",
       "EU"
@@ -1642,7 +1642,7 @@
       "Nikhil Vadgama",
       "Paolo Tasca"
     ],
-    "lede": "A decade's evidence on where blockchain was actually adopted in supply chains — and where it was tried and abandoned. It does not name Quant.",
+    "lede": "This 2021 Frontiers in Blockchain paper by Nikhil Vadgama and Paolo Tasca maps blockchain adoption in supply chains from 2010 to June 2020, analysing 271 projects. Most activity was in agriculture and grocery and in freight and logistics, and new projects followed the industry's general hype and funding levels. Over the decade the market shifted from private startups to public companies and consortia, and adoption shifted from Ethereum to Hyperledger. Hyperledger-based projects had more market-ready solutions and fewer inactive projects than Ethereum-based ones. It does not name Quant, and it is evidence of where blockchain was actually adopted rather than where it was only promised.",
     "regions": [
       "UK"
     ]
@@ -1663,7 +1663,7 @@
       "Nikhil Vadgama",
       "Juan Ignacio Ibañez"
     ],
-    "lede": "Models the energy per transaction of proof-of-stake systems (Algorand, Ethereum 2.0, Hedera, Polkadot) against proof-of-work: Bitcoin's energy use exceeds all of them by orders of magnitude. It does not name Quant.",
+    "lede": "This 2021 IEEE conference paper models the energy used per transaction by proof-of-stake blockchains and compares it with proof-of-work. It confirms the concern about proof-of-work by showing that Bitcoin's energy consumption exceeds that of all the proof-of-stake systems analysed by at least three orders of magnitude. The proof-of-stake systems studied include Algorand, Ethereum 2.0, Hedera and Polkadot, and the paper finds real differences among them, with permissionless systems using more energy because they replicate data more widely. It also finds that the hardware validators use has a large effect on whether a proof-of-stake chain's energy use is comparable to centralised systems. It does not name Quant.",
     "regions": [
       "UK",
       "EU"
@@ -1682,7 +1682,7 @@
       "Nikhil Vadgama",
       "Jiahua Xu"
     ],
-    "lede": "Tasca's 2025 Cambridge volume (co-edited with Aggarwal, Vadgama and Xu) — the first comprehensive review of digital-asset valuation, pricing and regulation, including a chapter on triple-entry accounting and ledger terminology. Tasca's author bio names Quant Network as a venture he founded, but the book is a general digital-assets volume, not a book about Quant.",
+    "lede": "Digital Assets: Pricing, Allocation and Regulation, published by Cambridge University Press in March 2025, is edited by Reena Aggarwal and Paolo Tasca, with Nikhil Vadgama and Jiahua Xu. It is the first book to give a comprehensive review of studies on the valuation and pricing of cryptocurrencies and digital assets, and it sets out a research agenda on what drives their value. It also covers government responses and regulatory approaches, including new legal frameworks, and includes a chapter on triple-entry accounting and ledger terminology. Tasca's author bio names Quant Network as a venture he founded, but the book is a general digital-assets volume, not a book about Quant.",
     "regions": [
       "UK",
       "US"
@@ -1702,7 +1702,7 @@
       "Thomas Hardjono",
       "Gilbert Verdian"
     ],
-    "lede": "Verdian's own IEEE paper (with Marstein, Chiriac, Riley and Hardjono): a reference framework for implementing SATP, and why standardised bridges are needed after over a billion dollars was stolen from proprietary bridges in 2022 alone. Quant's own research page calls it 'our recent paper'.",
+    "lede": "This is Gilbert Verdian's own IEEE paper from the 2023 International Conference on Blockchain and Cryptocurrency, written with Kjell-Erik Marstein, Alexandru Chiriac, Luke Riley and Thomas Hardjono. It sets out a reference framework for implementing the Secure Asset Transfer Protocol, SATP, the standard for moving digital assets between networks. The paper argues that standardised bridges are needed after more than a billion dollars was stolen from proprietary bridges in 2022 alone. Quant's own research page calls it our recent paper, so this is Quant's own work on the interoperability standards that Overledger is built around.",
     "regions": [
       "UK",
       "EU"
@@ -1719,7 +1719,7 @@
       "Bank for International Settlements",
       "Bank of England"
     ],
-    "lede": "The BIS/Bank of England final report on Project Rosalind (June 2023): a 33-endpoint API layer in six categories, tested in 30+ use cases, for a two-tier retail CBDC. This is the report PDF, distinct from the BIS project page already in the library. The report text I verified does not itself name Quant — the vendor link is established by Quant's and UST's own announcements, including the UST item below.",
+    "lede": "The BIS and Bank of England final report on Project Rosalind, published in June 2023, describes an API layer for a two-tier retail CBDC. The layer has 33 endpoints in six categories and was tested in more than 30 use cases, showing how a central bank could distribute a retail CBDC through private sector providers. The report itself does not name Quant. The vendor link is established by Quant's and UST's own announcements, including the UST item below, which names Quant as the partner behind the underlying infrastructure and blockchain platform.",
     "regions": [
       "UK",
       "INTL"
@@ -1735,7 +1735,7 @@
     "authors": [
       "UST"
     ],
-    "lede": "UST's own announcement of its Project Rosalind role: it built the frontend API layer (33 endpoints, six categories) and names Quant explicitly as its partner providing 'the underlying infrastructure and blockchain platform'. This is the UST-side record the library was missing.",
+    "lede": "UST announced on 27 June 2023 that it was the innovation vendor for Project Rosalind, the BIS and Bank of England experiment in API prototypes for retail CBDC. UST built the frontend API layer of 33 endpoints in six functional categories and tested it against more than 30 use cases identified with public and private sector collaborators. The announcement names Quant explicitly as its partner, providing the underlying infrastructure and blockchain platform. Francesca Hopwood Road, head of the BIS Innovation Hub London Centre, said the experiment advanced central bank innovation by showing how an API layer could support a retail CBDC system. This is the UST-side record of Quant's role in Rosalind.",
     "regions": [
       "UK",
       "INTL"

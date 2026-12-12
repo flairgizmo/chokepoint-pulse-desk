@@ -4,12 +4,12 @@ All images below are local files in this folder (`public/visuals/news/`),
 downloaded from the linked article pages. Nothing is hotlinked. Each file is
 a JPEG, max 720 px wide, quality ~80 (ffmpeg `-q:v 4` or Pillow q80).
 
-As of 2026-12-08, **every news card uses its article's own image**, except
-the three flagged below (two CoinDesk articles whose images are bot-blocked
-everywhere, and the Mondelli thesis page, which has no image at all) — those
-three use new AI-generated stand-ins, clearly marked, and must be replaced
+As of 2026-12-12, **every news card uses its article's own image**, except
+the nine flagged below (CoinDesk articles whose images are bot-blocked
+everywhere, pages with no image at all, and pages whose thumbnail fetch
+failed) — those nine use new AI-generated stand-ins, clearly marked, and must be replaced
 with the real article image if it ever becomes fetchable (a live-browser
-pass over the CoinDesk pages may recover the two CoinDesk images).
+pass over the CoinDesk pages may recover the CoinDesk images).
 
 ## Mapped — real article images
 
@@ -55,56 +55,61 @@ pass over the CoinDesk pages may recover the two CoinDesk images).
 
 - **ice-usdc-margin** — CoinDesk returned HTTP 429 on every fetch attempt
   (curl, two rounds, Google Translate proxy, Jina reader, Wayback — no
-  snapshot exists). Stand-in: AI-generated NYSE trading floor with a glowing
-  dollar coin (media-generation-news-ice-usdc-margin, 2026-12-08).
+  snapshot exists). Stand-in (regenerated 2026-12-12): Kling promo image,
+  free, 2K, 3:2 — grand empty exchange hall at dawn, gold coin on a dark
+  pedestal, no people, no text, no logos.
   Article: https://www.coindesk.com/markets/2026/12/07/nyse-owner-ice-turns-to-circle-s-usdc-for-futures-collateral-as-wall-street-embraces-longer-hours
 - **chainalysis-gen-labs** — same CoinDesk 429 block, no Wayback snapshot.
-  Stand-in: AI-generated illustration of AI agents exchanging payment tokens
-  (media-generation-news-chainalysis-gen-labs, 2026-12-08).
+  Stand-in (regenerated 2026-12-12): Kling promo image, free, 2K, 3:2 —
+  two glowing gold orbs exchanging a ring of plain gold tokens over a teal
+  circuit-board landscape, no people, no text, no logos.
   Article: https://www.coindesk.com/business/2026/12/07/chainalysis-acquires-ai-agent-crypto-payments-startup-gen-labs-in-usd100-million-deal
 - **nyse-tokenised-securities-platform** — the ICE press release page is
   text-only (no og:image; direct fetch is Cloudflare 403, no usable Wayback
-  snapshot). Stand-in: AI-generated gold line-art NYSE trading hall with
-  teal/gold network streams, no people, no text, no logos (Kling promo
-  image, free, 2026-12-10).
+  snapshot). Stand-in (regenerated 2026-12-12): Kling promo image, free,
+  2K, 3:2 — modern glass exchange building at dusk, golden grid of light
+  across the facade, dark polished plaza, no people, no text, no logos.
   Article: https://ir.theice.com/press/news-details/2026/The-New-York-Stock-Exchange-Develops-Tokenized-Securities-Platform
 - **broadridge-tokenised-shares** — CoinDesk 429-blocked and no Wayback
-  snapshot exists. Stand-in: AI-generated blank stock certificate
-  dissolving into plain gold tokens, no people, no text, no logos (Kling
-  promo image, free, 2026-12-10).
+  snapshot exists. Stand-in (regenerated 2026-12-12): Kling promo image,
+  free, 2K, 3:2 — open bank vault door, warm golden light, neat stacks of
+  plain gold bars inside, teal accent lighting, no people, no text, no logos.
   Article: https://www.coindesk.com/business/2026/12/08/wall-street-heavyweight-broadridge-tokenizes-its-own-stock-as-it-builds-out-blockchain-business
 - **quant-unified-assets** — the Quant article page has no og:image or
   twitter:image (add-news-item.mjs thumbnail fetch FAILED, 2026-12-10).
-  Stand-in: AI-generated ledger blocks flowing into one central balance
-  node, no people, no text, no logos (Kling promo image, free,
-  2026-12-10). Replace with the real article image if Quant ever adds one.
+  Stand-in (regenerated 2026-12-12): Kling promo image, free, 2K, 3:2 —
+  glowing gold sphere with thin teal orbit rings, dark ledger blocks
+  orbiting like planets, no people, no text, no logos. Replace with the
+  real article image if Quant ever adds one.
   Article: https://quant.network/perspectives/unified-assets-issue-once-reach-every-network
 - **stablecoin-executives-2027-outlook** — the ETH Navigator article page
   has no og:image or twitter:image (add-news-item.mjs thumbnail fetch
-  FAILED, 2026-12-11). Stand-in: AI-generated gold line-art bank building,
-  clock and robot hand offering a glowing coin to a payment terminal, no
-  people, no text, no logos (media generation, 2026-12-11). Replace with
-  the real article image if the publisher ever adds one.
+  FAILED, 2026-12-11). Stand-in (regenerated 2026-12-12): Kling promo
+  image, free, 2K, 3:2 — giant clock with a completely blank dial over a
+  night city skyline, long gold hands, no people, no text, no logos.
+  Replace with the real article image if the publisher ever adds one.
   Article: https://ethnavigator.com/2026/12/10/executives-see-a-role-for-stablecoins-in-longer-trading-hours-corporate-treasuries-and-ai-payments/
 - **nasdaq-latitude-ats** — the CoinDesk article page has no og:image or
   twitter:image (add-news-item.mjs thumbnail fetch FAILED, 2026-12-11).
-  Stand-in: AI-generated gold line-art exchange hall with clock and rising
-  candlesticks, no people, no text, no logos (media generation,
-  2026-12-11). Replace with the real article image if the publisher ever
-  adds one.
+  Stand-in (regenerated 2026-12-12): Kling promo image, free, 2K, 3:2 —
+  glowing wireframe globe with golden latitude lines, tall golden bar
+  towers rising from its surface like a skyline, teal oceans, no people,
+  no text, no logos. Replace with the real article image if the publisher
+  ever adds one.
   Article: https://www.coindesk.com/tokenization/2026/12/10/nasdaq-s-tokenized-stock-market-gets-2027-launch-target-with-bny-kraken-parent-on-board
 - **nyse-clear-street-avalanche** — the CoinDesk article page has no
   og:image or twitter:image (add-news-item.mjs thumbnail fetch FAILED,
-  2026-12-11). Stand-in: AI-generated gold line-art hands exchanging a
-  certificate and a coin across a balance scale under a mountain peak, no
-  people faces, no text, no logos (media generation, 2026-12-11). Replace
-  with the real article image if the publisher ever adds one.
+  2026-12-11). Stand-in (regenerated 2026-12-12): Kling promo image, free,
+  2K, 3:2 — snow-capped mountain peak at sunrise, winding road through a
+  pine forest valley, no people, no text, no logos. Replace with the real
+  article image if the publisher ever adds one.
   Article: https://www.coindesk.com/tokenization/2026/12/10/nyse-picks-clear-street-to-handle-tokenized-stock-trades-in-race-with-nasdaq
 - **mondelli-thesis** — page fetched (HTTP 200) but contains no real image: no
   og:image/twitter:image, and the only `<img>` is a 23×30 UI icon. There is
-  no article image to recover. Stand-in: AI-generated library desk with a
-  laptop showing a rising chart (media-generation-news-mondelli-thesis,
-  2026-12-08).
+  no article image to recover. Stand-in (regenerated 2026-12-12): Kling
+  promo image, free, 2K, 3:2 — old university library reading room, open
+  blank book on a wooden desk under a warm brass lamp, no people, no text,
+  no logos.
   Article: https://webthesis.biblio.polito.it/id/eprint/6575
 
 ## Other thumbnails (not news cards)
