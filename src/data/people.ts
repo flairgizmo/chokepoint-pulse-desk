@@ -206,7 +206,7 @@ export const PEOPLE: Person[] = [
     current: true,
     href: 'smitPeople',
     photo: '/people/smit.jpg',
-    bio: 'Vice Chairman of Comcast Corporation. Former President and CEO of Comcast Cable — a man who ran infrastructure at national scale, which is the board’s other kind of experience: not payments, but operating a network millions of people depend on. Quant board director. Documented director — not an operating owner of the technology thesis.',
+    bio: 'Vice Chairman of Comcast Corporation. Former President and CEO of Comcast Cable — a man who ran infrastructure at national scale, which is the board’s other kind of experience: not payments, but operating a network millions of people depend on. Quant board director. A board member, not an operating executive.',
   },
   {
     id: 'yates',
@@ -226,5 +226,5 @@ export const GROUP_LABEL: Record<PersonGroup, string> = {
   heads: 'Heads and architects who ship Overledger, Fusion, Flow and the IETF SATP contributions.',
   founders:
     'Co-founders, the first CTO, the Overledger inventors, and the research engineer who wrote the ACM paper while at Quant. Some have since left. The documents remain.',
-  board: 'Documented directors. Not operating owners of the technology thesis.',
+  board: 'Board members. They govern the company; they do not run the technology day to day.',
 };

@@ -146,7 +146,7 @@ function qntDeskFilms(): string {
   return `<section class="film-rail">
     ${kicker('QNT Desk on YouTube')}
     <div class="section-head">
-      <h2 class="display">The desk’s own videos.</h2>
+      <h2 class="display">QNT Desk’s own videos.</h2>
       <p class="lede-sm">Each video follows an Instagram post in detail. Thumbnails are real frames from the videos themselves.</p>
     </div>
     <ul class="film-grid">${videos
@@ -257,7 +257,7 @@ function filmRail(): string {
     ${kicker('Watch and read')}
     <div class="section-head">
       <h2 class="display">Interviews, conferences, the original pages.</h2>
-      <p class="lede-sm">One picture per film, made for this desk. Official rooms. Click through and you leave for the source.</p>
+      <p class="lede-sm">One picture per film, made for QNT Desk. Official rooms. Click through and you leave for the source.</p>
     </div>
     <ul class="film-grid">${films
       .map(
@@ -561,7 +561,7 @@ function featuredStory(): string {
     <div class="featured-grid">
       ${noteCard(n, true)}
       <div class="featured-aside">
-        <p class="kicker">Why this desk exists</p>
+        <p class="kicker">Why QNT Desk exists</p>
         <h2 class="display">A correspondent’s map of Quant.</h2>
         <p>The Internet of Value is already a banking story: seven UK banks programming sterling deposits on Overledger. Read it as a magazine would — latest first, names and titles on every quote.</p>
         <div class="cta-row">
@@ -681,7 +681,7 @@ export function renderHome(): string {
     ${renderLiveRail()}
 
     <section class="strip">
-      ${kicker('GBTD cohort — the six commercial banks named by UK Finance')}
+      ${kicker('GBTD cohort — the seven commercial banks named by UK Finance')}
       <ul class="wordmarks">${banks}</ul>
       ${kicker('The institutions around that cohort')}
       <ul class="wordmarks muted">
@@ -856,7 +856,7 @@ function verdianRail(): string {
     ${kicker('Verdian on camera')}
     <div class="section-head">
       <h2 class="display">The founder, on the record.</h2>
-      <p class="lede-sm">Every interview, talk and panel with Gilbert Verdian this desk has verified — newest first. Click through and you leave for the source.</p>
+      <p class="lede-sm">Every interview, talk and panel with Gilbert Verdian QNT Desk has verified — newest first. Click through and you leave for the source.</p>
     </div>
     <ul class="film-grid">${appearances
       .map(
@@ -986,9 +986,9 @@ export function renderCbdc(): string {
   )}
   ${quoteRail('cbdc')}
   <ol class="liability-cards">
-    <li data-kind="cbdc"><span class="n">01</span><div><h3>CBDC</h3><p><b>Who owes it.</b> A central bank.</p><p><b>Example.</b> A digital pound, if issued, would sit here.</p><p><b>On this desk.</b> The Bank of England Synchronisation Lab is adjacent experimentation on wholesale rails.</p></div></li>
-    <li data-kind="deposit"><span class="n">02</span><div><h3>Tokenised deposit</h3><p><b>Who owes it.</b> A commercial bank.</p><p><b>Example.</b> GBTD tokens between ${GBTD_BANKS_LIVE.join(', ')}.</p><p><b>On this desk.</b> The live UK Finance pilot. Quant is the named technology partner (Overledger + PayScript), not the issuer.</p></div></li>
-    <li data-kind="stable"><span class="n">03</span><div><h3>Stablecoin / crypto</h3><p><b>Who owes it.</b> Usually a private issuer or protocol.</p><p><b>Example.</b> x402 agent payments can use tokens; Quant’s thesis is to settle them in bank money.</p><p><b>On this desk.</b> Layer 3 in Verdian’s architecture. Do not read a map pin as a coin listing.</p></div></li>
+    <li data-kind="cbdc"><span class="n">01</span><div><h3>CBDC</h3><p><b>Who owes it.</b> A central bank.</p><p><b>Example.</b> A digital pound, if issued, would sit here.</p><p><b>On QNT Desk.</b> The Bank of England Synchronisation Lab is adjacent experimentation on wholesale rails.</p></div></li>
+    <li data-kind="deposit"><span class="n">02</span><div><h3>Tokenised deposit</h3><p><b>Who owes it.</b> A commercial bank.</p><p><b>Example.</b> GBTD tokens between ${GBTD_BANKS_LIVE.join(', ')}.</p><p><b>On QNT Desk.</b> The live UK Finance pilot. Quant is the named technology partner (Overledger + PayScript), not the issuer.</p></div></li>
+    <li data-kind="stable"><span class="n">03</span><div><h3>Stablecoin / crypto</h3><p><b>Who owes it.</b> Usually a private issuer or protocol.</p><p><b>Example.</b> x402 agent payments can use tokens; Quant’s thesis is to settle them in bank money.</p><p><b>On QNT Desk.</b> Layer 3 in Verdian’s architecture. Do not read a map pin as a coin listing.</p></div></li>
   </ol>
   <div class="chapter-stack">${chaptersFor('cbdc').map(chapterCard).join('')}</div>
   ${dykBlock()}`;
@@ -1105,7 +1105,7 @@ export function renderPatents(): string {
     <details class="reveal chapter patent-family" id="family-3">
       <summary>${kicker('Family 3 · API server for DLT interoperability')}<h2>One API request, many ledgers</h2></summary>
       <div class="reveal-body">
-        <p>An API server for DLT interoperability, where a single API request triggers requests to multiple distributed ledgers. Described by Quant (February 2026). What the record shows: Quant’s own announcement links this protection to JP7657255B2 — the Japanese divisional grant of the ordering family, explained below. No separate patent family number was verified, and the desk does not claim one. It is a divisional grant, not a third standalone family in the patent-office record — the least-recognised of the three protections, and the one most often overstated elsewhere.</p>
+        <p>An API server for DLT interoperability, where a single API request triggers requests to multiple distributed ledgers. Described by Quant (February 2026). What the record shows: Quant’s own announcement links this protection to JP7657255B2 — the Japanese divisional grant of the ordering family, explained below. No separate patent family number was verified, and QNT Desk does not claim one. It is a divisional grant, not a third standalone family in the patent-office record — the least-recognised of the three protections, and the one most often overstated elsewhere.</p>
         <p><strong>What it is useful for:</strong> the gateway pattern itself — one request in, coordinated work across ledgers out — which is what Overledger sells as a product.</p>
       </div>
     </details>
@@ -1139,7 +1139,7 @@ export function renderPatents(): string {
         <p><strong>What problem it solves.</strong> Two transactions on two different chains cannot normally be compared, because each chain runs its own clock. A payment on one ledger and a payment on another have no common timestamp. Without an agreed order, you cannot prove which payment arrived first, you cannot audit a sequence that spans chains, and you cannot settle a dispute about what happened when. The problem is not speed — it is agreement.</p>
         <p><strong>What it is useful for:</strong> a single agreed order across chains. That is the basis for proving sequence in multi-ledger settlement, for audit trails a regulator can read, and for settling arguments about what happened first. Quant's own words for the idea: a way to agree “a universal time zone for all blockchains”, so firms can produce “reliable, consensus-based records”.</p>
         <p><strong>Status — stated plainly.</strong> Application JP2020547298A, filed 28 November 2018 through the PCT route, priority 1 December 2017 (European application EP17425121.5). Granted 12 May 2023 — the first grant in the ordering family. Quant announced it on 1 August 2023. Assignee: Quant Network Ltd. Status: Active.</p>
-        <p><strong>How it connects.</strong> This is the first grant in Family 1, and the ordering record it protects is what Family 2's execution relies on: you cannot prove an instruction was carried out correctly if you cannot first agree on the order of events. It is also the record Overledger's gateway gives applications — one sequence to read, instead of one per chain. The desk's reading: tokenised deposits move across ledgers, and the order of those movements has to be provable. The patent does not name tokenised deposits; that connection is ours, not the claim's.</p>
+        <p><strong>How it connects.</strong> This is the first grant in Family 1, and the ordering record it protects is what Family 2's execution relies on: you cannot prove an instruction was carried out correctly if you cannot first agree on the order of events. It is also the record Overledger's gateway gives applications — one sequence to read, instead of one per chain. QNT Desk’s reading: tokenised deposits move across ledgers, and the order of those movements has to be provable. The patent does not name tokenised deposits; that connection is ours, not the claim's.</p>
         <p><strong>Use cases.</strong> Proving which of two payments arrived first when they land on different ledgers. An audit trail a regulator can replay, step by step. Ordering the steps of a multi-ledger settlement so every party reads the same sequence. Settling a dispute about whether a transaction happened before or after another one. Giving compliance records one agreed timeline across chains, instead of one clock per chain. None of these means a bank does it today — a grant is a claim on a method, not a deployment.</p>
         <p class="source-row">${extLink(sources.patentJp1, 'JP7273053B2')} ${extLink(sources.patentJpPress, 'Quant’s announcement, 1 August 2023')}</p>
       </div>
@@ -1152,7 +1152,7 @@ export function renderPatents(): string {
         <p><strong>What it is useful for:</strong> the US anchor of the ordering family, and the grant most people check first, because the US patent record is the one most readers open. It extends the ordering protection from transactions to messages — the traffic that carries instructions between applications and ledgers.</p>
         <p><strong>Status — stated plainly.</strong> Application US16/768,097, filed 28 November 2018; published as US20200311718A1 on 1 October 2020. Granted 12 December 2023. Adjusted expiry 2 October 2040. Inventors: Gilbert Verdian, Colin Paterson, Gaetano Mondelli and Paolo Tasca — the four authors of the 2018 Overledger whitepaper. Assignee: Quant Network Ltd. Status: Active.</p>
         <p><strong>A correction, stated plainly.</strong> This page previously gave the grant date as 6 February 2024. That is the date Quant announced the grant in a press release. The patent record itself shows the grant on 12 December 2023. The date is corrected here.</p>
-        <p><strong>How it connects.</strong> It anchors the family in the United States — the jurisdiction where The Clearing House is building its tokenised-deposit network on Quant's technology, so in the desk's reading this is the grant that matters most for that work. It pairs with the Japanese grant: same invention, same priority date, one for transactions, one for messages. And it sits underneath Family 2 — execution needs an agreed order of messages before it can prove an instruction was carried out.</p>
+        <p><strong>How it connects.</strong> It anchors the family in the United States — the jurisdiction where The Clearing House is building its tokenised-deposit network on Quant's technology, so in QNT Desk’s reading this is the grant that matters most for that work. It pairs with the Japanese grant: same invention, same priority date, one for transactions, one for messages. And it sits underneath Family 2 — execution needs an agreed order of messages before it can prove an instruction was carried out.</p>
         <p><strong>Use cases.</strong> Ordering cross-chain messages: which instruction arrived first, which confirmation followed it. Proving message sequence in multi-ledger workflows. Audit trails for the messages between applications and ledgers, not just the transfers. The same dispute-settling and compliance uses as the Japanese grant, for message traffic. A grant does not mean any bank uses the method.</p>
         <p class="source-row">${extLink(sources.patentUs, 'US11842335B2')} ${extLink(sources.patentApp, 'US20200311718A1')} ${extLink(sources.patentUsPress, 'Quant’s announcement, 6 February 2024')}</p>
       </div>
@@ -1188,7 +1188,7 @@ export function renderPatents(): string {
         <p><strong>What problem it solves.</strong> Applications have to speak each chain's protocol separately. Without a layer in between, every application must be written once per chain, and a job that spans two chains has to be split into two jobs by hand. The problem is not the chains — it is the missing middle: something that takes one request and does the per-chain work itself.</p>
         <p><strong>What it is useful for:</strong> the gateway pattern itself — one request in, coordinated work across ledgers out — which is what Overledger sells as a product. This grant is the patent-office version of that sentence.</p>
         <p><strong>Status — stated plainly.</strong> Application JP2023072900A, a divisional filed 27 April 2023, priority 1 December 2017. Granted 4 April 2025. Assignee: Quant Network Ltd. Status: Active. Quant's own February 2026 announcement lists this number as the “API Server for DLT Interoperability Patent”.</p>
-        <p><strong>How it connects.</strong> This is the grant that connects the patent portfolio to the product. It sits above the ordering record — the request layer, not the record itself — and beside Family 2's execution: the layer takes the request, the execution family carries it out, and the ordering family records what happened. It is also why the desk counts three protections, not two, even though this grant sits inside Family 1 in the patent-office record.</p>
+        <p><strong>How it connects.</strong> This is the grant that connects the patent portfolio to the product. It sits above the ordering record — the request layer, not the record itself — and beside Family 2's execution: the layer takes the request, the execution family carries it out, and the ordering family records what happened. It is also why QNT Desk counts three protections, not two, even though this grant sits inside Family 1 in the patent-office record.</p>
         <p><strong>Use cases.</strong> An application sending one request that reaches several ledgers. Moving data from one chain to another from a single call. Building applications that work across chains without writing per-chain code. A gateway for existing systems: one request from a bank's application, coordinated work across the ledgers behind it. What the method enables — not a claim that any bank does it today.</p>
         <p class="source-row">${extLink(sources.patentJpApi, 'JP7657255B2')} ${extLink(sources.patentJp, 'Quant’s February 2026 announcement')}</p>
       </div>
@@ -1212,7 +1212,7 @@ export function renderPatents(): string {
         <p><strong>What problem it solves.</strong> An instruction posted on one ledger cannot be proven to have been carried out — and it may need to be carried out across ledgers, not just one. Without a method that watches, verifies and executes, each ledger's work has to be checked by hand, after the fact, and there is no single record that says the instruction was done. The problem is proof of carrying-out, not proof of order: Family 1 records what happened; this family proves an instruction was done.</p>
         <p><strong>What it is useful for:</strong> multi-ledger execution with proof. The execution family behind the Fusion rollup claim — one execution environment across many networks, where the carrying-out itself has to be provable afterwards. It is the doing side of the portfolio; Family 1 is the recording side.</p>
         <p><strong>Status — stated plainly.</strong> Application EP20209072.6, filed 20 November 2020 — the priority filing for Family 2. Intention to grant announced 25 June 2024; granted 25 September 2024. No opposition was filed within the time limit (26 June 2025). Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Assignee: Quant Network Ltd. Status: Active. Two European divisionals are pending: EP4428737A3 and EP4831858A2.</p>
-        <p><strong>How it connects.</strong> The first grant in Family 2, and the execution layer of the portfolio. It builds on Family 1's ordering record — execution needs to know the order of events before it can prove an instruction was carried out. The desk's reading: Overledger's programmable money works by instructions, and PayScript is the programmability layer — this method is the execution side of that idea. The patent does not name PayScript; that link is ours, not the claim's.</p>
+        <p><strong>How it connects.</strong> The first grant in Family 2, and the execution layer of the portfolio. It builds on Family 1's ordering record — execution needs to know the order of events before it can prove an instruction was carried out. QNT Desk’s reading: Overledger's programmable money works by instructions, and PayScript is the programmability layer — this method is the execution side of that idea. The patent does not name PayScript; that link is ours, not the claim's.</p>
         <p><strong>Use cases.</strong> Carrying out one instruction across ledgers, with proof it was done. Multi-ledger settlement where the execution itself must be provable afterwards. Instructions that span chains, executed as one job instead of one job per chain. An audit of whether an instruction was carried out — not whether it should have been, which the method does not judge.</p>
         <p class="source-row">${extLink(sources.patentEpMulti, 'EP4002180B1')}</p>
       </div>
@@ -1223,9 +1223,9 @@ export function renderPatents(): string {
         <p><strong>How it works.</strong> First, instructions sit as transactions across two or more different ledgers. Second, the method monitors the ledgers and finds them. Third, it verifies them. Fourth, it executes the ones that check out, updating a ledger. Fifth, it publishes verification of the update back onto at least one of the other ledgers — so the ledgers themselves carry the proof that the execution happened.</p>
         <p><strong>What problem it solves.</strong> The update has to be visible back on the ledgers. It is not enough for one ledger to change; the other ledgers need to see that it changed, and why. Without verification published back, each ledger has to take the execution on trust — and a system built on trust between ledgers is a system with a gap in it. This grant closes that gap: the proof travels back onto the ledgers.</p>
         <p><strong>What it is useful for:</strong> the Fusion rollup claim — one execution environment across many networks — and multi-network tokenisation, which is how Quant announced it in February 2026. It is the grant Quant itself points to when it talks about Fusion.</p>
-        <p><strong>Status — stated plainly.</strong> Application JP2023525558A, filed 19 November 2021; published as JP2023549667A. Granted 14 January 2026. Quant announced it on 3 February 2026. Assignee: Quant Network Ltd. Status: Active. A Japanese divisional is pending: JP2026053642A (application JP2025282591A, filed 25 December 2025). The full grant number was not verified in the desk's December research; it was verified in this update from the Google Patents record.</p>
+        <p><strong>Status — stated plainly.</strong> Application JP2023525558A, filed 19 November 2021; published as JP2023549667A. Granted 14 January 2026. Quant announced it on 3 February 2026. Assignee: Quant Network Ltd. Status: Active. A Japanese divisional is pending: JP2026053642A (application JP2025282591A, filed 25 December 2025). The full grant number was not verified in QNT Desk’s December research; it was verified in this update from the Google Patents record.</p>
         <p><strong>How it connects.</strong> The grant Quant points to for Fusion — the rollup technology that runs one execution environment across many networks. It is the Japanese leg of the execution family: Europe granted in 2024, Japan in January 2026, the United States in July 2026. It builds on Family 1's ordering record, and it sits beside the API layer in JP7657255B2: the API layer takes the request, this family carries it out and publishes the proof back.</p>
-        <p><strong>Use cases.</strong> Rollup-style execution across networks, from one environment. Multi-network tokenisation: the same execution reaching tokens on more than one network. Updating one ledger from instructions found on others, with verification published back so every ledger can see it. Enterprise execution environments that span ledgers instead of living on one. A grant does not prove the product works; it proves the method is new. The two are different, and the desk keeps them separate.</p>
+        <p><strong>Use cases.</strong> Rollup-style execution across networks, from one environment. Multi-network tokenisation: the same execution reaching tokens on more than one network. Updating one ledger from instructions found on others, with verification published back so every ledger can see it. Enterprise execution environments that span ledgers instead of living on one. A grant does not prove the product works; it proves the method is new. The two are different, and QNT Desk keeps them separate.</p>
         <p class="source-row">${extLink(sources.patentJpMulti, 'JP7798875B2')} ${extLink(sources.patentJp, 'Quant’s announcement, 3 February 2026')}</p>
       </div>
     </details>
@@ -1236,7 +1236,7 @@ export function renderPatents(): string {
         <p><strong>What problem it solves.</strong> The same problem as the rest of the execution family, with one addition: the method must not depend on which ledgers are involved. An execution method tied to two named chains breaks the moment a third chain joins. The claim is written ledger-agnostic on purpose — any two or more ledgers — so the method survives the network changing underneath it.</p>
         <p><strong>What it is useful for:</strong> ledger-agnostic execution: instructions carried out across whatever ledgers are involved, verified and recorded. It completes the execution set in the United States — Europe, Japan and the United States — and it is the newest grant on this page.</p>
         <p><strong>Status — stated plainly.</strong> Application US18/037,840, filed 19 November 2021; published as US20240007312A1 on 4 January 2024. Granted 28 July 2026. Adjusted expiry 6 October 2042. Inventors: Gilbert Verdian, Luke Riley, Martin Hargreaves and Peter Marirosans. Assignee: Quant Network Ltd. Status: Active. A continuation, US19/716,269, was filed 23 June 2026 and published as US20260312835A1 — pending.</p>
-        <p><strong>How it connects.</strong> The newest grant on the page, and the one that completes the execution family in the United States. It builds on Family 1's ordering record and sits beside the API layer: the API layer takes the request, this family executes it, the ordering family records it. The desk's reading: this is the execution layer for Fusion and for programmable money across ledgers — but the patent names no product, and the desk does not claim one.</p>
+        <p><strong>How it connects.</strong> The newest grant on the page, and the one that completes the execution family in the United States. It builds on Family 1's ordering record and sits beside the API layer: the API layer takes the request, this family executes it, the ordering family records it. QNT Desk’s reading: this is the execution layer for Fusion and for programmable money across ledgers — but the patent names no product, and QNT Desk does not claim one.</p>
         <p><strong>Use cases.</strong> Executing instructions across any two or more ledgers, without rewriting the method for each pair. Proof of execution for settlement: the result stored, verifiable afterwards. Multi-ledger workflows where the ledgers involved can change — the method does not care which ones they are. Instructions issued on any ledger, carried out wherever they need to be.</p>
         <p class="source-row">${extLink(sources.patentUsMulti, 'US12695634B2')}</p>
       </div>
@@ -1528,7 +1528,7 @@ export function renderMarkets(print?: MarketPrint): string {
   <section class="chapter plain-note">
     ${kicker('Read this first')}
     <h2>Education, not advice.</h2>
-    <p>Nothing on this page is financial advice, a price prediction, or a suggestion to buy QNT. The price moves for many reasons — the wider market, the news, how much of Quant’s business settles in the token — and this desk does not forecast it. What the page shows is the plumbing: why the token exists, how much of it is out there, and what locks it up. If you send anything anywhere, check the contract address on Etherscan first, and never send funds to an address that appeared in a DM.</p>
+    <p>Nothing on this page is financial advice, a price prediction, or a suggestion to buy QNT. The price moves for many reasons — the wider market, the news, how much of Quant’s business settles in the token — and QNT Desk does not forecast it. What the page shows is the plumbing: why the token exists, how much of it is out there, and what locks it up. If you send anything anywhere, check the contract address on Etherscan first, and never send funds to an address that appeared in a DM.</p>
   </section>`;
 }
 
@@ -1647,7 +1647,7 @@ export function renderGone(_kind: 'desk' | 'ops'): string {
   return `${pageHero(
     'Moved',
     'This page now lives',
-    'The live desk is News, Programmes, Research and the thirty-part podcast.',
+    'The live QNT Desk is News, Programmes, Research and the thirty-part podcast.',
     'with the record.',
   )}<p class="masthead" style="padding-top:0">${pill('/news', 'Open the news', 'Official wire')} ${pill('/podcast', 'Start the series', 'From the beginning', 'ghost')}</p>`;
 }
@@ -1660,8 +1660,8 @@ export function renderDonate(): string {
     '',
   )}
   <article class="chapter">
-    <p>QNT token contract for verification only — a separate address from the desk recipients: ${extLink(sources.qntEtherscan, QNT_CONTRACT)}. Copy into a wallet you already control. We never ask for a seed.</p>
-    <p>Published desk recipients:</p>
+    <p>QNT token contract for verification only — a separate address from the QNT Desk recipients: ${extLink(sources.qntEtherscan, QNT_CONTRACT)}. Copy into a wallet you already control. We never ask for a seed.</p>
+    <p>Published QNT Desk recipients:</p>
     <ul class="donate-list">
       <li><span class="kicker">QNT / ETH (ERC-20)</span><code>0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD</code><img src="/brand/donate-qr-qnt-eth.png" alt="QR code for QNT / ETH donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="0xFcAD8838195Bdf03dB09999a0E289bf45D6F3FFD">Copy</button></li>
       <li><span class="kicker">Bitcoin (BTC)</span><code>bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz</code><img src="/brand/donate-qr-btc.png" alt="QR code for Bitcoin donation address" width="120" height="120"><button type="button" class="copy-btn" data-copy="bc1qgxnzt5d2qdx8zskffejhfjnqxuwtwnn3s3tadz">Copy</button></li>
