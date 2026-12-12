@@ -40,7 +40,7 @@ Quant, About Quant: The foundation of digital finance. Quant, About Quant: Leadi
 
 This desk prints both supply notes because both are on the record. Quant’s post-burn figure: fourteen million, six hundred and twelve thousand, four hundred and ninety three point zero eight. Bitstamp’s MiCA post-burn maximum: fourteen million, eight hundred and eighty one thousand, three hundred and sixty four. Initialised contract forty five million, four hundred and sixty seven thousand. TGE split sixty eight point one nine percent market, thirty one point eight one percent company. Burn date: fourteenth of September, twenty eighteen. Burn transaction: zero x seven six three f three two a zero.
 
-Live circulating and the live price come from CoinGecko and the venues on the market bar — Coinbase, Kraken, Binance. This desk does not invent a print.
+Live circulating and the live price come from CoinGecko and the venues on the market bar — Coinbase, Binance. This desk does not invent a print.
 
 When you see the QNT chip move in the header, that is the utility token of the gateway. When you see the letter tiles B, H, L, N, N, S, those are the GBTD banks. The future of money is the system those two objects sit inside.
 

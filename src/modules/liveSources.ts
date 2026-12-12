@@ -17,6 +17,5 @@ export const COINGECKO_QNT =
 
 export const COINBASE_TICKER = 'https://api.exchange.coinbase.com/products/QNT-USD/ticker';
 export const COINBASE_STATS = 'https://api.exchange.coinbase.com/products/QNT-USD/stats';
-export const KRAKEN_QNT = 'https://api.kraken.com/0/public/Ticker?pair=QNTUSD';
 export const BINANCE_QNT = 'https://api.binance.com/api/v3/ticker/24hr?symbol=QNTUSDT';
 
