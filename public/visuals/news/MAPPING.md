@@ -5,9 +5,9 @@ downloaded from the linked article pages. Nothing is hotlinked. Each file is
 a JPEG, max 720 px wide, quality ~80 (ffmpeg `-q:v 4` or Pillow q80).
 
 As of 2026-12-12, **every news card uses its article's own image**, except
-the nine flagged below (CoinDesk articles whose images are bot-blocked
+the ten flagged below (CoinDesk articles whose images are bot-blocked
 everywhere, pages with no image at all, and pages whose thumbnail fetch
-failed) — those nine use new AI-generated stand-ins, clearly marked, and must be replaced
+failed) — those ten use new AI-generated stand-ins, clearly marked, and must be replaced
 with the real article image if it ever becomes fetchable (a live-browser
 pass over the CoinDesk pages may recover the CoinDesk images).
 
@@ -28,6 +28,8 @@ pass over the CoinDesk pages may recover the CoinDesk images).
 | grayscale-2027-outlook | https://tetherzone.com/2026/12/10/grayscales-2027-outlook-sees-a-role-for-stablecoins-in-ai-payments-and-faster-growth-for-tokenized-securities/ (Tether Zone, 10 Dec 2026, reporting Grayscale's 2027 Digital Asset Outlook) | article og:image via the news autopilot run, 2026-12-11 | grayscale-2027-outlook.jpg (720×444, 39,219 B) |
 | http-402 | https://quant.network/news/how-quant-is-connecting-agentic-ai-payments-to-the-banking-system/ | og:image recovered from the Wayback Machine snapshot 20261115164742: https://quant.network/assets/uploads/2026/07/Fusion-x402-Payments-1.png | http-402.jpg (720×527, 27,875 B) |
 | mcp-flows | https://quant.network/perspectives/flow-applications-build-once-deploy-everywhere/ | og:image recovered from the Wayback Machine snapshot 20261115164743: https://quant.network/assets/uploads/2026/05/connected-blockchains_image.png | mcp-flows.jpg (720×507, 28,240 B) |
+| eu-digital-euro-deal | https://cointelegraph.com/news/eu-council-parliament-reach-deal-digital-euro-rules (Cointelegraph, 10 Dec 2026, EU Council and Parliament reach provisional agreement on the digital euro) | https://s3-images.ctmedia.io/media/article-covers/2026/11/01M74SWF2QW66F7C324VAAGKYJ/hi-european-union-moves-to-regulate-crypto-asset-market2-1.jpg (og:image) | eu-digital-euro-deal.jpg (720×480, 72,697 B) |
+| seoul-deposit-token-pilot | https://paytribune.com/news/seoul-deposit-tokens-gift-certificates-bank-of-korea-pilot-2027/ (PayTribune, 7 Dec 2026, Seoul–Bank of Korea deposit-token pilot) | https://paytribune.com/og.png (og:image) | seoul-deposit-token-pilot.jpg (720×378, 18,054 B) |
 | three-layer | https://quant.network/perspectives/the-three-layer-digital-money-architecture/ | og:image recovered from the Wayback Machine snapshot 20261115164743: https://quant.network/assets/uploads/2026/04/ThreeLayerDigital_hero.png | three-layer.jpg (720×507, 28,249 B) |
 | trusted-node | https://quant.network/perspectives/the-trusted-node-program-whos-processing-your-transaction/ | og:image recovered from the Wayback Machine snapshot 20261115164341 (1280×937 variant): https://quant.network/assets/uploads/2026/10/TrustedNodeProgram_hero-image-1280x937.jpg | trusted-node.jpg (720×527, 66,090 B) |
 | boe-lab-not-live | https://quant.network/press-releases/quant-selected-to-participate-in-the-bank-of-englands-synchronisation-lab/ | og:image recovered from the Wayback Machine snapshot 20260214083051: https://quant.network/assets/uploads/2026/02/BoE-Synchronisation-Lab_Hero-Image.png | boe-lab-not-live.jpg (720×505, 22,842 B) |
@@ -81,6 +83,13 @@ pass over the CoinDesk pages may recover the CoinDesk images).
   glowing gold sphere with thin teal orbit rings, dark ledger blocks
   orbiting like planets, no people, no text, no logos. Replace with the
   real article image if Quant ever adds one.
+- **uk-stablecoins-emoney-exit** — the Trade Finance Global article page
+  has no og:image or twitter:image (add-news-item.mjs thumbnail fetch
+  FAILED, 2026-12-12). Stand-in: Kling promo image, free, 2K, 3:2 — gold
+  line-art shield holding a plain gold coin beside an open ledger book
+  with a quill, on deep navy, no people, no text, no logos. Replace with
+  the real article image if the publisher ever adds one.
+  Article: https://www.tradefinanceglobal.com/posts/stablecoins-are-no-longer-covered-by-e-money-regulation-in-the-uk/
   Article: https://quant.network/perspectives/unified-assets-issue-once-reach-every-network
 - **stablecoin-executives-2027-outlook** — the ETH Navigator article page
   has no og:image or twitter:image (add-news-item.mjs thumbnail fetch
