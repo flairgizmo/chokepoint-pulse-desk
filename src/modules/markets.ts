@@ -1,5 +1,5 @@
 import { fetchJson } from './liveHttp';
-import { BINANCE_QNT, COINBASE_STATS, COINBASE_TICKER, COINGECKO_QNT, KRAKEN_QNT } from './liveSources';
+import { BINANCE_QNT, COINBASE_STATS, COINBASE_TICKER, COINGECKO_QNT } from './liveSources';
 
 export type FeedStatus = 'live' | 'degraded' | 'EXAMPLE' | 'loading';
 
@@ -77,28 +77,6 @@ async function fromCoinbase(signal?: AbortSignal): Promise<VenueQuote> {
   };
 }
 
-async function fromKraken(signal?: AbortSignal): Promise<VenueQuote> {
-  const data = (await fetchJson(
-    KRAKEN_QNT,
-    signal,
-  )) as { result?: Record<string, { c: string[]; o: string; h: string[]; l: string[]; v: string[] }> };
-  const row = data.result ? Object.values(data.result)[0] : undefined;
-  if (!row) throw new Error('Kraken empty');
-  const price = Number(row.c?.[0]);
-  const open = Number(row.o);
-  const change = Number.isFinite(price) && Number.isFinite(open) && open
-    ? ((price - open) / open) * 100
-    : null;
-  return {
-    venue: 'Kraken',
-    price,
-    change24h: change,
-    volume: Number(row.v?.[1]) || null,
-    high: Number(row.h?.[1]) || null,
-    low: Number(row.l?.[1]) || null,
-  };
-}
-
 async function fromBinance(signal?: AbortSignal): Promise<VenueQuote> {
   const data = (await fetchJson(
     BINANCE_QNT,
@@ -122,7 +100,7 @@ async function fromBinance(signal?: AbortSignal): Promise<VenueQuote> {
 
 async function firstVenue(signal?: AbortSignal): Promise<VenueQuote> {
   const errors: string[] = [];
-  for (const fn of [fromCoinbase, fromKraken, fromBinance]) {
+  for (const fn of [fromCoinbase, fromBinance]) {
     try {
       const q = await fn(signal);
       if (Number.isFinite(q.price) && q.price > 0) return q;

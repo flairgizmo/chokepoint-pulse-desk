@@ -315,13 +315,6 @@
     "page": "programmes"
   },
   {
-    "id": "sibos",
-    "kicker": "Event · concluded",
-    "title": "Sibos 2025 — Frankfurt, stand 13",
-    "body": "29 September to 2 October 2025, Messe Frankfurt. Quant at stand 13. Gilbert Verdian, 1 October, Discover stage, 12:00–12:30: ‘Institutional money in transition: Real-time, programmable, and sovereign.’ A Discover welcome on 30 September. The SWIFT community’s week, with Quant on the floor.",
-    "page": "programmes"
-  },
-  {
     "id": "ey",
     "kicker": "Supporting firm",
     "title": "EY and Linklaters on the GBTD live pilot",
@@ -353,7 +346,7 @@
     "id": "panels",
     "kicker": "Panels",
     "title": "IFGS, Digital Innovation Summit, Sibos",
-    "body": "Three rooms, three dates. IFGS 2026 (28 April write-up): Verdian on a UK multi-money panel — commercial-bank money, tokenised deposits, stablecoins, a possible CBDC as a choice the National Payments Vision is supposed to leave open; Quant says it is engaged in the Synchronisation Lab. UK Finance Digital Innovation Summit (30 June 2026): Verdian with Barclays, Lloyds and NatWest on live GBTD pilots, plus the PayScript treasury demo. Sibos 2025: stand 13, Discover stage. The industry talks in panels. Quant shows up with working money.",
+    "body": "Three rooms, three dates. IFGS 2026 (28 April write-up): Verdian on a UK multi-money panel — commercial-bank money, tokenised deposits, stablecoins, a possible CBDC as a choice the National Payments Vision is supposed to leave open; Quant says it is engaged in the Synchronisation Lab. UK Finance Digital Innovation Summit (30 June 2026): Verdian with Barclays, Lloyds and NatWest on live GBTD pilots, plus the PayScript treasury demo. Sibos 2026: stand DISL51, Discover stage with Murex. The industry talks in panels. Quant shows up with working money.",
     "page": "programmes"
   },
   {

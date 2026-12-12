@@ -239,11 +239,11 @@ function filmRail(): string {
       thumb: '/visuals/thumbs/film-ifgs-2026.jpg',
     },
     {
-      title: 'Sibos 2025',
-      href: sources.sibos2025,
-      who: 'Quant on the industry floor',
+      title: 'Sibos 2026',
+      href: sources.sibos2026,
+      who: 'Miami Beach — Quant at stand DISL51',
       kind: 'Event',
-      thumb: '/visuals/thumbs/film-sibos-2025.jpg',
+      thumb: '/visuals/thumbs/film-sibos-2026.jpg',
     },
     {
       title: 'Three-layer digital money',
@@ -342,7 +342,7 @@ function stackVisual(): string {
       'gate',
       'Overledger · QuantNet',
       'Gateway OS. The bank-facing name for the same architecture.',
-      'Overledger is the gateway operating system: it sits above ledgers and core systems the way TCP/IP sat above physical networks — a gateway, not a twelfth chain. QuantNet is the bank-facing product name for the same architecture, built on the architecture that underpins GBTD. Quant describes it as patented and ISO 20022-native, with governance, KYC, AML and audit trails claimed as embedded.',
+      'Overledger is the gateway operating system: it sits above ledgers and core systems the way TCP/IP sat above physical networks — a gateway, not a twelfth chain. QuantNet is the bank-facing product name for the same architecture, built on the architecture that underpins GBTD. Quant describes it as patented and ISO 20022-native, with governance, KYC, AML and audit trails claimed as embedded. Quant’s own 2018 announcement put the integration at three lines of code and eight minutes, against the eight months and £3 million an enterprise would otherwise spend getting started with blockchain — with no forced migration off existing legacy systems, and an API Quant describes as fully regulatory compliant.',
     ],
     [
       'ledgers',
@@ -693,6 +693,14 @@ export function renderHome(): string {
         ${wordmarkLi('Linux Foundation', sources.linuxX402)}
         ${wordmarkLi('Oracle', sources.oracleBlog)}
         ${wordmarkLi('Murex', sources.murexNews)}
+        ${wordmarkLi('The Clearing House', sources.tchQuant)}
+        ${wordmarkLi('Dentsu Soken', sources.dentsuSoken)}
+        ${wordmarkLi('EY', sources.gbtdUkFinance)}
+        ${wordmarkLi('Linklaters', sources.linklatersGbtd)}
+        ${wordmarkLi('UST', sources['ust-rosalind'])}
+        ${wordmarkLi('INATBA', sources.inatba)}
+        ${wordmarkLi('Capgemini', sources.capgeminiQuant)}
+        ${wordmarkLi('LACChain', sources.lacchain)}
       </ul>
     </section>
 
@@ -1273,8 +1281,8 @@ function peopleRail(): string {
     .join('');
   return `<nav class="people-rail" aria-label="Official portraits">
     ${kicker('On the record')}
-    <h2 class="display">The faces Quant published.</h2>
-    <p class="lede-sm">Highest-resolution stills from Quant’s own media library. Click a portrait for the official story.</p>
+    <h2 class="display">The people behind Quant.</h2>
+    <p class="lede-sm">The most experienced and connected people in the room where interoperability gets built: the founders, the engineers who built the gateway, the standards chairs who wrote the rules, and the bankers and programme leads who run it with them. Official portraits from Quant’s own media library. Click a portrait for the official story.</p>
     <div class="people-tiles">${faces}</div>
   </nav>`;
 }
@@ -1339,11 +1347,11 @@ export function renderResearch(filter = '', region: PaperRegion | 'ALL' = 'ALL',
   </div>
   <div class="chip-row" id="research-regions">${chips}</div>
   <p class="patent-callout-line">Patents have their own page — three families, nine verified grants, what each covers and what it is useful for: <a class="text-link" href="/patents">Patents →</a></p>
+  <div class="paper-grid" id="research-grid">${renderResearchGrid(filter, region, sort)}</div>
   <section class="block" id="research-featured"${filtered ? ' hidden' : ''}>
     ${kicker('Start here')}
     <div class="paper-grid">${featuredPapers().map(paperCard).join('')}</div>
   </section>
-  <div class="paper-grid" id="research-grid">${renderResearchGrid(filter, region, sort)}</div>
   ${dykBlock()}`;
 }
 
@@ -1395,11 +1403,23 @@ export function renderRead(id: string): string {
     </article>`;
 }
 
+/** Glossary search: every word in the query must appear in the term or its
+ * explanation, so "tokenised deposit" and "deposit tokenised" both match.
+ * Shared by the page render, the count and the live filter in app.ts. */
+export function glossaryFilter(q: string) {
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return [...GLOSSARY];
+  return GLOSSARY.filter((t) => {
+    const hay = `${t.term} ${t.body}`.toLowerCase();
+    return words.every((w) => hay.includes(w));
+  });
+}
+
 export function renderGlossaryGroups(filter = ''): string {
-  const q = filter.trim().toLowerCase();
-  const terms = GLOSSARY.filter((t) =>
-    q ? `${t.term} ${t.body}`.toLowerCase().includes(q) : true,
-  );
+  const terms = glossaryFilter(filter);
+  if (!terms.length) {
+    return `<p class="note">No terms match “${esc(filter.trim())}”. Try a single word — “token”, “ledger”, “bank” — or show the whole list again.</p><p><button type="button" class="btn" id="gloss-clear">Show all terms</button></p>`;
+  }
   const letters = [...new Set(terms.map((t) => t.letter))].sort();
   return letters
     .map((L) => {
@@ -1413,10 +1433,7 @@ export function renderGlossaryGroups(filter = ''): string {
 }
 
 export function renderGlossary(filter = ''): string {
-  const q = filter.trim().toLowerCase();
-  const count = GLOSSARY.filter((t) =>
-    q ? `${t.term} ${t.body}`.toLowerCase().includes(q) : true,
-  ).length;
+  const count = glossaryFilter(filter).length;
   return `${pageHero('Language', 'The language of', 'Overledger, GBTD, SATP, QuantNet, a tokenised deposit, a CBDC — different objects, one story. Search the terms.', 'programmable money.', 'history')}
     <div class="toolbar">
       <input type="search" id="gloss-search" placeholder="Search the terms" value="${esc(filter)}" />
@@ -1438,7 +1455,7 @@ export function renderMarkets(print?: MarketPrint): string {
   return `${pageHero(
     'QNT',
     'QNT — the token of',
-    'Overledger licences settle in QNT. That is why it trades. The tape below is the live print. The rest of this page is the token itself — and its scarcity.',
+    'Overledger licences settle in QNT. Every licence, every transaction, every gateway — the token is the key to the system, and the system is already inside the banks. That is why it trades, and why so little of it is free to trade.',
     'a network of networks.',
   )}
   ${quoteRail('markets')}
@@ -1492,6 +1509,18 @@ export function renderMarkets(print?: MarketPrint): string {
       <details class="tokencard">
         <summary><span class="n">04</span> The contract</summary>
         <p>ERC-20 on Ethereum. ${esc(QNT_CONTRACT)}. Check it on Etherscan before you send anything. Burn transaction ${extLink(sources.qntBurnTx, '0x763f32a0…')}.</p>
+      </details>
+      <details class="tokencard">
+        <summary><span class="n">05</span> Fiat or QNT — the bank chooses</summary>
+        <p>A bank pays how it wants. In QNT directly, or in pounds — and Quant’s Treasury does the rest: it buys the QNT at that day’s rate and locks it for the licence term. The bank never holds crypto, never manages a key, never asks its risk committee to approve a token. The Treasury has run this way for enterprise clients since April 2019. At renewal the lock is rebalanced to the licence’s fiat value, so a rising price releases tokens and a falling price locks more. If the licence is not renewed, the tokens go back to the Treasury for the next client.</p>
+      </details>
+      <details class="tokencard">
+        <summary><span class="n">06</span> Built inside the law</summary>
+        <p>Overledger does not ask a bank to leave the system it already runs. It connects to core banking, SWIFT, Faster Payments and the ledgers, under the rules those systems already follow. Quant describes the API as fully regulatory compliant, and the standards work is part of the build: Verdian proposed ISO/TC 307, and SATP is written at the IETF. A permissioned network does not open the enterprise to other nodes in a peer-to-peer network.</p>
+      </details>
+      <details class="tokencard">
+        <summary><span class="n">07</span> The cryptography can change underneath</summary>
+        <p>Overledger sits above the ledgers, so a bank is not locked to one chain’s cryptography. When a ledger upgrades its signing — including to post-quantum algorithms as they are standardised — the gateway can follow without the application being rebuilt. That is the honest version of future-proof: the design lets the cryptography change. The token itself is a standard ERC-20 on Ethereum, and its own signatures are Ethereum’s.</p>
       </details>
     </div>
     <p class="source-row">${extLink(sources.qntEtherscan, 'Etherscan')} ${extLink(sources.qntBurnTweet, 'Burn tweet')} ${extLink(sources.micaBitstamp, 'Bitstamp MiCA')} ${extLink(sources.treasuryPdf.startsWith('http') ? sources.treasuryPdf : sources.overledger, 'Treasury note')}</p>
@@ -1597,7 +1626,7 @@ function renderLiveRail(): string {
     <article class="panel" id="home-tape">
       ${kicker('Live QNT')}
       <p class="stat" data-home-price>—</p>
-      <p class="subtle" data-home-meta>Live print · Coinbase, Kraken or Binance · CoinGecko supply</p>
+      <p class="subtle" data-home-meta>Live print · Coinbase or Binance · CoinGecko supply</p>
       <a class="text-link" href="/markets">Full market →</a>
     </article>
     <article class="panel live-news-panel">

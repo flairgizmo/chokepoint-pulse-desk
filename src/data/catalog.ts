@@ -147,7 +147,6 @@ export const CHAPTER_WHEN: Record<string, string> = {
   murex: '2026-03-25',
   quantnet: '2026-04-23',
   boe: '2026-02-01',
-  'sibos': '2025-09-29',
   ey: '2025-10-06',
   gbtd: '2025-09-26',
   oracle: '2025-02-12',

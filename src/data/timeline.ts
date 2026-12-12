@@ -31,14 +31,9 @@ export const TIMELINE: TimelineBeat[] = [
     body: 'UK Finance’s RLN phase. The dress rehearsal GBTD sits on. Same problem: singleness of commercial-bank money across institutions.',
   },
   {
-    year: '2025',
-    title: 'GBTD. Sibos. QuantNet.',
-    body: '26 September: Quant selected as GBTD technology partner with six UK banks. Late September: Sibos Frankfurt, stand 13. QuantNet published as the bank-facing gateway built on that architecture.',
-  },
-  {
     year: '2026',
-    title: 'Dentsu. Murex. Lab. ISO 23516. The Clearing House.',
-    body: 'January: Dentsu Soken, Tokyo. February: Synchronisation Lab (simulated RT2). March: Murex MX.3. April: three-layer essay. ISO/TS 23516:2026 is the vocabulary the decade was for. 24 September: The Clearing House selects Quant for its On-Chain Money Initiative, network due to participating institutions in H1 2027. Sibos Miami, stand DISL51, 28 September–1 October.',
+    title: 'GBTD goes live. Dentsu. Murex. The Clearing House.',
+    body: '26 September 2025: Quant selected as GBTD technology partner with six UK banks. 24 September 2026: first live customer transactions across seven — Monzo the seventh. January: Dentsu Soken, Tokyo. February: Synchronisation Lab (simulated RT2). March: Murex MX.3. April: three-layer essay. ISO/TS 23516:2026 is the vocabulary the decade was for. 24 September 2026: The Clearing House selects Quant for its On-Chain Money Initiative. Sibos Miami, stand DISL51, 28 September–1 October.',
   },
 ];
 
