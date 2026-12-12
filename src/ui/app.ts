@@ -589,8 +589,21 @@ export class QntDesk {
     try {
       const m = await fetchMarkets(signal);
       this.markets = m;
-      const chip = this.root.querySelector('.qnt-chip strong');
-      if (chip && m.priceUsd != null) chip.textContent = fmtMoney(m.priceUsd);
+      // The header chip shows price AND the 24h change: update both, plus
+      // the live dot. Updating only <strong> left a stale percentage next
+      // to a fresh price (seen live: pill −2.67% against a −3.85% bar).
+      const chip = this.root.querySelector('.qnt-chip');
+      if (chip) {
+        const strong = chip.querySelector('strong');
+        if (strong && m.priceUsd != null) strong.textContent = fmtMoney(m.priceUsd);
+        const em = chip.querySelector('em');
+        if (em && m.change24h != null) {
+          em.textContent = fmtPct(m.change24h);
+          em.className = m.change24h >= 0 ? 'up' : 'down';
+        }
+        const dot = chip.querySelector('i');
+        if (dot) dot.className = m.status === 'live' ? 'live' : '';
+      }
       // The market bar loops: every data-bar field appears twice (two
       // identical tracks), so update all copies, not just the first.
       this.root.querySelectorAll('[data-bar-print]').forEach((el) => {
