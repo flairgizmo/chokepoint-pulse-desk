@@ -2850,6 +2850,74 @@ button.chip {
   cursor: grabbing;
 }
 
+/* Homepage gateway: layer tabs + detail panel under the lattice. */
+.gateway-bar {
+  margin: 0 0 2rem;
+}
+.gateway-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.gateway-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s ease;
+}
+.gateway-tab:hover {
+  transform: translateY(-1px);
+}
+.gateway-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.gateway-tab .gateway-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--layer);
+  flex: none;
+}
+.gateway-tab.is-active {
+  border-color: var(--layer);
+  background: color-mix(in srgb, var(--layer) 12%, var(--surface));
+}
+.gateway-panel {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+}
+.gateway-panel h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 1.05rem;
+}
+.gateway-panel h3::before {
+  content: '';
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--layer);
+  flex: none;
+}
+.gateway-panel p {
+  margin: 0.45rem 0 0.65rem;
+}
+
 .player-still {
   width: 100%;
   height: 100%;

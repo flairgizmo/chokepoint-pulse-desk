@@ -29,6 +29,7 @@ import type { MarketPrint } from '../modules/markets';
 import { esc, extLink, fmtMoney, fmtPct, fmtQty } from './html';
 import { markFor } from '../data/marks';
 import { playerMarkup, relatedEpisodeCard } from './player';
+import { GATEWAY_PANELS } from './gateway';
 
 export const DISCLAIMER =
   'Educational research. Names, marks and documents belong to their owners. Nothing here is financial advice. Crypto is volatile.';
@@ -655,6 +656,22 @@ function notesReel(): string {
   </section>`;
 }
 
+/** Layer buttons + detail panel under the homepage lattice. The middle
+ * layer (commercial deposits) is the default, matching the canvas. */
+function gatewayBar(): string {
+  const d = GATEWAY_PANELS[1];
+  return `<div class="gateway-bar">
+    <div class="gateway-tabs" role="group" aria-label="Layers of digital money">
+      ${GATEWAY_PANELS.map((p) => `<button type="button" class="gateway-tab${p.id === 1 ? ' is-active' : ''}" data-gateway-tab="${p.id}" style="--layer:${p.color}"><span class="gateway-dot" aria-hidden="true"></span>${esc(p.name)}</button>`).join('')}
+    </div>
+    <div class="gateway-panel" data-gateway-panel style="--layer:${d.color}">
+      <h3 data-gateway-title>${esc(d.name)}</h3>
+      <p data-gateway-note>${esc(d.note)}</p>
+      <a class="text-link" data-gateway-link href="${esc(d.href)}">${esc(d.link)}</a>
+    </div>
+  </div>`;
+}
+
 export function renderHome(): string {
   const banks = GBTD_BANKS_LIVE.map((b) => wordmarkLi(b, '/programmes#gbtd')).join('');
   const beats = [...TIMELINE].reverse().map(
@@ -677,9 +694,10 @@ export function renderHome(): string {
     <section class="masthead masthead-lockup">
       <div class="hero-stage">
         ${visualBed('hero', 'hero-bed', true)}
-        <canvas id="gateway" class="gateway-stage" role="img" aria-label="Interactive three-layer digital money lattice. Drag to orbit. Click a layer."></canvas>
-        <p class="tess-hint" data-gateway-hint>Drag to orbit the three layers. Click a ring. Overledger is the lattice.</p>
+        <canvas id="gateway" class="gateway-stage" tabindex="0" role="img" aria-label="Interactive three-layer digital money lattice. Drag to orbit. Click a ring, use the arrow keys, or pick a layer below."></canvas>
+        <p class="tess-hint">Drag to orbit · tap a ring or a layer below</p>
       </div>
+      ${gatewayBar()}
       ${kicker('The Internet of Value')}
       <div class="hero-split">
         <h1 class="display">The future of Quant is already in the banks. <span class="display-mute">The history is why it works.</span></h1>
@@ -1429,15 +1447,16 @@ export function renderRead(id: string): string {
     </article>`;
 }
 
-/** Glossary search: every word in the query must appear in the term or its
- * explanation, so "tokenised deposit" and "deposit tokenised" both match.
- * Shared by the page render, the count and the live filter in app.ts. */
+/** Glossary search: every word in the query must appear in the TERM NAME
+ * only — "KYC" returns the KYC term, not every definition that happens to
+ * mention KYC. Shared by the page render, the count and the live filter
+ * in app.ts. */
 export function glossaryFilter(q: string) {
   const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return [...GLOSSARY];
   return GLOSSARY.filter((t) => {
-    const hay = `${t.term} ${t.body}`.toLowerCase();
-    return words.every((w) => hay.includes(w));
+    const name = t.term.toLowerCase();
+    return words.every((w) => name.includes(w));
   });
 }
 

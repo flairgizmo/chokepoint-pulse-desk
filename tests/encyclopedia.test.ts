@@ -10,6 +10,7 @@ import {
   papersNewestFirst,
 } from '../src/data/catalog';
 import { GLOSSARY } from '../src/data/glossary';
+import { glossaryFilter } from '../src/ui/views';
 import { PEOPLE } from '../src/data/people';
 import { featuredNote, notesFromDesk, noteById } from '../src/data/notes';
 import { EPISODES, episodesNewestFirst } from '../src/data/podcast';
@@ -26,6 +27,14 @@ describe('QntDesk encyclopedia contract', () => {
     expect(PEOPLE.length).toBeGreaterThanOrEqual(18);
     expect(GLOSSARY.length).toBeGreaterThanOrEqual(60);
     expect(didYouKnow.length).toBeGreaterThanOrEqual(40);
+  });
+
+  it('glossary search matches the term name only', () => {
+    // "KYC" must return the KYC term, not every definition that mentions it.
+    expect(glossaryFilter('KYC').map((t) => t.term)).toEqual(['KYC']);
+    const deposits = glossaryFilter('deposit').map((t) => t.term);
+    expect(deposits).toEqual(['Tokenised deposit']);
+    expect(glossaryFilter('').length).toBe(GLOSSARY.length);
   });
 
   it('names the six GBTD commercial banks', () => {

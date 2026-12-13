@@ -2,7 +2,7 @@ import { QNT_CONTRACT } from '../data/catalog';
 import { fetchMarkets, staleCache, type MarketPrint } from '../modules/markets';
 import { mountMiniPlayer, resumeMiniPlayerIfPlaying } from './miniplayer';
 import { wirePlayer } from './player';
-import { mountGateway } from './gateway';
+import { mountGateway, GATEWAY_PANELS } from './gateway';
 import { esc, fmtCompact, fmtMoney, fmtPct, fmtQty } from './html';
 import {
   DISCLAIMER,
@@ -489,7 +489,41 @@ export class QntDesk {
     // every handler below it (glossary search included). Only mount on a
     // real canvas.
     if (!canvas || !(canvas instanceof HTMLCanvasElement)) return;
-    this.tessDispose = mountGateway(canvas);
+    const gw = mountGateway(canvas, { onSelect: (id) => this.updateGatewayPanel(id) });
+    this.tessDispose = gw.dispose;
+    this.root.querySelectorAll<HTMLElement>('[data-gateway-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.gatewayTab);
+        if (id === 0 || id === 1 || id === 2) gw.select(id);
+      });
+    });
+  }
+
+  /** Swap the layer panel under the homepage lattice, with a short fade. */
+  private updateGatewayPanel(id: 0 | 1 | 2): void {
+    const panel = this.root.querySelector<HTMLElement>('[data-gateway-panel]');
+    if (!panel) return;
+    const meta = GATEWAY_PANELS[id];
+    const title = panel.querySelector('[data-gateway-title]');
+    const note = panel.querySelector('[data-gateway-note]');
+    const link = panel.querySelector<HTMLAnchorElement>('[data-gateway-link]');
+    if (title) title.textContent = meta.name;
+    if (note) note.textContent = meta.note;
+    if (link) {
+      link.textContent = meta.link;
+      link.href = meta.href;
+    }
+    panel.style.setProperty('--layer', meta.color);
+    this.root.querySelectorAll('[data-gateway-tab]').forEach((b) => {
+      b.classList.toggle('is-active', Number((b as HTMLElement).dataset.gatewayTab) === id);
+    });
+    panel.animate(
+      [
+        { opacity: 0, transform: 'translateY(6px)' },
+        { opacity: 1, transform: 'translateY(0)' },
+      ],
+      { duration: 240, easing: 'ease-out' },
+    );
   }
 
   private wireMotionBeds(): void {
