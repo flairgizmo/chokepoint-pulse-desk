@@ -138,6 +138,7 @@ export function filterPapers(q: string, region: PaperRegion | 'ALL'): Paper[] {
 
 export const CHAPTER_WHEN: Record<string, string> = {
   'trusted-node': '2026-09-10',
+  'project-athena': '2026-12-07',
   'uk-digital-markets': '2026-09-08',
   'clearing-house': '2026-09-24',
   'capgemini': '2026-07-01',
