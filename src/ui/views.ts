@@ -1483,7 +1483,7 @@ export function renderGlossary(filter = ''): string {
     <div class="toolbar">
       <input type="search" id="gloss-search" placeholder="Search the terms" value="${esc(filter)}" />
       <button type="button" class="btn" id="gloss-go">Search</button>
-      <p class="mono subtle" id="gloss-count">${count} terms</p>
+      <p class="mono subtle" id="gloss-count">${count} term${count === 1 ? '' : 's'}</p>
     </div>
     <div id="gloss-groups">${renderGlossaryGroups(filter)}</div>`;
 }

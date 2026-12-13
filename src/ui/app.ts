@@ -396,7 +396,10 @@ export class QntDesk {
           });
         }
         const count = this.root.querySelector('#gloss-count');
-        if (count) count.textContent = `${glossaryFilter(q).length} terms`;
+        if (count) {
+          const n = glossaryFilter(q).length;
+          count.textContent = `${n} term${n === 1 ? '' : 's'}`;
+        }
       };
       input?.addEventListener('input', apply);
       this.root.querySelector('#gloss-go')?.addEventListener('click', () => {
