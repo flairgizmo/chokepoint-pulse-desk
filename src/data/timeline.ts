@@ -59,6 +59,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'quant-quantmas-japanese-patent',
+    date: '2026-12-14',
+    source: 'Quant',
+    title: 'Quant\'s 12 Days of Quantmas reaches its Japanese multi-DLT token patent',
+    body: 'Quant opened its 12 Days of Quantmas lookback on 13 December with the Dentsu Soken partnership supporting Japan\'s adoption of tokenised deposits, and day two on 14 December highlights the Japanese patent it secured for its multi-DLT token innovation. The series is a recap, not a new launch, but it shows where Quant wants the story judged: tokenised deposits in live markets, with patented interoperability underneath them.',
+    href: 'quantQuantmasJapanesePatent',
+    lane: 'Official',
+  },
+  {
+    id: 'uk-treasury-committee-digital-assets-inquiry',
+    date: '2026-12-14',
+    source: 'OnchainBeat',
+    title: 'UK Treasury Committee opens inquiry into stablecoins, tokenisation and the digital pound',
+    body: 'The House of Commons Treasury Committee opened the inquiry on 14 December, asking 13 questions on stablecoins, the digital pound and tokenisation, with written evidence due by 25 January 2027. It puts HM Treasury, the Bank of England and the FCA on the record a week after Project Athena and before the new UK cryptoasset regime takes effect in October 2027, so the rules for tokenised markets now face parliamentary scrutiny as well as regulator design.',
+    href: 'ukTreasuryCommitteeInquiry',
+    lane: 'Official',
+  },
+  {
     id: 'efg-first-live-tokenised-trades',
     date: '2026-12-13',
     source: 'CryptoGazette',
@@ -77,6 +95,15 @@ export const THIS_MONTH: MonthNote[] = [
     lane: 'Market',
   },
   {
+    id: 'canton-post-quantum-ml-dsa-test',
+    date: '2026-12-12',
+    source: 'BSCN',
+    title: 'Canton tests post-quantum signatures ahead of its 19 December MainNet switch',
+    body: 'Greywick Digital ran a private Canton test network where every signature used ML-DSA-65, the post-quantum scheme the Canton Foundation switches on across MainNet on 19 December after DevNet on 14 December and TestNet on 15 December. The test used test keys and no real funds, and each validator, wallet provider and custodian still has to rotate its own keys, so institutional tokenisation is getting a quantum-ready option rather than instant protection.',
+    href: 'cantonPostQuantumMlDsa',
+    lane: 'Market',
+  },
+  {
     id: 'sec-adviser-blockchain-records',
     date: '2026-12-11',
     source: 'OnchainBeat',
@@ -92,33 +119,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Moving money on-chain is making banks more important, not less',
     body: 'Fnality Group CEO Michelle Neal argues on-chain money makes banks more vital, not less: a September benchmark of 126 banks by WR Advisory found 31% already have digital asset capabilities live in production and 32% more have built but not yet launched them.',
     href: 'nealBanksOnchain',
-    lane: 'Market',
-  },
-  {
-    id: 'uae-post-quantum-finance',
-    date: '2026-12-11',
-    source: 'Fintech News Media',
-    title: 'UAE central bank tells banks and payment firms to start post-quantum readiness now',
-    body: 'The Central Bank of the UAE and the UAE Cyber Security Council announced on 11 December that every institution the central bank regulates, from banks to payment providers, should start inventorying its cryptographic assets and assessing quantum risk, with QuantumGate providing technical support and tools. No migration deadline was set, but the message is that the encryption under payments and digital banking has to be mapped years before quantum computers can break it.',
-    href: 'uaePostQuantumFinance',
-    lane: 'Official',
-  },
-  {
-    id: 'ecb-pontes-34-participants',
-    date: '2026-12-08',
-    source: 'Cointelegraph',
-    title: 'ECB Pontes reaches 34 participants, with testing set for 3 May 2027',
-    body: 'The ECB said at an 8 December focus session that 16 more institutions have joined Pontes, taking the Eurosystem platform that settles tokenised transactions in central bank money to 34 participants from 18 at its 21 September launch, with more than 50 expected by early 2027. A testing campaign starts on 3 May 2027 ahead of a mid-2027 upgrade bringing on-ledger settlement finality and 21.5-hour settlement days, so Europe\'s central-bank-money rail for tokenised markets is scaling rather than staying a pilot.',
-    href: 'ecbPontes34Participants',
-    lane: 'Official',
-  },
-  {
-    id: 'allunity-agentic-payments',
-    date: '2026-12-07',
-    source: 'AllUnity',
-    title: 'AllUnity lets European businesses charge AI agents per request in regulated e-money tokens',
-    body: 'AllUnity, a BaFin-licensed e-money institution, announced on 7 December an Agentic Paywall and Agentic Facilitator on the open x402 standard, letting European businesses price single articles, data queries and API calls for AI agents acting for users. Sellers are paid in AllUnity\'s MiCAR e-money tokens in euro, Swiss francs, Swedish kronor or dollars, a regulated European route into agent payments that US firms and dollar stablecoins have dominated so far.',
-    href: 'allunityAgenticPayments',
     lane: 'Market',
   },
   {
@@ -170,6 +170,15 @@ export const THIS_MONTH: MonthNote[] = [
 
 export const CALENDAR: CalendarEvent[] = [
   {
+    id: 'canton-ml-dsa-mainnet',
+    when: '2026-12-19',
+    where: 'Canton Network',
+    title: 'Canton switches on ML-DSA-65 post-quantum signatures on MainNet',
+    body: 'The Canton Foundation schedule of 8 December 2026 activates ML-DSA-65 on DevNet on 14 December, TestNet on 15 December and MainNet on 19 December, through an extraordinary Logical Synchronizer Upgrade with a 24-hour topology freeze. Nodes must run Splice 0.10.6, and each validator, wallet provider and custodian still has to rotate its own keys.',
+    href: 'cantonPostQuantumMlDsa',
+    hrefLabel: 'BSCN',
+  },
+  {
     id: 'ice-usdc-live',
     when: '2026-12-21',
     where: 'ICE Futures U.S.',
@@ -186,6 +195,15 @@ export const CALENDAR: CalendarEvent[] = [
     body: '41 Japanese banks plan to enter the practical phase of tokenised customer-deposit trials in January 2027, led by DeCurret DCP, GMO Aozora Net Bank and ABeam Consulting. The government is also expected to publish a tokenised-deposits roadmap in January, and the Bank of Japan is separately testing tokenised central-bank reserves.',
     href: 'bojTokenisedDeposits',
     hrefLabel: 'Crypto News',
+  },
+  {
+    id: 'uk-treasury-committee-evidence-deadline',
+    when: '2027-01-25',
+    where: 'House of Commons Treasury Committee',
+    title: 'Written evidence closes for the stablecoins, digital pound and tokenisation inquiry',
+    body: 'The Treasury Committee opened its inquiry on 14 December 2026 with 13 questions on stablecoins, the digital pound and tokenisation. Written evidence closes at 22:00 on 25 January 2027, ahead of the new UK cryptoasset regime taking effect in October 2027.',
+    href: 'ukTreasuryCommitteeInquiry',
+    hrefLabel: 'OnchainBeat',
   },
   {
     id: 'digit-gilt',
