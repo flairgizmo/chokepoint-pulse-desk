@@ -59,6 +59,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'euroclear-pythagore-tokenised-neu-cp',
+    date: '2026-12-15',
+    source: 'Euroclear',
+    title: 'Euroclear and Banque de France switch on tokenised commercial paper for a €300 billion market',
+    body: 'Banque de France and Euroclear launched the operational infrastructure for tokenised Negotiable European Commercial Paper on 15 December, with first issuances due this week and eight issuers expected in the first wave, including Crédit Agricole, Bpifrance and Caisse des Dépôts. Project Pythagore is the first use case for the Eurosystem\'s Pontes platform, so the tokenised notes can settle delivery-versus-payment in central bank money inside the existing €300 billion market rather than in a separate digital one.',
+    href: 'euroclearPythagoreNeuCp',
+    lane: 'Official',
+  },
+  {
+    id: 'boe-final-systemic-stablecoin-rules',
+    date: '2026-12-15',
+    source: 'Bank of England',
+    title: 'Bank of England publishes final rules for systemic sterling stablecoins, with a £40 billion guardrail',
+    body: 'The Bank of England published its final policy statement and Code of Practice for sterling systemic stablecoin issuers on 15 December: at least 30% of backing assets as unremunerated deposits at the Bank, up to 70% in short-term UK government debt, redemption within 24 hours, and a temporary £40 billion issuance guardrail per coin. It completes the core UK framework alongside the FCA\'s rules, and it draws the line clearly — a systemic stablecoin is regulated like payment money, while tokenised deposits stay commercial-bank money on a bank\'s own balance sheet.',
+    href: 'boeFinalSystemicStablecoins',
+    lane: 'Official',
+  },
+  {
     id: 'quant-quantmas-japanese-patent',
     date: '2026-12-14',
     source: 'Quant',
@@ -101,24 +119,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Citi has launched stablecoin deposits on Base, says Base head Jesse Pollak',
     body: 'Base head Jesse Pollak said on X on 12 December that Citi has launched stablecoin deposits on Base, Coinbase\'s Ethereum layer-2 network. Pollak\'s post is so far the only source for the launch itself: neither Citi nor Coinbase has published a launch notice, and the setup builds on the September partnership in which Citi\'s Virtual Account Wallet powers Coinbase Virtual Accounts.',
     href: 'citiBaseDeposits',
-    lane: 'Market',
-  },
-  {
-    id: 'stripe-vault-for-agents',
-    date: '2026-12-11',
-    source: 'The Paypers',
-    title: 'Stripe introduces Vault for agents, so AI agents can pay without holding card data',
-    body: 'Stripe has introduced Vault for agents in early access, letting AI agent developers build their own payment flows and control checkout, routing, disputes and refunds while Stripe handles the raw card data and provisions network-issued agentic tokens. It is the card-network route to agents paying, sitting alongside stablecoin machine payments rather than replacing them, and Stripe has not disclosed pricing or a general availability date.',
-    href: 'stripeVaultForAgents',
-    lane: 'Market',
-  },
-  {
-    id: 'monument-tokenised-saver-150m',
-    date: '2026-12-07',
-    source: 'Mondo Visione',
-    title: 'Monument\'s tokenised saver passes £150 million in three weeks',
-    body: 'Monument Bank\'s Tokenised Saver took more than £150 million across nearly 2,700 funded accounts in its first three weeks, more than halfway to the £250 million cap on its opening phase, and has now opened to new customers. It is an ordinary 12-month fixed-term sterling deposit at 5.20% AER with FSCS protection and a record kept on the Midnight blockchain, so UK retail savers are using tokenised deposits without ever touching a crypto wallet.',
-    href: 'monumentTokenisedSaver150m',
     lane: 'Market',
   },
   {
