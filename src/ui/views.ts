@@ -401,6 +401,8 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'swissquote-taurus-post-quantum-bank-transactions',
+  'dcp-openassets-dcjpy-cross-border',
   'boe-final-systemic-stablecoin-rules',
   'stripe-vault-for-agents',
   'sec-broker-dealer-tokenised-custody',
