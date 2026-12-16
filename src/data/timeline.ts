@@ -59,6 +59,15 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'quant-quantmas-murex-collaboration',
+    date: '2026-12-16',
+    source: 'Quant',
+    title: 'Quantmas day four puts the Murex collaboration in the window: tokenised deposits inside capital markets',
+    body: 'Quant\'s 12 Days of Quantmas reached day four on 16 December, highlighting its collaboration with Murex, announced in March, to bring tokenised deposits and digital bond settlement into capital markets infrastructure. It is a recap rather than a new launch, but the choice of story matters: Murex MX.3 is where banks and asset managers already run capital markets workflows, so tokenised cash settling digital bonds inside that system is the interoperability argument in practice, not a separate crypto venue.',
+    href: 'quantQuantmasMurexCollaboration',
+    lane: 'Official',
+  },
+  {
     id: 'euroclear-pythagore-tokenised-neu-cp',
     date: '2026-12-15',
     source: 'Euroclear',
@@ -104,21 +113,12 @@ export const THIS_MONTH: MonthNote[] = [
     lane: 'Market',
   },
   {
-    id: 'quant-quantmas-japanese-patent',
-    date: '2026-12-14',
+    id: 'quant-quantmas-synchronisation-lab',
+    date: '2026-12-15',
     source: 'Quant',
-    title: 'Quant\'s 12 Days of Quantmas reaches its Japanese multi-DLT token patent',
-    body: 'Quant opened its 12 Days of Quantmas lookback on 13 December with the Dentsu Soken partnership supporting Japan\'s adoption of tokenised deposits, and day two on 14 December highlights the Japanese patent it secured for its multi-DLT token innovation. The series is a recap, not a new launch, but it shows where Quant wants the story judged: tokenised deposits in live markets, with patented interoperability underneath them.',
-    href: 'quantQuantmasJapanesePatent',
-    lane: 'Official',
-  },
-  {
-    id: 'uk-treasury-committee-digital-assets-inquiry',
-    date: '2026-12-14',
-    source: 'OnchainBeat',
-    title: 'UK Treasury Committee opens inquiry into stablecoins, tokenisation and the digital pound',
-    body: 'The House of Commons Treasury Committee opened the inquiry on 14 December, asking 13 questions on stablecoins, the digital pound and tokenisation, with written evidence due by 25 January 2027. It puts HM Treasury, the Bank of England and the FCA on the record a week after Project Athena and before the new UK cryptoasset regime takes effect in October 2027, so the rules for tokenised markets now face parliamentary scrutiny as well as regulator design.',
-    href: 'ukTreasuryCommitteeInquiry',
+    title: 'Quantmas day three: Quant\'s selection for the Bank of England Synchronisation Lab',
+    body: 'Day three of Quant\'s 12 Days of Quantmas, posted on 15 December, highlights Quant\'s selection to participate in the Bank of England\'s Synchronisation Lab. The Lab tests synchronised settlement between tokenised assets and central bank money, so Quant is using the recap to point at the settlement layer itself: tokenised deposits and securities only become everyday market infrastructure when the cash leg can settle in central bank money at the same moment.',
+    href: 'quantQuantmasSynchronisationLab',
     lane: 'Official',
   },
   {
