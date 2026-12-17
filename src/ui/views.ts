@@ -401,6 +401,8 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'circle-post-quantum-readiness-target',
+  'microsoft-dtcc-magnetar-private-verification',
   'quant-quantmas-synchronisation-lab',
   'quant-quantmas-murex-collaboration',
   'swissquote-taurus-post-quantum-bank-transactions',
