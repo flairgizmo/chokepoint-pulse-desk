@@ -401,6 +401,9 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'paystand-operating-account-usdb',
+  'korea-hangang-deposit-token-phase-two',
+  'quant-quantmas-fusion-mainnet',
   'moneygram-crossmint-post-quantum-stellar',
   'claireline-tokenised-deposits-six-banks',
   'circle-post-quantum-readiness-target',
