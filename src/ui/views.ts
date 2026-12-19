@@ -401,6 +401,12 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'hsbc-stablecoin-payments-482bn-outlook',
+  'tokenised-money-market-funds-3bn-sec',
+  'canton-post-quantum-signing-live-mainnet',
+  'canton-post-quantum-roadmap-july-2027',
+  'edx-sofi-tokenised-deposit-settlement',
+  'bis-central-banks-tokenised-wholesale-money',
   'sui-agent-payments-public-beta',
   'quant-quantmas-agentic-ai-payments',
   'paystand-operating-account-usdb',
