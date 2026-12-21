@@ -401,6 +401,11 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'quant-quantmas-sibos-takeaways',
+  'ice-usdc-margin-live-98-cents',
+  'hkma-quantum-finance-expert-group',
+  'raiffeisen-usdc-cross-border-pilot-infobip',
+  'microsoft-post-quantum-target-end-2027',
   'quant-quantmas-programmable-settlement-murex',
   'hsbc-stablecoin-payments-482bn-outlook',
   'tokenised-money-market-funds-3bn-sec',

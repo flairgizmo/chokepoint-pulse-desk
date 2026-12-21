@@ -92,8 +92,8 @@ describe('QntDesk encyclopedia contract', () => {
     const notes = notesFromDesk();
     expect(notes.length).toBeGreaterThanOrEqual(40);
     expect(noteById('not-cbdc')?.body.toLowerCase()).toContain('commercial');
-    expect(featuredNote().id).toBe('canton-post-quantum-signing-live-mainnet');
-    expect(notesFromDesk()[0].id).toBe('canton-post-quantum-signing-live-mainnet');
+    expect(featuredNote().id).toBe('hkma-quantum-finance-expert-group');
+    expect(notesFromDesk()[0].id).toBe('hkma-quantum-finance-expert-group');
     const dated = notesFromDesk().filter((n) => /^\d{4}-\d{2}-\d{2}$/.test(n.dateLabel));
     const dates = dated.map((n) => n.dateLabel);
     expect(dates).toEqual([...dates].sort((a, b) => b.localeCompare(a)));
