@@ -401,6 +401,9 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'quant-quantmas-network-of-networks-uk-finance',
+  'ecb-tokenised-deposits-evolution-paper',
+  'france-tokenisation-group-eu-dlt-pilot-permanent',
   'stripe-bridge-national-trust-bank',
   'digit-bloomberg-tradeweb-trading',
   'quant-quantmas-tokenised-deposits-network-era',
