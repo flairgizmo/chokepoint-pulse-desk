@@ -401,6 +401,7 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'coinbase-bitcoin-quantum-92-percent-january-2027',
   'robinhood-post-quantum-q1-2027',
   'us-house-post-quantum-letter-banks',
   'quant-quantmas-network-of-networks-uk-finance',
