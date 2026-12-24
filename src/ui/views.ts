@@ -401,6 +401,9 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'quant-quantmas-clearing-house-onchain-money',
+  'brale-nx-post-quantum-stablecoin-clearing',
+  'ondo-asset-management-one-japanese-etfs',
   'xrp-ledger-post-quantum-vote-q1-2027',
   'okx-x-layer-post-quantum-mainnet',
   'bank-of-japan-blockchain-settlement-paper',
