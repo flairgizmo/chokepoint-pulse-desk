@@ -401,6 +401,9 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'us-treasury-genius-state-stablecoin-rule',
+  'india-meity-ai-agent-payment-liability',
+  'korea-brokerages-tokenized-securities-consortium',
   'quant-quantmas-clearing-house-onchain-money',
   'brale-nx-post-quantum-stablecoin-clearing',
   'ondo-asset-management-one-japanese-etfs',
