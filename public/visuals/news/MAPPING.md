@@ -139,3 +139,6 @@ pass over the CoinDesk pages may recover the CoinDesk images).
   byte-identical to `qntdesk-icon.png` and referenced nowhere.
 - Original template thumbnails are backed up in `.thumbs-backup-v2/`
   (not committed).
+
+- `sbi-jym-tokenised-yen-mmf.jpg` — generated gold line-art stand-in (yen coin into fund certificates, Singapore skyline, clock; visually checked, no text) 2026-12-27, article had no og:image. Article: https://tetherzone.com/2026/12/26/sbi-plans-singapore-launch-of-tokenized-yen-money-market-fund-with-usdc-settlement/
+- `cubs-x402-agent-computer.jpg` — article og:image fetched 2026-12-27. Article: https://www.usecubs.com/news/x402/
