@@ -59,6 +59,24 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'bank-of-korea-hangang-february-2027-deposit-tokens',
+    date: '2026-12-27',
+    source: 'BSCN',
+    title: 'Bank of Korea sets February for deposit tokens at nine banks, up to 500,000 people — and drops stablecoins from its 2027 plan',
+    body: 'The Bank of Korea\'s 2027 policy direction, released 27 December, sets February 2027 for Project Hangang\'s follow-up live test: nine banks, up from seven, and up to 500,000 participants, five times the first test\'s cap, with wider places to spend bank-issued deposit tokens settled in wholesale central bank digital currency. The same plan never mentions stablecoins, unlike last year\'s — the central bank is putting its weight behind deposit tokens inside the banking system while stablecoin rules are still being written; the article does not name Quant.',
+    href: 'bankOfKoreaHangangFebruary2027',
+    lane: 'Market',
+  },
+  {
+    id: 'algorand-post-quantum-enterprise-multichain',
+    date: '2026-12-27',
+    source: 'Algorand',
+    title: 'Algorand takes post-quantum wallets to other networks after passing 6 million post-quantum transactions',
+    body: 'Algorand said on 27 December it passed 6 million post-quantum transactions on mainnet in December and has opened sandboxes for multichain post-quantum enterprise wallets and asset issuance, so banks, custodians and issuers can test them without leaving the networks they already use. The point is portability: quantum-safe signing packaged for other chains, with ML-DSA and Falcon-512 due early in Q1 2027 and post-quantum consensus still to come by the end of 2027; the article does not name Quant.',
+    href: 'algorandPostQuantumEnterpriseMultichain',
+    lane: 'Market',
+  },
+  {
     id: 'stellar-passes-solana-tokenised-rwa',
     date: '2026-12-26',
     source: 'WhaleHub',
@@ -92,24 +110,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'Cubs lets an AI agent buy its own computer credit over x402, no sign-up or card',
     body: 'Cubs said on 26 December an agent with a wallet can now buy credit itself over x402: the API answers 402 with a price, the wallet signs a USDC payment on Base, and one exchange returns the credit, an API key and a Linux computer if asked for, in whole dollars from $5 to $1,000 with no sign-up form or card. The wallet becomes the account, so software can provision its own compute — and its own spending limit is the only guardrail; the article does not name Quant.',
     href: 'cubsX402AgentComputer',
-    lane: 'Market',
-  },
-  {
-    id: 'sbi-jpysc-ethereum-circulation-january-2027',
-    date: '2026-12-25',
-    source: 'CryptoNews',
-    title: 'SBI sets 6 January for yen stablecoin JPYSC to circulate on Ethereum',
-    body: 'SBI Holdings and Startale said on 25 December that JPYSC, issued by SBI Shinsei Trust Bank and confined to SBI VC Trade accounts since June, will open to external wallets on Ethereum mainnet on 6 January 2027, after supply reached 32.5 billion yen by 24 December including lending balances. A trust-bank yen token leaving a closed exchange for a public chain, once Japan\'s fiscal 2027 tax reform outline addressed beneficiary reporting, is the step that lets it settle tokenised assets and cross-border payments outside one firm\'s walls; the article does not name Quant.',
-    href: 'sbiJpyscEthereumCirculation',
-    lane: 'Market',
-  },
-  {
-    id: 'payai-x402-bnb-smart-chain',
-    date: '2026-12-25',
-    source: 'PayAI',
-    title: 'PayAI switches on x402 agent payments on BNB Smart Chain',
-    body: 'PayAI said on 25 December its facilitator now settles x402 payments on BNB Smart Chain, so merchants can switch the network on and let AI agents pay per API, data or compute request in stablecoins, with Elfa\'s market-intelligence endpoints the first merchant settling there. The payment sits inside the HTTP request itself — a 402 price, a signed stablecoin payment, then the data — so an agent needs no account, API key or checkout form; the article does not name Quant.',
-    href: 'payaiX402BnbSmartChain',
     lane: 'Market',
   },
   {
@@ -242,6 +242,15 @@ export const CALENDAR: CalendarEvent[] = [
     hrefLabel: 'Inc42',
   },
   {
+    id: 'korea-hangang-phase-two-h1-2027',
+    when: '2027-02',
+    where: 'South Korea / Bank of Korea',
+    title: 'Project Hangang phase two — deposit-token live test at nine banks in February 2027',
+    body: 'The Bank of Korea\'s 2027 policy direction, released 27 December 2026, sets February 2027 for Project Hangang\'s follow-up live test: nine banks, up from seven, up to 500,000 participants, five times the first test\'s cap, and wider places to spend bank-issued deposit tokens settled in wholesale central bank digital currency. The plan lays groundwork for commercial use and never mentions stablecoins; it does not name Quant.',
+    href: 'bankOfKoreaHangangFebruary2027',
+    hrefLabel: 'BSCN',
+  },
+  {
     id: 'bullish-equiniti-digital-share-bridge-early-2027',
     when: '2027-Q1',
     where: 'United States',
@@ -339,15 +348,6 @@ export const CALENDAR: CalendarEvent[] = [
     body: 'The Canton Foundation roadmap of 18 December 2026 plans post-quantum key switching on existing wallets and validators in Q1 2027, additional signing methods including ML-DSA-87 and SLH-DSA plus post-quantum encryption in H1 2027, and the full planned signing and encryption set on the live network by July 2027.',
     href: 'cantonPostQuantumRoadmapJuly2027',
     hrefLabel: 'Canton Foundation',
-  },
-  {
-    id: 'korea-hangang-phase-two-h1-2027',
-    when: '2027-H1',
-    where: 'South Korea / Bank of Korea',
-    title: 'Project Hangang phase two — public deposit-token transactions in H1 2027',
-    body: 'CHOSUNBIZ reported on 18 December 2026 that nine banks are in final preparation with the Bank of Korea for phase-two real-world public deposit-token transactions in the first half of 2027, with the wallet limit raised to 500,000 and the per-wallet holding limit to 10 million won. Deposit tokens are issued by banks against institutional central bank digital currency and settled between banks in central bank money.',
-    href: 'koreaHangangDepositTokenPhaseTwo',
-    hrefLabel: 'CHOSUNBIZ',
   },
   {
     id: 'tch-onchain-h1-2027',
