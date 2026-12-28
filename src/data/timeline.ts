@@ -59,6 +59,15 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'korea-fsc-post-quantum-financial-sector',
+    date: '2026-12-28',
+    source: 'MoneyToday',
+    title: 'South Korea tells banks and exchanges to start the post-quantum move, with listing reviews to test quantum resilience from late 2027',
+    body: 'South Korea\'s Financial Services Commission said on 28 December it will set up a public-private task force in January 2027 to write a post-quantum cryptography roadmap and guidelines for the financial sector, starting with shared infrastructure, internet banking and card payments, with old and new encryption run in parallel and a joint test bed before firms switch. Exchanges will also have to weigh quantum resilience in listing reviews from the second half of 2027 and virtual-asset firms start adopting post-quantum cryptography for customer-asset systems in the fourth quarter of 2027, so quantum safety becomes a listing and licensing question, not just an IT upgrade; the article does not name Quant.',
+    href: 'koreaFscPostQuantumFinancialSector',
+    lane: 'Market',
+  },
+  {
     id: 'bank-of-korea-hangang-february-2027-deposit-tokens',
     date: '2026-12-27',
     source: 'BSCN',
@@ -101,15 +110,6 @@ export const THIS_MONTH: MonthNote[] = [
     title: 'SBI plans tokenised yen money market fund JYM in Singapore from 15 January, settled in USDC',
     body: 'SBI Global Asset Management said on 25 December two of its asset managers plan to launch JYM, a tokenised yen money market fund, in Singapore on 15 January 2027, trading around the clock on DigiFT for eligible investors and settling in USDC, with the underlying fund mainly in yen deposits and short-term government and corporate bonds. A yen fund that still settles in dollars shows the gap JPYSC is meant to close — SBI is evaluating JPYSC settlement and DeFi collateral use, neither confirmed; the article does not name Quant.',
     href: 'sbiJymTokenisedYenMmf',
-    lane: 'Market',
-  },
-  {
-    id: 'cubs-x402-agent-computer',
-    date: '2026-12-26',
-    source: 'Cubs',
-    title: 'Cubs lets an AI agent buy its own computer credit over x402, no sign-up or card',
-    body: 'Cubs said on 26 December an agent with a wallet can now buy credit itself over x402: the API answers 402 with a price, the wallet signs a USDC payment on Base, and one exchange returns the credit, an API key and a Linux computer if asked for, in whole dollars from $5 to $1,000 with no sign-up form or card. The wallet becomes the account, so software can provision its own compute — and its own spending limit is the only guardrail; the article does not name Quant.',
-    href: 'cubsX402AgentComputer',
     lane: 'Market',
   },
   {
