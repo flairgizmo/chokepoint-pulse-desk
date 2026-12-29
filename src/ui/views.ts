@@ -401,6 +401,9 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'vietnam-scex-first-licensed-crypto-exchange',
+  'ethena-usat-usde-backing-cap',
+  'finance-websites-post-quantum-key-exchange-scan',
   'india-rbi-cross-border-digital-rupee-talks',
   'kazakhstan-digital-assets-committee-q1-2027',
   'ark-bank-occ-stablecoin-approval',
