@@ -401,6 +401,12 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'india-rbi-cross-border-digital-rupee-talks',
+  'kazakhstan-digital-assets-committee-q1-2027',
+  'ark-bank-occ-stablecoin-approval',
+  'china-banks-post-quantum-cybersecurity-spending-2027',
+  'bnb-chain-cas20-stablecoin-tokenised-asset-standard',
+  'x402-autonomous-agent-claude-alpha',
   'korea-fsc-post-quantum-financial-sector',
   'algorand-post-quantum-enterprise-multichain',
   'sbi-jym-tokenised-yen-mmf',

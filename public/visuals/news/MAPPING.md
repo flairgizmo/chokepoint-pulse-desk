@@ -142,3 +142,4 @@ pass over the CoinDesk pages may recover the CoinDesk images).
 
 - `sbi-jym-tokenised-yen-mmf.jpg` — generated gold line-art stand-in (yen coin into fund certificates, Singapore skyline, clock; visually checked, no text) 2026-12-27, article had no og:image. Article: https://tetherzone.com/2026/12/26/sbi-plans-singapore-launch-of-tokenized-yen-money-market-fund-with-usdc-settlement/
 - `cubs-x402-agent-computer.jpg` — article og:image fetched 2026-12-27. Article: https://www.usecubs.com/news/x402/
+- `china-banks-post-quantum-cybersecurity-spending-2027.jpg` — generated gold line-art stand-in (three bank buildings, shield with quantum atom and padlock on navy; visually checked, no text) 2026-12-28, Reuters article had no og:image. Article: https://www.reuters.com/world/chinese-banks-raise-cybersecurity-spending-2027-ai-hacking-fears-mount-sources-2026-12-28/
