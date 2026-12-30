@@ -401,6 +401,11 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'pharos-post-quantum-devnet-zan-advisor',
+  'tokenised-deposits-boardroom-57-percent-banks-quant',
+  'anthropic-openai-banks-post-quantum-encryption-clock',
+  'sofi-paxos-five-others-genius-act-licences',
+  'korea-fsc-blockchain-network-separation-sandbox',
   'vietnam-scex-first-licensed-crypto-exchange',
   'ethena-usat-usde-backing-cap',
   'finance-websites-post-quantum-key-exchange-scan',
