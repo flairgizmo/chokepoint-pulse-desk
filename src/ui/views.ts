@@ -401,6 +401,9 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'blackrock-buidl-december-growth-rwa-monitor',
+  'huntington-post-quantum-target-2027',
+  'citic-bank-ecny-operator-launch',
   'pharos-post-quantum-devnet-zan-advisor',
   'tokenised-deposits-boardroom-57-percent-banks-quant',
   'anthropic-openai-banks-post-quantum-encryption-clock',
