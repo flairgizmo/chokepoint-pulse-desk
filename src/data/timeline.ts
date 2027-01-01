@@ -59,6 +59,15 @@ export interface MonthNote {
 
 export const THIS_MONTH: MonthNote[] = [
   {
+    id: 'dfsa-token-definitions-in-force-2027',
+    date: '2027-01-01',
+    source: 'DFSA',
+    title: 'Dubai\'s token definitions come into force: stablecoin reserves must match the peg currency, investment tokens can be hybrid',
+    body: 'The Dubai Financial Services Authority\'s final token definitions came into force on 1 January 2027 in the DIFC: a fiat crypto token\'s reserves must comprise exclusively the referenced fiat currency or financial assets denominated in that currency, with stablecoins outside that definition remaining crypto tokens under the broader framework, and an investment token is now a security or derivative issued in token form, without the old substantially-similar test or a requirement that issuance, transfer and storage all use distributed ledger technology. That tightens what counts as a regulated stablecoin while explicitly allowing hybrid on-chain and off-chain structures for tokenised securities, so classification now turns on reserve currency and the instrument itself rather than on using a ledger for every step; the DFSA release does not name Quant.',
+    href: 'dfsaTokenDefinitionsInForce2027',
+    lane: 'Market',
+  },
+  {
     id: 'uk-digital-securities-sandbox-extension-in-force-2032',
     date: '2026-12-31',
     source: 'legislation.gov.uk',
@@ -95,30 +104,21 @@ export const THIS_MONTH: MonthNote[] = [
     lane: 'Market',
   },
   {
+    id: 'nydfs-post-quantum-alert-2026-12-31',
+    date: '2026-12-31',
+    source: 'New York DFS',
+    title: 'New York financial regulator tells regulated firms to hunt down P-256 and Ed25519 and speed up post-quantum migration',
+    body: 'The New York State Department of Financial Services issued a cybersecurity alert on 31 December 2026 telling DFS-regulated entities to accelerate migration away from DSA, deprecated Diffie-Hellman groups, elliptic-curve pairing cryptography and prime-field curves other than P-384 or P-521, including P-256 and Ed25519, after five federal agencies said on 30 December those algorithms may be vulnerable to recent advances in artificial intelligence. Firms should find the algorithms across their own systems and third-party providers, prioritise internet-facing and high-value systems, revisit migration plans against the revised NIST timelines and escalate material risks to senior management, turning the federal warning into a supervisory task for banks and crypto firms alike; the alert does not name Quant.',
+    href: 'nydfsPostQuantumAlert',
+    lane: 'Market',
+  },
+  {
     id: 'tokenised-deposits-boardroom-57-percent-banks-quant',
     date: '2026-12-30',
     source: 'PYMNTS',
     title: 'Tokenised deposits reach the boardroom at 57% of banks, and Quant is the technology provider named to connect them',
     body: 'PYMNTS reported on 30 December that Cornerstone Advisors found 57% of banks have discussed tokenised deposits at board or executive level, while KPMG research cited in the same report puts 71% of banking leaders at institutions with at least 100 billion dollars in assets prioritising systems that let tokenised deposits and stablecoins work across institutions. The Clearing House — which already clears and settles more than 2 trillion dollars on an average business day — has selected Quant as technology provider to connect participating banks and coordinate transactions among them for its On-Chain Money Initiative, linking tokenised deposits to RTP and CHIPS with the network expected to begin operating in the first half of 2027, so the question for banks is no longer whether to tokenise deposits but whether their tokenised money can move between institutions.',
     href: 'pymntsTokenisedDepositsBoardroom',
-    lane: 'Market',
-  },
-  {
-    id: 'pharos-post-quantum-devnet-zan-advisor',
-    date: '2026-12-30',
-    source: 'Cointelegraph',
-    title: 'Pharos opens a post-quantum devnet covering transactions, consensus and networking, with Ant Digital\'s ZAN as technical advisor',
-    body: 'Cointelegraph carried Pharos Network\'s announcement on 30 December that it has launched a post-quantum cryptography devnet for its real-world-asset Layer 1, testing quantum-resistant schemes across transactions, validator consensus and peer-to-peer networking — ML-DSA for high-frequency voting and node authentication, leanSPHINCS for finality proofs, and hybrid key exchange against harvest-now-decrypt-later collection — with ZAN, a brand of Ant Digital Technologies, joining as technical advisor. It is a devnet, not a mainnet migration, and the account layer depends on a draft Ethereum proposal (EIP-8141) to let institutions move to quantum-resistant keys without changing addresses, so this is engineering validation of the full path rather than protection live assets can use today; the article does not name Quant.',
-    href: 'cointelegraphPharosPostQuantumDevnet',
-    lane: 'Market',
-  },
-  {
-    id: 'nist-accelerates-post-quantum-transition-p256-ed25519',
-    date: '2026-12-30',
-    source: 'NIST',
-    title: 'NIST pulls the post-quantum deadline forward: P-256 and Ed25519 disallowed after 31 December 2027',
-    body: 'NIST said on 30 December 2026 that five US agencies — ODNI, ONCD, NSA, CISA and NIST — have issued a follow-up joint statement naming the cryptography to migrate first, and NIST has accelerated its transition schedule: elliptic-curve cryptography on curves smaller than 384 bits, including P-256 and Ed25519, is deprecated now and disallowed after 31 December 2027 except for verifying old signatures, with RSA and larger curves deprecated after 31 December 2028 and quantum-vulnerable public-key algorithms planned to be generally disallowed after 31 December 2032. For banks and tokenised-money networks that sign transactions and authenticate nodes with those curves, the migration to ML-KEM, ML-DSA and SLH-DSA is now a one-year federal deadline, not a 2035 planning exercise; the statement does not name Quant.',
-    href: 'nistAcceleratedPostQuantumTransition',
     lane: 'Market',
   },
   {

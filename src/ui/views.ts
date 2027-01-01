@@ -401,6 +401,8 @@ function wordmarkLi(label: string, href: string): string {
 // public/visuals/news/MAPPING.md). Items without a real article image keep
 // their generated note thumbnail.
 const NEWS_THUMBS = new Set([
+  'dfsa-token-definitions-in-force-2027',
+  'nydfs-post-quantum-alert-2026-12-31',
   'blackrock-buidl-december-growth-rwa-monitor',
   'huntington-post-quantum-target-2027',
   'citic-bank-ecny-operator-launch',
