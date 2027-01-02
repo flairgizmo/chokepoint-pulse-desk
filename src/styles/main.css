@@ -1279,6 +1279,103 @@ main {
   padding-left: 0.85rem;
 }
 
+.follow-band {
+  padding: 0 1.5rem 3rem;
+  background: var(--bg);
+}
+
+.follow-band-inner {
+  width: min(var(--max), 100%);
+  margin: 0 auto;
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--gold) 55%, var(--ink));
+  background:
+    radial-gradient(120% 160% at 0% 0%, color-mix(in srgb, var(--live) 32%, transparent), transparent 55%),
+    linear-gradient(120deg, var(--ink), color-mix(in srgb, var(--accent-ink) 72%, var(--ink)));
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.follow-band-copy {
+  max-width: 34rem;
+}
+
+.follow-band-copy h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+  line-height: 1.1;
+  color: #fff;
+}
+
+.follow-band-copy p {
+  margin: 0;
+  color: color-mix(in srgb, #fff 82%, var(--accent-soft));
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.follow-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.follow-btn {
+  min-height: 3.25rem;
+  padding: 0 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.follow-btn-instagram {
+  --btn-fg: var(--ink);
+  --btn-bg: var(--gold);
+  --btn-line: var(--gold);
+}
+
+.follow-btn-instagram:hover {
+  --btn-bg: color-mix(in srgb, var(--gold) 82%, #fff);
+  --btn-line: color-mix(in srgb, var(--gold) 82%, #fff);
+  color: var(--ink);
+}
+
+.follow-btn-youtube {
+  --btn-fg: var(--ink);
+  --btn-bg: var(--live);
+  --btn-line: var(--live);
+}
+
+.follow-btn-youtube:hover {
+  --btn-bg: color-mix(in srgb, var(--live) 78%, #fff);
+  --btn-line: color-mix(in srgb, var(--live) 78%, #fff);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .follow-band {
+    padding: 0 1rem 2.25rem;
+  }
+
+  .follow-band-inner {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .follow-band-actions,
+  .follow-btn {
+    width: 100%;
+  }
+
+  .follow-btn {
+    justify-content: center;
+  }
+}
+
 .foot {
   border-top: 1px solid var(--line);
   padding: 3.5rem 1.5rem 3rem;

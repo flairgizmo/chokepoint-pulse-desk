@@ -281,6 +281,18 @@ export class QntDesk {
           <a href="/news" class="push">News →</a>
         </div>
         <main>${body}</main>
+        <section class="follow-band" aria-label="Follow QNT Desk">
+          <div class="follow-band-inner">
+            <div class="follow-band-copy">
+              <h2>Follow QNT Desk</h2>
+              <p>Daily posts and videos on Quant, interoperability, tokenisation and programmable money.</p>
+            </div>
+            <div class="follow-band-actions">
+              <a class="btn follow-btn follow-btn-instagram" href="https://www.instagram.com/qntdesk/" rel="noopener noreferrer" target="_blank">Follow on Instagram</a>
+              <a class="btn follow-btn follow-btn-youtube" href="https://www.youtube.com/@qntdesk" rel="noopener noreferrer" target="_blank">Subscribe on YouTube</a>
+            </div>
+          </div>
+        </section>
         <footer class="foot">
           <div class="foot-grid">
             <div class="foot-col">
